@@ -126,6 +126,39 @@ src/
 - Ask before: adding a dependency not listed above, changing the data model, or changing a public API contract.
 - Prefer the simplest solution that meets the blueprint. No speculative abstractions.
 
+## Marketing videos and lesson reels (`launch-video/`)
+
+Every **lesson video** must have, in this order:
+
+1. **Hook (first 3 seconds):** sound in the first second, and a promise of the payoff saved for the end (the song, the improvisation), so people stay.
+2. **Difficulty:** Easy, Medium or Hard, said aloud and shown as a badge for the whole video. Also say what is needed (instrument, earlier lesson, time).
+3. **Understand, hear, see:** a plain explanation, the sound, and the notes on both guitar and piano.
+4. **How to practice on the instrument:** tempo, steps and repetition. Fingering, picking and hand position must be marked `OWNER REVIEW`.
+5. **How to memorise it** (for example, the notes of a scale).
+6. **A song example and why it works.** Use public-domain or original tunes only.
+7. **How to improvise with it,** over a backing loop, with a short demo.
+8. **What to learn next.**
+
+To keep people watching to the end:
+
+- Show chapter progress on screen.
+- Keep an open loop ("the song is coming").
+- Use quick cuts, with a beat under the voice-over the whole time.
+- Save the payoff for last.
+
+Other rules:
+
+- 1–2 minutes is fine.
+- **Layout like a professional motion designer:** one 1080×1920 grid in every video.
+  - Side gutters are 80 px.
+  - Fixed zones: the header (difficulty and chapters) at y 150–250; the title at y 290–560; the main stage (instrument, cards) at y 600–1300; captions at y 1370–1500. Nothing important goes below y 1560, where Instagram's own buttons sit.
+  - Spacing uses steps of 8 px (16, 24, 32, 48, 64).
+  - Each scene's stage is centred in its zone, with no big empty holes and no elements touching.
+  - Check a contact sheet of every scene before delivering.
+- Lesson videos use the black and gold theme unless the owner asks for another. Promos may use other palettes.
+- **Calls to action are value-first:** follow for lessons, save this to practice, be first to play at launch.
+- Never say "Level 1 is free", never push the subscription and never sound desperate to sell. The videos give real value, and the product sells itself.
+
 ## Do not
 
 - Do not add Express, a separate backend, Redux, or a second database.

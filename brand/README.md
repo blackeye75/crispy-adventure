@@ -39,4 +39,6 @@ Covers for the vertical lesson reels. Content stays inside the 3:4 profile-grid 
 - `reel-14-cover-sus.png`: Guitar, "Why sus chords sound unfinished"
 - `reel-15-cover-chord-quiz.png`: Comment quiz, "Happy or sad?"
 - `reel-16-cover-frets.png`: Night-palette plates, "Why frets get closer together"
-- `reel-17-cover-promo.png`: Teal and tangerine promo, "Music theory can… make a song cry"
+- `reel-17-cover-promo.png`: Teal and tangerine promo, "Music theory can… make a song cry."
+- `reel-18-cover-major-scale.png`: Lesson, "The major scale" (Easy)
+- `reel-19-cover-minor-scale.png`: Lesson, "The minor scale" (Medium)

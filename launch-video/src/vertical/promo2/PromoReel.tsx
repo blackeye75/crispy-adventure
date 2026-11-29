@@ -205,11 +205,11 @@ export const PromoReel = () => {
         {id === "cta" && (
           <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 280 }}>
             <Pop f={f} at={0}><Mark height={160} at={-20} /></Pop>
-            <Pop f={f} at={4} style={{ fontFamily: serif, fontSize: 150, fontWeight: 600, marginTop: 20, textAlign: "center", lineHeight: 1 }}>Level 1 is {hl("free")}</Pop>
-            <Pop f={f} at={cue(1)} style={{ marginTop: 60 }}>
+            <Pop f={f} at={4} style={{ fontFamily: serif, fontSize: 120, fontWeight: 600, marginTop: 32, textAlign: "center", lineHeight: 1.05, width: 920 }}>Stop memorising.<br />Start {hl("understanding.")}</Pop>
+            <Pop f={f} at={cue(1)} style={{ marginTop: 64 }}>
               <div style={{ backgroundColor: T.accent, color: "#1a0e05", fontSize: 64, fontWeight: 700, padding: "26px 64px", borderRadius: 999, scale: String(1 + 0.04 * beat), boxShadow: `0 0 60px ${T.accent}66` }}>Follow @fret.key</div>
             </Pop>
-            <Pop f={f} at={cue(2)} style={{ marginTop: 34, fontSize: 46, color: T.mint, fontWeight: 600 }}>Be first in line at launch</Pop>
+            <Pop f={f} at={cue(2)} style={{ marginTop: 32, fontSize: 46, color: T.mint, fontWeight: 600 }}>Be one of the first to play</Pop>
           </AbsoluteFill>
         )}
       </AbsoluteFill>

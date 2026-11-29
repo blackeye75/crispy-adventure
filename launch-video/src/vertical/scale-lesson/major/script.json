@@ -1,0 +1,15 @@
+[
+  { "id": "hook", "say": ["This one pattern is hiding in a song almost everyone knows.", "Stay to the end: you'll hear it, then improvise your own melody with it."], "show": "This pattern hides in a song *almost everyone knows*. Stay to the end." },
+  { "id": "level", "say": ["Today: the major scale.", "Difficulty: easy.", "All you need is a guitar or a keyboard, and five minutes."], "show": "The major scale · *Easy* · guitar or keyboard, 5 minutes" },
+  { "id": "what", "say": ["A scale is a set of notes that sound good together.", "The major scale is the bright, happy one,", "and the one every other scale is compared to."], "show": "The *bright, happy* scale. Every other scale is compared to it." },
+  { "id": "hear", "say": ["Here it is, starting on C."], "show": "C major: *C D E F G A B C*" },
+  { "id": "gaps", "say": ["The secret is the gaps between the notes.", "Whole, whole, half.", "Whole, whole, whole, half."], "show": "The pattern: *whole, whole, half, whole, whole, whole, half*" },
+  { "id": "guitar", "say": ["On guitar, a whole step is two frets, and a half step is one.", "Play that pattern up a single string, and you get the same scale."], "show": "Guitar: whole step = *2 frets*, half step = *1 fret*" },
+  { "id": "practice", "say": ["How to practice.", "Play it up and down, slowly, with a metronome at sixty.", "Say each note name out loud.", "When it feels easy, go ten beats faster."], "show": "Practice: *metronome at 60*, up and down, say the names, then +10" },
+  { "id": "memorise", "say": ["To remember it:", "C major has no sharps and no flats,", "just the white keys.", "Then try G major: the same pattern, with one sharp, F sharp."], "show": "C major: *no sharps, no flats*. G major: one sharp, *F♯*." },
+  { "id": "tease", "say": ["Now, the song I promised."], "show": "Now, *the song*." },
+  { "id": "song", "say": ["Joy to the World starts on high C,", "and walks straight down the major scale."], "show": "*Joy to the World* walks straight down the scale." },
+  { "id": "why", "say": ["Eight, seven, six, five, four, three, two, one.", "It lands on note one, the root. That's why it sounds finished."], "show": "8 7 6 5 4 3 2 *1*: landing on the root sounds *finished*." },
+  { "id": "improvise", "say": ["Your turn to improvise.", "Over this loop, play any notes of C major.", "Start with just C, D and E.", "Play short phrases, and end each one on C."], "show": "Improvise: start with *C, D, E*. End each phrase on *C*." },
+  { "id": "next", "say": ["Next: the minor scale.", "Same notes, a different home, and happy turns sad.", "Follow at fret dot key, and save this for practice."], "show": "Next: *the minor scale*. Follow @fret.key and save this." }
+]

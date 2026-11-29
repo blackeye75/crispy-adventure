@@ -1,0 +1,15 @@
+[
+  { "id": "hook", "say": ["Same notes as the happy scale. Start somewhere else, and it turns sad.", "Stay to the end for a centuries-old carol, and a loop to jam over."], "show": "Same notes as the happy scale, *but sad*. Stay for the carol and the jam." },
+  { "id": "level", "say": ["Today: the natural minor scale.", "Difficulty: medium.", "You'll need the major scale from part one."], "show": "The natural minor scale · *Medium* · know the major scale first" },
+  { "id": "what", "say": ["Major sounds bright.", "Minor sounds darker, sadder, more serious.", "Countless moody songs live here."], "show": "Major is bright. Minor is *darker and sadder*." },
+  { "id": "hear", "say": ["Here it is, starting on A."], "show": "A minor: *A B C D E F G A*" },
+  { "id": "gaps", "say": ["These are the white keys of C major, but home is now A.", "The gaps change: whole, half, whole, whole, half, whole, whole.", "That early half step makes A to C a minor third: the sad sound."], "show": "Whole, *half*, whole, whole, half, whole, whole. A to C = *minor third*." },
+  { "id": "guitar", "say": ["On guitar, here it is at the fifth fret.", "The A notes are your home base."], "show": "Guitar: A minor at the *5th fret*. The A notes are home." },
+  { "id": "practice", "say": ["How to practice.", "Play from A to A and back, slowly, at sixty.", "Then play only A, C and E: the minor chord inside the scale.", "Hear how sad those three sound on their own."], "show": "Practice: *A to A at 60*, then just *A, C, E*, the chord inside it." },
+  { "id": "memorise", "say": ["To find any minor key:", "go three half steps down from the major.", "C major, down three: A minor.", "G major, down three: E minor. Same notes."], "show": "Major → *3 half steps down* → its relative minor. C → A, G → E." },
+  { "id": "tease", "say": ["Now, the carol."], "show": "Now, *the carol*." },
+  { "id": "song", "say": ["God Rest Ye Merry Gentlemen, here in A minor.", "Listen to how it walks down."], "show": "*God Rest Ye Merry Gentlemen*, in A minor." },
+  { "id": "why", "say": ["It jumps up to E, then steps down the scale, all the way home to A.", "And that G, a whole step below A, gives it its old, folk sound."], "show": "Up to *E*, down the scale home to *A*. The G gives it that *folk* sound." },
+  { "id": "improvise", "say": ["Your turn.", "This loop goes A minor, F, G.", "Play notes from A minor over it.", "Start with A, C and E, and end your phrases on A."], "show": "Improvise over Am · F · G: start with *A, C, E*, end on *A*." },
+  { "id": "next", "say": ["Next: the pentatonic scale, five notes for instant solos.", "Follow at fret dot key, and save this for practice."], "show": "Next: *the pentatonic scale*. Follow @fret.key and save this." }
+]
