@@ -65,6 +65,7 @@ npx remotion render ReelPentatonic out/fretkey-reel-13-pentatonic-vertical.mp4 -
 npx remotion render ReelSus out/fretkey-reel-14-sus-vertical.mp4 --codec=h264 --crf=16 --audio-bitrate=320k                # sus chords
 npx remotion render ReelChordQuiz out/fretkey-reel-15-chord-quiz-vertical.mp4 --codec=h264 --crf=16 --audio-bitrate=320k   # comment quiz: happy or sad
 npx remotion render ReelFrets out/fretkey-reel-16-frets-vertical.mp4 --codec=h264 --crf=16 --audio-bitrate=320k            # night-palette plates: fret spacing
+npx remotion render ReelPromo2 out/fretkey-reel-17-promo-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # teal/tangerine promo; music from scripts/make-promo-music.mjs, drop on "Meet Fretkey"
 npx remotion render ReelFourChords out/fretkey-reel-6-four-chords-vertical.mp4 --codec=h264 --crf=18   # moderate
 ```
 

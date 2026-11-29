@@ -1,0 +1,12 @@
+[
+  { "id": "hook", "say": ["One note can make a song cry.", "Here is what else music theory can do."], "show": "One note can make a song *cry*. Here's what else music theory can do." },
+  { "id": "can", "say": ["Play songs by ear.", "Write your own.", "Solo over anything.", "Learn new songs faster.", "And jam with anyone."], "show": "Play by ear · Write your own · Solo over anything · Learn songs faster · *Jam with anyone*" },
+  { "id": "but", "say": ["But most theory is taught on paper,", "far away from your instrument."], "show": "But most theory is taught on paper, *far from your instrument*." },
+  { "id": "reveal", "say": ["Meet Fret key.", "Music theory, on your guitar and piano."], "show": "Meet *Fretkey*. Music theory, on your guitar and piano." },
+  { "id": "steps", "say": ["Every lesson takes five to eight minutes.", "Understand it.", "Hear it.", "See it on your instrument.", "Then play it."], "show": "5–8 minutes a lesson: *understand, hear, see, play*." },
+  { "id": "canvas", "say": ["The Theory Canvas shows any scale or chord", "on the fretboard and the keyboard at once."], "show": "The *Theory Canvas*: any scale or chord, on fretboard and keyboard at once." },
+  { "id": "tracks", "say": ["More than three hundred lessons,", "from your first note to jazz.", "Plus playing tracks:", "strumming, solos, fingerstyle and piano."], "show": "*300+ lessons*, first note to jazz. Plus strumming, solos, fingerstyle and piano." },
+  { "id": "tools", "say": ["An ear trainer.", "A practice room with a metronome and backing tracks.", "And daily review, so you never forget."], "show": "Ear trainer · Practice room · *Daily review* so you never forget." },
+  { "id": "you", "say": ["Left handed?", "Covered.", "Sa, Ray, Ga, or Doh, Ray, Mee?", "Covered too."], "show": "Left-handed? *Covered.* Sa Re Ga or Do Re Mi? *Covered too.*" },
+  { "id": "cta", "say": ["Level one is free.", "Follow at fret dot key,", "and be first in line when we launch."], "show": "Level 1 is free. Follow *@fret.key* and be first in line." }
+]
