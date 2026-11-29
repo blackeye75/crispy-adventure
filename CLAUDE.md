@@ -135,7 +135,9 @@ Every **lesson video** must have, in this order:
 3. **Understand, hear, see:** a plain explanation, the sound, and the notes on both guitar and piano.
 4. **How to practice on the instrument:** tempo, steps and repetition. Fingering, picking and hand position must be marked `OWNER REVIEW`.
 5. **How to memorise it** (for example, the notes of a scale).
-6. **A song example and why it works.** Use public-domain or original tunes only.
+6. **A song example and why it works.** Pick the tune that the most viewers already know by heart: Happy Birthday, Jingle Bells, Twinkle Twinkle Little Star, Johny Johny Yes Papa, Ode to Joy, Mary Had a Little Lamb and the like. Familiarity beats sophistication.
+   - Use only public-domain tunes, or ones that are original to Fretkey.
+   - Copyrighted tunes are never played, shown or transcribed, however famous: brand jingles (such as the Airtel theme), film songs, pop songs. Naming one in passing (for example, "the same chords as many pop hits") needs owner review.
 7. **How to improvise with it,** over a backing loop, with a short demo.
 8. **What to learn next.**
 
