@@ -31,6 +31,7 @@ import { CHORD_QUIZ_FRAMES, ChordQuizReel } from "./vertical/chord-quiz/ChordQui
 import { FRETS_FRAMES, FretsCover, FretsReel } from "./vertical/frets/FretsReel";
 import { EAR_TEST_FRAMES, EarTestReel } from "./vertical/ear-test/EarTestReel";
 import { MAJOR_SCALE_FRAMES, MajorScaleCover, MajorScaleReel, MINOR_SCALE_FRAMES, MinorScaleCover, MinorScaleReel } from "./vertical/scale-lesson/ScaleLessonReel";
+import { BIRTHDAY_FRAMES, BirthdayCover, BirthdayReel } from "./vertical/birthday/BirthdayReel";
 import { PROMO2_FRAMES, Promo2Cover, PromoReel as Promo2Reel } from "./vertical/promo2/PromoReel";
 import { CoverBarre, CoverBittersweet, CoverChordQuiz, CoverEarTest, CoverPentatonic, CoverSus, CoverFourChords, CoverHomeChord, CoverMajorMinor, CoverPowerChord, CoverTwelve } from "./vertical/Covers";
 import { FPS } from "./theme";
@@ -65,6 +66,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ReelPromo2" component={Promo2Reel} durationInFrames={PROMO2_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelMajorScale" component={MajorScaleReel} durationInFrames={MAJOR_SCALE_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelMinorScale" component={MinorScaleReel} durationInFrames={MINOR_SCALE_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelBirthday" component={BirthdayReel} durationInFrames={BIRTHDAY_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelMajorMinor" component={MajorMinorReel} durationInFrames={MAJOR_MINOR_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelFourChords" component={FourChordsReel} durationInFrames={FOUR_CHORDS_FRAMES} width={1080} height={1920} fps={FPS} />
     {/* Covers for the 9:16 lesson reels. */}
@@ -84,6 +86,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CoverPromo2" component={Promo2Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverMajorScale" component={MajorScaleCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverMinorScale" component={MinorScaleCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverBirthday" component={BirthdayCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverFourChords" component={CoverFourChords} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     {/* Story posters: stills, 1080 × 1920. */}
     <Composition id="PosterUsp" component={PosterUsp} durationInFrames={1} width={1080} height={1920} fps={FPS} />

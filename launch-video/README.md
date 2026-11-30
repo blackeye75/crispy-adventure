@@ -68,6 +68,7 @@ npx remotion render ReelFrets out/fretkey-reel-16-frets-vertical.mp4 --codec=h26
 npx remotion render ReelPromo2 out/fretkey-reel-17-promo-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # teal/tangerine promo; music from scripts/make-promo-music.mjs, drop on "Meet Fretkey"
 npx remotion render ReelMajorScale out/fretkey-reel-18-major-scale-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # lesson: major scale (Easy); beat from scripts/make-lesson-beat.mjs
 npx remotion render ReelMinorScale out/fretkey-reel-19-minor-scale-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # lesson: natural minor scale (Medium)
+npx remotion render ReelBirthday out/fretkey-reel-20-birthday-improvise-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # improvise on Happy Birthday, major + minor (neon); audio: node scripts/make-birthday-music.mjs
 npx remotion render ReelFourChords out/fretkey-reel-6-four-chords-vertical.mp4 --codec=h264 --crf=18   # moderate
 ```
 

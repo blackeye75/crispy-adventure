@@ -42,3 +42,4 @@ Covers for the vertical lesson reels. Content stays inside the 3:4 profile-grid 
 - `reel-17-cover-promo.png`: Teal and tangerine promo, "Music theory can… make a song cry."
 - `reel-18-cover-major-scale.png`: Lesson, "The major scale" (Easy)
 - `reel-19-cover-minor-scale.png`: Lesson, "The minor scale" (Medium)
+- `reel-20-cover-birthday.png`: Neon, "Happy Birthday… with a solo" (Medium, improvise)

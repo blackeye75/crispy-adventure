@@ -1,0 +1,13 @@
+[
+  { "id": "hook", "say": ["You know this song.", "But have you heard it with a solo?", "Stay to the end for the last line, and a sad version in minor."], "show": "You know this song. *But with a solo?* Stay for the last line, and the *minor* version." },
+  { "id": "level", "say": ["Today: improvising with the major and minor scales.", "Difficulty: medium.", "You'll need both scale lessons, and a guitar or keyboard."], "show": "Improvise with major and minor · *Medium* · know both scales first" },
+  { "id": "revise", "say": ["Quick revision.", "C major: C, D, E, F, G, A, B.", "The same notes on keyboard and guitar."], "show": "C major: *C D E F G A B*, on keyboard and guitar" },
+  { "id": "song", "say": ["Here's Happy Birthday in C major.", "Every note of the tune comes from that scale."], "show": "Happy Birthday in C major: *every note comes from the scale*." },
+  { "id": "rule", "say": ["The rule for improvising:", "use only notes from the scale,", "and when the chord changes, land on one of its notes."], "show": "The rule: *only scale notes*, and land on a *chord note* when the chord changes." },
+  { "id": "fills", "say": ["Now, every time the tune holds a long note,", "answer it with a short riff."], "show": "When the tune holds a note, *answer it with a riff*." },
+  { "id": "flip", "say": ["Now flip it to C minor.", "Three notes drop: E, A and B become E flat, A flat and B flat."], "show": "C minor: *E, A, B* drop to *E♭, A♭, B♭*." },
+  { "id": "minor", "say": ["Same song, same rule, minor scale."], "show": "Same song, same rule, *minor scale*." },
+  { "id": "practice", "say": ["How to practice:", "play the tune alone first, slowly.", "Then add one riff, in one gap.", "End every riff on a chord note."], "show": "Practice: *tune first*, then one riff in one gap. *End on a chord note.*" },
+  { "id": "finale", "say": ["And now, the last line, with a solo."], "show": "The last line, *with a solo*." },
+  { "id": "next", "say": ["Next: the pentatonic scale, the shortcut to great solos.", "Follow at fret dot key, and save this to practice."], "show": "Next: *the pentatonic scale*. Follow @fret.key and save this." }
+]
