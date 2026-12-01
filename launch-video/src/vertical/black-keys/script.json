@@ -1,0 +1,11 @@
+[
+  {"id": "hook", "say": ["Hit only the black keys, in any order,", "and it sounds good. Every time.", "Stay to the end for why."], "show": "Only the *black keys*, any order: it sounds good. *Every time.*"},
+  {"id": "level", "say": ["Pattern one. Difficulty: easy.", "Any keyboard or guitar."], "show": "Pattern #1 · *Easy* · any keyboard or guitar"},
+  {"id": "keys", "say": ["There are five black keys,", "and they repeat all the way up."], "show": "*Five* black keys, repeating all the way up."},
+  {"id": "any", "say": ["Play them in any order, over this beat."], "show": "Any order, over a beat. *Listen.*"},
+  {"id": "happy", "say": ["Now the twist: same five keys.", "Come home to G flat, and it sounds happy."], "show": "The twist: come home to *G♭* and it sounds *happy*."},
+  {"id": "sad", "say": ["Come home to E flat, and it sounds sad."], "show": "Come home to *E♭* and the same keys sound *sad*."},
+  {"id": "guitar", "say": ["On guitar, it's the minor pentatonic box.", "The same five notes, from the eleventh fret."], "show": "Guitar: the *minor pentatonic box*, same 5 notes, from *fret 11*."},
+  {"id": "challenge", "say": ["Try it now, and comment: happy, or sad?"], "show": "Try it now. Comment: *happy or sad?*"},
+  {"id": "why", "say": ["Here's why it works.", "Two keys right next to each other, like E and F, clash.", "No two black keys sit right next to each other,", "so nothing you play can really clash."], "show": "Here's why it works: *no two black keys are neighbours*, so nothing clashes."}
+]

@@ -148,9 +148,20 @@ To keep people watching to the end:
 - Use quick cuts, with a beat under the voice-over the whole time.
 - Save the payoff for last.
 
+**Pattern series** ("Pattern #N": a common, theory-backed pattern anyone can play on guitar or piano that sounds good every time):
+
+1. **0–3 s, the show-off version first:** it plays before anything is explained.
+2. **Difficulty badge and pattern number** stay on screen the whole time.
+3. **The pattern, shown on both piano and guitar,** slowly enough to copy.
+4. **The twist:** one logical change gives a new sound (happy to sad, plain to jazzy).
+5. **A comment challenge** ("try it and comment happy or sad").
+6. **Always end with "Here's why it works":** the last spoken line explains the theory in one or two sentences. Follow and save prompts appear only as on-screen text during it.
+
+Pattern videos are 40–60 seconds long and use the bright pop style: sunny yellow, coral, blue and navy, white cards with solid offset shadows, chunky type and bouncy motion. Encourage the owner to add a real-instrument clip, because show-off videos live or die by sound.
+
 Other rules:
 
-- 1–2 minutes is fine.
+- Lesson videos may run 1–2 minutes.
 - **Layout like a professional motion designer:** one 1080×1920 grid in every video.
   - Side gutters are 80 px.
   - Fixed zones: the header (difficulty and chapters) at y 150–250; the title at y 290–560; the main stage (instrument, cards) at y 600–1300; captions at y 1370–1500. Nothing important goes below y 1560, where Instagram's own buttons sit.

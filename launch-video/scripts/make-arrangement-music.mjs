@@ -1,10 +1,14 @@
-// Renders the Happy Birthday improvisation reel's audio from src/vertical/birthday/arrangement.json:
-// public/vertical/birthday/seg-<segment>.wav (piano samples for tune and riffs over drums, bass and pads) and
-// bed-major.wav / bed-minor.wav (seamless 4-bar loops for under the voice). Run: node scripts/make-birthday-music.mjs
+// Renders a reel's audio from its arrangement.json: <out>/seg-<segment>.wav (piano samples for tune and riffs over
+// drums, bass and pads) and <out>/bed-<name>.wav (seamless loops for under the voice). "beatsPerBar" (default 3) and
+// "downbeat" (beat of the first bar line, default 1, for a pickup) set the groove.
+// Run: node scripts/make-arrangement-music.mjs src/vertical/birthday/arrangement.json public/vertical/birthday
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
-const A = JSON.parse(readFileSync(new URL("src/vertical/birthday/arrangement.json", root)));
+const [jsonPath, outDir] = process.argv.slice(2);
+const A = JSON.parse(readFileSync(new URL(jsonPath, root)));
+const METER = A.beatsPerBar ?? 3, DOWN = A.downbeat ?? 1;
+const pos = (x) => (((x - DOWN) % METER) + METER) % METER; // beat within the bar, 0 = downbeat
 const RATE = 44100, BEAT = 60 / A.bpm;
 const hz = (m) => 440 * 2 ** ((m - 69) / 12);
 
@@ -47,13 +51,19 @@ function render({ notes, chords, len }, { wrap = false, tail = 2 } = {}) {
   chords.forEach(({ b, c }, i) => {
     const end = i + 1 < chords.length ? chords[i + 1].b : len, [bass, ...pad] = A.chords[c];
     pad.forEach((m) => tone(b * BEAT, m, 0.045, (end - b) * BEAT, 0.08, [1, 0.35, 0.12]));
-    for (let x = b; x < end; x++) if ((x - 1) % 3 === 0 || (x - 1) % 3 === 2 || x === b) tone(x * BEAT, bass, 0.3, BEAT * 0.9, 0.01, [1, 0.3]);
+    for (let x = b; x < end; x++) if (pos(x) === 0 || pos(x) === 2 || x === b) tone(x * BEAT, bass, 0.3, BEAT * 0.9, 0.01, [1, 0.3]);
   });
   const first = chords.length ? chords[0].b : 0;
   for (let x = first; x < len; x++) {
-    if ((x - 1) % 3 === 0) kick(x * BEAT, 0.85);
-    if ((x - 1) % 3 === 2) snare(x * BEAT, 0.3);
-    if ((x - 1) % 3 === 1) kick((x + 0.5) * BEAT, 0.4);
+    if (METER === 3) {
+      if (pos(x) === 0) kick(x * BEAT, 0.85);
+      if (pos(x) === 2) snare(x * BEAT, 0.3);
+      if (pos(x) === 1) kick((x + 0.5) * BEAT, 0.4);
+    } else {
+      if (pos(x) % 2 === 0) kick(x * BEAT, 0.85); // four-beat pop: kick on 1 and 3, snare on 2 and 4
+      if (pos(x) % 2 === 1) snare(x * BEAT, 0.34);
+      if (pos(x) === 1) kick((x + 0.5) * BEAT, 0.4);
+    }
   }
   for (let e = 0; e < len * 2; e++) hat(e * BEAT / 2, e % 2 ? 0.06 : 0.1);
   notes.forEach(({ b, m, kind }) => { const s = sample(m), g = kind === "melody" ? 0.6 : 0.5; for (let k = 0; k < s.length; k++) add(b * BEAT, k, s[k] * g); });
@@ -67,8 +77,8 @@ function render({ notes, chords, len }, { wrap = false, tail = 2 } = {}) {
   return pcm;
 }
 
-const dir = new URL("public/vertical/birthday/", root);
+const dir = new URL(`${outDir.replace(/\/$/, "")}/`, root);
 mkdirSync(dir, { recursive: true });
 for (const [name, parts] of Object.entries(A.segments)) writeFileSync(new URL(`seg-${name}.wav`, dir), render(flatten(parts)));
-for (const [name, chords] of Object.entries(A.beds)) writeFileSync(new URL(`bed-${name}.wav`, dir), render({ notes: [], chords: chords.map(([b, c]) => ({ b, c })), len: 12 }, { wrap: true }));
-console.log("birthday audio:", Object.keys(A.segments).map((s) => `${s} ${flatten(A.segments[s]).len} beats`).join(", "));
+for (const [name, chords] of Object.entries(A.beds)) writeFileSync(new URL(`bed-${name}.wav`, dir), render({ notes: [], chords: chords.map(([b, c]) => ({ b, c })), len: A.bedBeats ?? 12 }, { wrap: true }));
+console.log(outDir + ":", Object.keys(A.segments).map((s) => `${s} ${flatten(A.segments[s]).len} beats`).join(", "));
