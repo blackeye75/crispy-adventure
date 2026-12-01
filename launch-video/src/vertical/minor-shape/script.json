@@ -1,0 +1,10 @@
+[
+  { "id": "hook", "say": ["This whole progression is one shape.", "Stay to the end for why."], "show": "This whole progression is *one shape*." },
+  { "id": "level", "say": ["One shape, part two: every minor chord.", "Difficulty: easy. Guitar or keyboard."], "show": "One shape, part 2: *every minor chord* · Easy" },
+  { "id": "shape", "say": ["Start with E minor.", "Slide it up, and bar one finger across all six strings."], "show": "E minor, slid up, *one finger across all six strings*." },
+  { "id": "move", "say": ["The note on the low string names the chord.", "Fret five: A minor.", "Fret ten: D minor.", "Fret twelve: E minor."], "show": "The low string names it: fret 5 *Am*, fret 10 *Dm*, fret 12 *Em*." },
+  { "id": "piano", "say": ["On piano, minor is one shape too:", "from the root, count three keys up, then four more, black keys included."], "show": "Piano: root, *+3 keys*, then *+4 keys*. Same shape for every minor chord." },
+  { "id": "major", "say": ["The twist: on the G string, go one fret higher,", "and every chord turns major."], "show": "The twist: G string *one fret higher* and every chord turns *major*." },
+  { "id": "challenge", "say": ["Quick test: which minor chord is at fret eight?", "Comment it."], "show": "Which minor chord is at *fret 8*? Comment it." },
+  { "id": "why", "say": ["Here's why it works.", "A minor chord is always the root, then three half steps, then four more.", "Slide the shape and those gaps stay the same, so only the name changes."], "show": "Here's why it works: minor = root *+3 +4*. The shape keeps the gaps, *only the name changes*." }
+]

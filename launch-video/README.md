@@ -70,6 +70,7 @@ npx remotion render ReelMajorScale out/fretkey-reel-18-major-scale-vertical.mp4 
 npx remotion render ReelMinorScale out/fretkey-reel-19-minor-scale-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # lesson: natural minor scale (Medium)
 npx remotion render ReelBirthday out/fretkey-reel-20-birthday-improvise-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # improvise on Happy Birthday, major + minor (neon); audio: node scripts/make-arrangement-music.mjs src/vertical/birthday/arrangement.json public/vertical/birthday
 npx remotion render ReelBlackKeys out/fretkey-reel-21-pattern-1-black-keys-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Pattern #1, black keys (pop style); audio: node scripts/make-arrangement-music.mjs src/vertical/black-keys/arrangement.json public/vertical/black-keys
+npx remotion render ReelMinorShape out/fretkey-reel-22-one-shape-minor-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # One shape #2, every minor chord (pop style); audio: node scripts/make-arrangement-music.mjs src/vertical/minor-shape/arrangement.json public/vertical/minor-shape
 npx remotion render ReelFourChords out/fretkey-reel-6-four-chords-vertical.mp4 --codec=h264 --crf=18   # moderate
 ```
 
