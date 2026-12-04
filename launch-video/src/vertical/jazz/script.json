@@ -1,0 +1,7 @@
+[
+  {"id": "hook", "say": ["Four basic chords, plus one tiny change, and it's jazz.", "Can you hear the change? Comment your guess."], "show": "4 basic chords + *one tiny change* = jazz. *Comment your guess:* what changed?"},
+  {"id": "plain", "say": ["First, plain.", "Each chord: play a white key, skip one, play, skip, play."], "show": "Plain: *play one, skip one*, play, skip, play. *Am · Dm · G · C*"},
+  {"id": "twist", "say": ["The twist: skip once more, and add a fourth note."], "show": "The twist: *skip once more* and add a *4th note*."},
+  {"id": "guitar", "say": ["On guitar, they're four open shapes."], "show": "Guitar: *Am7 · Dm7 · G7 · Cmaj7*, all open shapes."},
+  {"id": "why", "say": ["Here's why it works.", "That fourth note is the seventh: the colour of jazz.", "And each chord climbs four letters to the next. A to D, D to G, G to C."], "show": "Here's why: the *7th* is jazz colour, and each chord climbs *4 letters*: A→D→G→C."}
+]

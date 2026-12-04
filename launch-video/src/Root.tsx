@@ -34,6 +34,9 @@ import { MAJOR_SCALE_FRAMES, MajorScaleCover, MajorScaleReel, MINOR_SCALE_FRAMES
 import { BIRTHDAY_FRAMES, BirthdayCover, BirthdayReel } from "./vertical/birthday/BirthdayReel";
 import { BLACK_KEYS_FRAMES, BlackKeysCover, BlackKeysReel } from "./vertical/black-keys/BlackKeysReel";
 import { MINOR_SHAPE_FRAMES, MinorShapeCover, MinorShapeReel } from "./vertical/minor-shape/MinorShapeReel";
+import { JAZZ_FRAMES, JazzCover, JazzReel } from "./vertical/jazz/JazzReel";
+import { FIND_C_FRAMES, FindCCover, FindCReel } from "./vertical/find-c/FindCReel";
+import { VICTORY_FRAMES, VictoryCover, VictoryReel } from "./vertical/victory/VictoryReel";
 import { PROMO2_FRAMES, Promo2Cover, PromoReel as Promo2Reel } from "./vertical/promo2/PromoReel";
 import { CoverBarre, CoverBittersweet, CoverChordQuiz, CoverEarTest, CoverPentatonic, CoverSus, CoverFourChords, CoverHomeChord, CoverMajorMinor, CoverPowerChord, CoverTwelve } from "./vertical/Covers";
 import { FPS } from "./theme";
@@ -71,6 +74,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ReelBirthday" component={BirthdayReel} durationInFrames={BIRTHDAY_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelBlackKeys" component={BlackKeysReel} durationInFrames={BLACK_KEYS_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelMinorShape" component={MinorShapeReel} durationInFrames={MINOR_SHAPE_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelJazz" component={JazzReel} durationInFrames={JAZZ_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelFindC" component={FindCReel} durationInFrames={FIND_C_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelVictory" component={VictoryReel} durationInFrames={VICTORY_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelMajorMinor" component={MajorMinorReel} durationInFrames={MAJOR_MINOR_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelFourChords" component={FourChordsReel} durationInFrames={FOUR_CHORDS_FRAMES} width={1080} height={1920} fps={FPS} />
     {/* Covers for the 9:16 lesson reels. */}
@@ -93,6 +99,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CoverBirthday" component={BirthdayCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverBlackKeys" component={BlackKeysCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverMinorShape" component={MinorShapeCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverJazz" component={JazzCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverFindC" component={FindCCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverVictory" component={VictoryCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverFourChords" component={CoverFourChords} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     {/* Story posters: stills, 1080 × 1920. */}
     <Composition id="PosterUsp" component={PosterUsp} durationInFrames={1} width={1080} height={1920} fps={FPS} />

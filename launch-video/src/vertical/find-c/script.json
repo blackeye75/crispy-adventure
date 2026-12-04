@@ -1,0 +1,8 @@
+[
+  {"id": "hook", "say": ["Find C on any piano in one second.", "Which one is C? Comment one, two, or three."], "show": "Find *C* on any piano in 1 second. Which is C? *Comment 1, 2 or 3.*"},
+  {"id": "groups", "say": ["Look at the black keys.", "They come in twos, and threes."], "show": "Black keys come in *twos* and *threes*."},
+  {"id": "rule", "say": ["C is the white key just left of the two.", "So, the answer is two."], "show": "*C* = the white key just left of the *two*. Answer: *2*."},
+  {"id": "every", "say": ["Every C on the piano. Same spot."], "show": "Every *C*, the same spot. *Every piano.*"},
+  {"id": "bonus", "say": ["Bonus: F is just left of the three."], "show": "Bonus: *F* = just left of the *three*."},
+  {"id": "why", "say": ["Here's why it works.", "The twos and threes repeat every twelve keys,", "and so do the notes. Same pattern, same note."], "show": "Here's why: the *2s and 3s* repeat every 12 keys, and *so do the notes*."}
+]

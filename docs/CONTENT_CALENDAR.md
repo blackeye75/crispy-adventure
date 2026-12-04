@@ -1,0 +1,65 @@
+# Content calendar: reels
+
+The topic lists for Instagram reels. Rules for making them are in `CLAUDE.md` ("Marketing videos and lesson reels").
+Tick a topic when its reel is made, with the reel number, so no topic is repeated with the same promise.
+
+## Pattern series (all standard theory)
+
+### Chord patterns
+
+1. [x] **The emotional minor swap:** C → F → Fm → C. Changing one chord to minor gives goosebumps. *Done as reel 10 (bittersweet, minor iv); don't repeat with the same promise.*
+2. [x] **The "victory" ending:** A♭ → B♭ → C (♭VI → ♭VII → I). It sounds like a level-complete fanfare. *Reel 25, Pattern #3; twist: end on C minor.*
+3. [x] **Instant jazz:** Am → Dm → G → C. Twist: add 7ths (Am7, Dm7, G7, Cmaj7) and it's suddenly jazz. *Reel 23, Pattern #2.*
+4. [ ] **Spanish in 4 chords:** Am → G → F → E. Twist: strum it faster and it sounds like flamenco.
+5. [ ] **The spy/detective sound:** hold Am while one note walks down A → G♯ → G → F♯.
+6. [ ] **The four chords, re-ordered:** C–G–Am–F is happy. Start on Am instead (Am–F–C–G) and it turns emotional.
+
+### Shapes and riffs
+
+7. [x] **Black keys only:** any order sounds good, because the black keys form a pentatonic scale. Twist: change which note feels like home, and the mood flips between major and minor. *Reel 21, Pattern #1.*
+8. [ ] **Anchor fingers (guitar):** G → Cadd9 → Em7 → Dsus4, keeping the 3rd fret on the top two strings the whole time. It sounds pro and is easy to play. *Guitar-only, so it needs the owner's real clip for the hook.*
+9. [ ] **The boogie bass line:** notes 1–3–5–6–♭7–6–5–3 over any chord give instant blues. Twist: use it in the minor version.
+10. [ ] **Sus to the real chord:** Dsus4 → D, Asus2 → A. One move makes any strum sound "produced". *Reel 14 covered sus chords; needs a new payoff.*
+11. [ ] **The walk-up:** G, then A, then B, then C. Step through the notes between two chords and the change sounds smooth.
+
+### Melody and lead patterns
+
+12. [ ] **Groups of three:** play the scale as 1-2-3, 2-3-4, 3-4-5… and it sounds like a shred lick.
+13. [ ] **Add a second voice:** play a melody, then add the scale note a third above each note. It sounds like two singers.
+14. [ ] **The jazz slide-in:** hit the note one fret below the target first, then slide up into it.
+15. [ ] **The pretty arpeggio:** play notes 1–5–8–10 of any chord, i.e. root, fifth, octave and the 3rd an octave up. It's beautiful on any chord. Twist: lower the 10th by a half step for the minor version.
+
+## Beginner reels (40–60 s ideas; now made at 30–40 s)
+
+### Ear training and listening
+
+1. [ ] **Happy or sad? Part 2:** five chords, 3 seconds each, then the answer reveal. Make parts 3 and 4 harder by adding sus and 7th chords. *Reel 15 was part 1.*
+2. [ ] **Name the feeling:** play major, minor, sus, diminished and major 7th chords, and viewers comment the emotion each one gives them.
+3. [ ] **Which chord comes next?** Play C, F, G… then stop. The answer is C, because your ear wants to go home.
+4. [ ] **Higher or lower?** Two notes play; guess which is higher, getting harder each round.
+5. [ ] **Same song, but sad:** Twinkle Twinkle in major, then in minor, in 30 seconds.
+6. [ ] **The horror-movie chord:** one diminished chord, and why it sounds tense.
+
+### "One shape" tricks
+
+7. [x] **One shape, every major chord:** the E-shape barre slid up the neck, naming each chord as it moves. *Reel 12 (2,500 views).*
+8. [x] **The same for minor:** the Em-shape barre, moving the same way. *Reel 22 (487 views: a sequel with the same promise underperforms).*
+9. [ ] **Find any note in 10 seconds:** the octave shape is two frets up and two strings up. For example, the 3rd fret on the low E string is G, and so is the 5th fret on the D string.
+10. [ ] **Piano: any major chord with one counting rule.** From the root, count 4 keys up (black keys too), then 3 more. Minor is 3 then 4.
+
+### Super-beginner basics
+
+11. [x] **Only 12 notes in all of Western music:** the musical alphabet. *Reel 4.*
+12. [x] **Find C on any piano in 1 second:** it's the white key just left of each pair of black keys. *Reel 24, Find it fast #1; bonus: F is left of the three.*
+13. [ ] **Remember your guitar strings:** E A D G B E, with a funny mnemonic.
+14. [ ] **Tune by ear with the 5th-fret rule:** fret 5 on one string matches the next open string, except the G string, where you use fret 4 to match B.
+15. [ ] **3 chords, 5 songs:** C, F and G play Happy Birthday, Twinkle Twinkle, Jingle Bells, Old MacDonald and Mary Had a Little Lamb (all public domain). *Check every chord chart before making it.*
+16. [ ] **Sa Re Ga = Do Re Mi = C D E:** one scale in three naming systems, for the Indian audience.
+17. [ ] **The capo trick:** the same easy shapes in any key.
+
+## Visual styles
+
+- **Bright pop** (yellow, coral, blue, navy): the Pattern series and shape tricks.
+- **Notebook doodle** (cream paper, marker ink, hand-drawn circles): super-beginner basics ("Find it fast").
+- **Arcade game** (pixel score, levels, lives): ear quizzes. *Not made yet.*
+- **Black and gold:** full lesson videos only.

@@ -45,3 +45,6 @@ Covers for the vertical lesson reels. Content stays inside the 3:4 profile-grid 
 - `reel-20-cover-birthday.png`: Neon, "Happy Birthday… with a solo" (Medium, improvise)
 - `reel-21-cover-black-keys.png`: Pop style, "Pattern #1: Only the black keys" (Easy)
 - `reel-22-cover-minor-shape.png`: Pop style, "One shape #2: every minor chord" (Easy)
+- `reel-23-cover-instant-jazz.png`: Pop style, "Pattern #2: Instant jazz" (Easy)
+- `reel-24-cover-find-c.png`: Notebook style, "Find it fast #1: Find C in 1 second" (Easy)
+- `reel-25-cover-victory.png`: Pop style, "Pattern #3: The victory ending" (Easy)

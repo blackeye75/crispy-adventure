@@ -152,12 +152,23 @@ To keep people watching to the end:
 
 1. **0–3 s, the show-off version first:** it plays before anything is explained.
 2. **Difficulty badge and pattern number** stay on screen the whole time.
-3. **The pattern, shown on both piano and guitar,** slowly enough to copy.
-4. **The twist:** one logical change gives a new sound (happy to sad, plain to jazzy).
-5. **A comment challenge** ("try it and comment happy or sad").
-6. **Always end with "Here's why it works":** the last spoken line explains the theory in one or two sentences. Follow and save prompts appear only as on-screen text during it.
+3. **A comment question in the first 5 seconds,** both spoken and on screen ("Happy or sad? Comment before the answer."). The answer comes later.
+4. **The pattern, piano first, then guitar,** slowly enough to copy. A "Save this" sticker appears while the pattern is on screen, not at the end.
+5. **The twist:** one logical change gives a new sound (happy to sad, plain to jazzy).
+6. **Always end with "Here's why it works":** the last spoken line explains the theory in one or two sentences. Follow prompts appear only as on-screen text during it.
 
-Pattern videos are 40–60 seconds long and use the bright pop style: sunny yellow, coral, blue and navy, white cards with solid offset shadows, chunky type and bouncy motion. Encourage the owner to add a real-instrument clip, because show-off videos live or die by sound.
+Pattern videos are 30–40 seconds long and use the bright pop style: sunny yellow, coral, blue and navy, white cards with solid offset shadows, chunky type and bouncy motion. Encourage the owner to add a real-instrument clip, because show-off videos live or die by sound.
+
+**Reach rules for short reels** (from the December 2026 insights: Pattern #1 had 46.5% skip and 1,394 views; the one-shape sequel 58.8% skip and 487; the Happy Birthday solo 62.6% skip and 573. Skip rate in the first 3 seconds decides reach.):
+
+- **The first frame must make sense to someone who has never played:** one big instrument, one lit idea, and a concrete promise in plain words ("Only the black keys: it sounds good every time"). No dense diagrams, fret numbers or theory words in the first 3 seconds.
+- **Piano first for hooks.** Everyone can picture a keyboard. Guitar comes second, after the viewer is hooked.
+- **No synthesised guitar in a hook.** Use piano samples, or ask the owner for a real clip of their hands.
+- **Deliver the trick by about 12 seconds.** The average viewer leaves at 6–14 seconds. Beginner and pattern reels run 30–40 seconds.
+- **Ask for the comment early** (first 5 seconds). End-of-video challenges get no comments because almost nobody reaches them. Suggest the owner pins a comment with the question.
+- **Don't re-run a topic that already did well** with the same promise. A sequel needs a new payoff.
+- **Numbered series** (Pattern #N, Find it fast #N) so following has an obvious reason.
+- Pick the next topics from `docs/CONTENT_CALENDAR.md` and tick them off there when a reel is made.
 
 Other rules:
 

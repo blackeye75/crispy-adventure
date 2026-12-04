@@ -192,3 +192,32 @@ export const Close = ({ f, voice }: { f: number; voice: number }) => (
     <div style={{ ...lift(f, 0.7 * voice), fontFamily: sans, fontSize: 40, color: C.text, marginTop: 26 }}>Be among the first to play.</div>
   </AbsoluteFill>
 );
+
+// ---- arrangement segments (reels with an arrangement.json, 120 bpm) --------------------------------------------------------
+/** Frames per beat at 120 bpm and 30 fps. */
+export const BEAT = 15;
+type Arrangement = { parts: Record<string, { len: number; notes: number[][]; chords: (string | number)[][] }>; segments: Record<string, string[]> };
+export type Segment = { notes: { b: number; m: number; d: number }[]; chords: { b: number; c: string }[]; len: number; frames: number };
+
+/** Each segment of an arrangement flattened onto one beat line, as scripts/make-arrangement-music.mjs renders it. */
+export const segmentsOf = (A: Arrangement): Record<string, Segment> => Object.fromEntries(Object.entries(A.segments).map(([k, names]) => {
+  const seg: Segment = { notes: [], chords: [], len: 0, frames: 0 };
+  for (const n of names) {
+    const p = A.parts[n];
+    p.notes.forEach(([b, m, d]) => seg.notes.push({ b: seg.len + b, m, d }));
+    p.chords.forEach(([b, c]) => seg.chords.push({ b: seg.len + Number(b), c: String(c) }));
+    seg.len += p.len;
+  }
+  return [k, { ...seg, frames: seg.len * BEAT + 12 }];
+}));
+
+/** At `beat` inside a segment: the keys held down, bursts for keys just struck (with their age in frames) and the chord. */
+export const struck = (seg: Segment, beat: number) => ({
+  held: seg.notes.filter(({ b, d }) => beat >= b && beat < b + Math.max(d, 0.5)).map(({ m }) => m),
+  rings: seg.notes.filter(({ b }) => beat >= b && (beat - b) * BEAT < 14).map(({ m, b }): [number, number] => [m, (beat - b) * BEAT]),
+  chord: [...seg.chords].reverse().find(({ b }) => beat >= b)?.c,
+});
+
+/** A music bed's volume: `level`, fading in and out, and dropping away during each [start, end] frame range. */
+export const ducked = (v: number, total: number, quiet: [number, number][], level = 0.15) =>
+  level * Math.min(1, ...quiet.map(([a, b]) => interpolate(v, [a - 8, a, b + 8, b + 18], [1, 0, 0, 1], LINEAR))) * interpolate(v, [0, 10, total - 30, total], [0, 1, 1, 0], LINEAR);

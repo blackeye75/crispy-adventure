@@ -1,0 +1,7 @@
+[
+  {"id": "hook", "say": ["Three chords that sound like you just won.", "What does it remind you of? Comment."], "show": "3 chords that sound like *you just won*. Reminds you of…? *Comment.*"},
+  {"id": "piano", "say": ["Play A flat, B flat, then C.", "One hand shape, moving up two keys each time."], "show": "*A♭ → B♭ → C*. One hand shape, up *2 keys* each time."},
+  {"id": "guitar", "say": ["On guitar: one barre shape, at frets four, six, and eight."], "show": "Guitar: one barre shape at frets *4 · 6 · 8*."},
+  {"id": "twist", "say": ["Now the twist: make the last chord minor."], "show": "The twist: end on *C minor*…"},
+  {"id": "why", "say": ["Here's why it works.", "A flat and B flat are borrowed from C minor, so they sound dark.", "Then they climb, step by step, into bright C major."], "show": "Here's why: *A♭ and B♭* are borrowed from C minor, then climb into *bright C major*."}
+]

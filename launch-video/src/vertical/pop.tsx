@@ -94,3 +94,30 @@ export const PopChrome = ({ tag, level, promise, chapters, chapter, f, len, titl
 
   </>
 );
+
+/**
+ * A pop chord box: six strings, four frets, inside a sticker card. `frets` runs from string 6 to string 1, "x" for not
+ * played, 0 for open. `base` above 1 draws a barre across all six strings at that fret and labels it.
+ */
+export const PopChordBox = ({ name, frets, base = 1, on = true, style }: { name: string; frets: (number | "x")[]; base?: number; on?: boolean; style?: CSSProperties }) => {
+  const S = 48, F = 44, X = 72, Y = 40;
+  return (
+    <div style={{ ...card, backgroundColor: on ? P.white : P.cream, padding: "16px 24px 8px", display: "flex", flexDirection: "column", alignItems: "center", opacity: on ? 1 : 0.55, ...style }}>
+      <div style={{ fontSize: 48, fontWeight: 800, color: P.navy, lineHeight: 1.2 }}>{name}</div>
+      <svg width={S * 5 + X * 2} height={F * 4 + Y + 16}>
+        <rect x={X} y={Y - (base > 1 ? 2 : 8)} width={S * 5} height={base > 1 ? 4 : 10} fill={P.navy} />
+        {base > 1 && <text x={X - 26} y={Y + F * 0.5 + 10} textAnchor="end" fontFamily={sans} fontSize={28} fontWeight={800} fill={P.navy}>{base}fr</text>}
+        {Array.from({ length: 6 }, (_, s) => <rect key={s} x={X + s * S - 1.5} y={Y} width={3} height={F * 4} fill={P.navy} />)}
+        {Array.from({ length: 4 }, (_, f) => <rect key={f} x={X} y={Y + (f + 1) * F - 1.5} width={S * 5} height={3} fill={P.navy} opacity={0.5} />)}
+        {base > 1 && <rect x={X - 18} y={Y + F * 0.5 - 18} width={S * 5 + 36} height={36} rx={18} fill={P.coral} stroke={P.navy} strokeWidth={3} />}
+        {frets.map((fr, s) => {
+          const x = X + s * S;
+          if (fr === "x") return <text key={s} x={x} y={Y - 14} textAnchor="middle" fontFamily={sans} fontSize={30} fontWeight={800} fill={P.navy}>×</text>;
+          if (fr === 0) return <circle key={s} cx={x} cy={Y - 22} r={11} fill="none" stroke={P.navy} strokeWidth={4} />;
+          if (base > 1 && fr === base) return null; // under the barre
+          return <circle key={s} cx={x} cy={Y + (fr - base + 0.5) * F} r={20} fill={P.coral} stroke={P.navy} strokeWidth={3} />;
+        })}
+      </svg>
+    </div>
+  );
+};
