@@ -5,13 +5,16 @@ import { isTimeZone } from "../review/streak";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(80);
 
-export type Instrument = "guitar" | "piano";
+export const INSTRUMENTS = ["guitar", "piano", "bass"] as const;
+export type Instrument = (typeof INSTRUMENTS)[number];
+/** Display names, in toggle order. */
+export const INSTRUMENT_NAMES: [Instrument, string][] = [["guitar", "Guitar"], ["piano", "Piano"], ["bass", "Bass"]];
 export const DAILY_GOALS = [5, 10, 15, 20] as const;
 
 /** PATCH /me. The first call must carry instrument, level, dailyGoalMinutes and timezone: it creates the profile. */
 export const profilePatchSchema = z.object({
   displayName: z.string().trim().min(1).max(60),
-  instrument: z.enum(["guitar", "piano"]),
+  instrument: z.enum(INSTRUMENTS),
   leftHanded: z.boolean(),
   noteNaming: z.enum(NOTE_NAMINGS),
   level: z.enum(["beginner", "intermediate", "advanced"]),

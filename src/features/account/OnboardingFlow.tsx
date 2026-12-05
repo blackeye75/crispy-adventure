@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DAILY_GOALS, type Instrument } from "@/core/schemas/api";
+import { DAILY_GOALS, INSTRUMENT_NAMES, type Instrument } from "@/core/schemas/api";
 import { soundPlayback, type BlockOf } from "@/core/schemas/content";
 import { PlayButton } from "@/features/lesson-player/PlayButton";
 import { Button } from "@/components/ui/button";
@@ -112,7 +112,7 @@ export function OnboardingFlow({ initial }: { initial: Prefs }) {
   return (
     <div className={shell}>
       <h1 className="text-4xl">Set up your path</h1>
-      <Choice legend="Which instrument do you play?" value={prefs.instrument} options={[["guitar", "Guitar"], ["piano", "Piano"]]} onChange={(instrument) => setPrefs({ ...prefs, instrument })} />
+      <Choice legend="Which instrument do you play?" value={prefs.instrument} options={INSTRUMENT_NAMES} onChange={(instrument) => setPrefs({ ...prefs, instrument })} />
       <Choice legend="How much music theory do you know?" value={prefs.level} options={LEVELS} onChange={(level) => setPrefs({ ...prefs, level })} />
       <Choice legend="Daily goal" value={prefs.dailyGoalMinutes} options={DAILY_GOALS.map((n) => [n, `${n} min`] as [number, string])} onChange={(dailyGoalMinutes) => setPrefs({ ...prefs, dailyGoalMinutes })} />
       {error && <p role="alert" className="text-destructive">{error}</p>}

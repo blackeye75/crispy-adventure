@@ -2,10 +2,10 @@
 
 import { Metronome, Pause, Play, Repeat, TrendingUp, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { STANDARD_TUNING } from "@/core/instruments/fretboard";
+import { BASS_5_TUNING, BASS_TUNING, STANDARD_TUNING } from "@/core/instruments/fretboard";
 import { loopSection, SILENT_BAR, trainerBpm } from "@/core/instruments/practice";
 import { playbackSteps, resolveCanvas, type Marker } from "@/core/instruments/resolveCanvas";
-import { canvasToQuery, type CanvasShow, type CanvasState } from "@/core/schemas/canvas";
+import { canvasToQuery, keyboardFor, type CanvasShow, type CanvasState } from "@/core/schemas/canvas";
 import { CHORDS, chordIntervals } from "@/core/theory/chords";
 import { INTERVALS } from "@/core/theory/intervals";
 import { glyphs, midi, respellRoot, rootChoices, spellMidi } from "@/core/theory/notes";
@@ -26,6 +26,7 @@ const PROGRESSIONS = [
   { name: "12-bar blues", numerals: ["I", "I", "I", "I", "IV", "IV", "I", "I", "V", "IV", "I", "I"] },
 ];
 const DROP_D = ["D2", ...STANDARD_TUNING.slice(1)];
+const TUNINGS: [string, readonly string[]][] = [["Guitar standard", STANDARD_TUNING], ["Guitar drop D", DROP_D], ["Bass 4-string", BASS_TUNING], ["Bass 5-string", BASS_5_TUNING]];
 const KINDS = ["scale", "chord", "interval", "progression"] as const;
 const DEFAULT_SHOW: { [K in (typeof KINDS)[number]]: Extract<CanvasShow, { kind: K }> } = {
   scale: { kind: "scale", scale: "major" },
@@ -195,8 +196,8 @@ export function TheoryCanvas({ initial }: { initial: CanvasState }) {
             </label>
             <label className="flex flex-col gap-1.5">
               Tuning
-              <select className={field} value={guitar.tuning.join("-")} onChange={(e) => change({ guitar: { ...guitar, tuning: e.target.value.split("-") } })}>
-                {[...new Map([["Standard", STANDARD_TUNING], ["Drop D", DROP_D], ["Custom", guitar.tuning]].map(([name, t]) => [(t as string[]).join("-"), name as string]))].map(([value, name]) => (
+              <select className={field} value={guitar.tuning.join("-")} onChange={(e) => { const tuning = e.target.value.split("-"); change({ guitar: { ...guitar, tuning }, keyboard: keyboardFor(tuning) }); }}>
+                {(TUNINGS.some(([, t]) => t.join("-") === guitar.tuning.join("-")) ? TUNINGS : [...TUNINGS, ["Custom", guitar.tuning] as const]).map(([name, t]) => [t.join("-"), name]).map(([value, name]) => (
                   <option key={value} value={value}>{name} ({value.replace(/\d/g, "").replace(/-/g, " ")})</option>
                 ))}
               </select>

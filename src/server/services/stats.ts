@@ -1,4 +1,5 @@
 import { currentStreak, localDate } from "@/core/review/streak";
+import { strandFits } from "@/core/schemas/content";
 import type { Viewer } from "../auth/session";
 import { PracticeSessionModel, ReviewItemModel } from "../db/models";
 import { getPath } from "./content";
@@ -16,7 +17,6 @@ export async function getStats(viewer: Viewer, now = new Date()) {
     PracticeSessionModel.find({ userId: viewer.userId }).sort({ date: -1 }).lean(),
     ReviewItemModel.find({ userId: viewer.userId }, { intervalDays: 1, dueAt: 1 }).lean(),
   ]);
-  const other = profile.instrument === "guitar" ? "piano" : "guitar";
   const sum = (pick: (s: (typeof sessions)[number]) => number) => sessions.reduce((total, s) => total + pick(s), 0);
   const accuracy = (correct: number, answered: number) => (answered ? correct / answered : null);
 
@@ -30,7 +30,7 @@ export async function getStats(viewer: Viewer, now = new Date()) {
     },
     history: sessions.slice(0, HISTORY_DAYS).map((s) => ({ date: s.date, minutes: Math.round(s.minutes), accuracy: accuracy(s.drillsCorrect, s.drillsAnswered) })),
     topics: path.flatMap((track) => track.levels).flatMap((level) => level.modules.map((m) => {
-      const lessons = m.lessons.filter((l) => l.strand !== other);
+      const lessons = m.lessons.filter((l) => strandFits(l.strand, profile.instrument));
       return { level: level.level, title: m.title, done: lessons.filter((l) => l.completed).length, total: lessons.length };
     })).filter((topic) => topic.total > 0),
     review: {

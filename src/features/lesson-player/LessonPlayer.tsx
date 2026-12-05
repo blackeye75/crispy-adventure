@@ -9,7 +9,7 @@ import { BuildQuiz, ChoiceQuiz, FindQuiz } from "@/features/drills/drills";
 import { NotationBlock } from "@/features/notation/Notation";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
-import type { Instrument } from "@/core/schemas/api";
+import { INSTRUMENT_NAMES, type Instrument } from "@/core/schemas/api";
 import { track } from "@/lib/analytics";
 import { api } from "@/lib/api";
 import type { Today } from "@/server/services/profile";
@@ -131,7 +131,7 @@ export function LessonPlayer({ lesson, next, instrument: initialInstrument, left
           })}
         </ol>
         <div className="ml-auto">
-          <Segmented label="Instrument" value={instrument} options={[["guitar", "Guitar"], ["piano", "Piano"]]} onChange={setInstrument} />
+          <Segmented label="Instrument" value={instrument} options={INSTRUMENT_NAMES} onChange={setInstrument} />
         </div>
       </header>
 

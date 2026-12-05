@@ -6,10 +6,11 @@ import { canvasShowSchema, pitchSchema } from "./canvas";
 import { notationSteps, parseNotation } from "./notation";
 import { fingersFit } from "./hands";
 import { parseTab } from "./tab";
+import { INSTRUMENTS, type Instrument } from "./api";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const noteName = z.string().regex(/^[A-G](#|b)?$/);
-const instrument = z.enum(["guitar", "piano"]);
+const instrument = z.enum(INSTRUMENTS);
 const bpm = z.number().int().min(30).max(240);
 /** Written music in the text form of ./notation.ts. */
 const notation = z.string().refine((value) => {
@@ -211,14 +212,17 @@ export const lessonSchema = z.object({
   concepts: z.array(slug).min(1),
   track: slug.default("theory"),
   stage: z.enum(["basic", "intermediate", "advanced"]).default("basic"),
-  /** Core lessons suit both instruments; guitar and piano lessons apply the idea on one. */
-  strand: z.enum(["core", "guitar", "piano", "ear", "rhythm"]).default("core"),
+  /** Core lessons suit every instrument; guitar, piano and bass lessons apply the idea on one. */
+  strand: z.enum(["core", ...INSTRUMENTS, "ear", "rhythm"]).default("core"),
   needs: z.array(slug).default([]),
   // Always the same four steps, in order.
   steps: z.tuple([step("understand"), step("listen"), step("learn"), step("practice")]),
 })
   .refine((l) => l.steps[1].blocks.some((b) => b.type === "audio"), "the Listen step needs an audio block")
   .refine((l) => l.steps[3].blocks.some(isQuiz), "the Practice step needs at least one drill");
+
+/** Whether a lesson's strand is for a learner on this instrument: every strand except the other instruments' own. */
+export const strandFits = (strand: Lesson["strand"], instrument: Instrument) => !(INSTRUMENTS as readonly string[]).includes(strand) || strand === instrument;
 
 export type Track = z.infer<typeof trackSchema>;
 export type Module = z.infer<typeof moduleSchema>;

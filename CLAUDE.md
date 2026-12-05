@@ -6,10 +6,11 @@ Guidance for Claude Code in this repository. Also read `AGENTS.md` (Next.js 16 n
 - `docs/CURRICULUM.md` — everything the app teaches, plus the theory reference tables that `src/core/theory` must match
 - `docs/PLAYING.md` — technique tracks (strumming, lead and solos, fingerstyle, piano accompaniment, melody and solo piano, musicianship), their theory prerequisites, and the extra lesson blocks they need
 - `docs/CANVAS.md` — spec for the Theory Canvas, the linked fretboard + keyboard + theory panel that is the product's signature screen
+- `docs/BASS.md` — bass guitar: constants, how bass shows in theory lessons, and the bass playing syllabus
 
 ## What we are building
 
-**Working name: Fretkey** (rename freely). A subscription web app that teaches music theory from basics to advanced, *on the instrument*: guitar and piano. Every lesson follows the same four steps:
+**Working name: Fretkey** (rename freely). A subscription web app that teaches music theory from basics to advanced, *on the instrument*: guitar, piano and bass guitar. Every lesson follows the same four steps:
 
 1. **Understand** – a short, plain-language explanation
 2. **Listen** – hear the concept (played samples, no reading required)
@@ -90,7 +91,7 @@ src/
 ## Music correctness (non-negotiable)
 
 - Spell notes correctly for the key: F# major has E#, not F. Use `tonal` and the helpers in `src/core/theory`; never build note names by string hacks.
-- Guitar default is standard tuning E2 A2 D3 G3 B3 E4, but tuning is a parameter, never a constant buried in a component.
+- Guitar default is standard tuning E2 A2 D3 G3 B3 E4; bass default is E1 A1 D2 G2 (5-string adds B0). Tuning is a parameter, never a constant buried in a component.
 - Support left-handed fretboard and both note-name systems where shown (C D E… and optional Sa Re Ga / Do Re Mi later).
 - Every function in `src/core/theory` and `src/core/instruments` needs unit tests with real musical cases.
 - Formulas for intervals, scales and chords must match the reference tables in `docs/CURRICULUM.md`; write tests that assert them.

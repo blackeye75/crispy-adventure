@@ -1,4 +1,5 @@
 import { Check, Circle, Flame, Lock } from "lucide-react";
+import { strandFits } from "@/core/schemas/content";
 import Link from "next/link";
 import type { LessonSummary, Path } from "@/server/services/content";
 import { Button } from "@/components/ui/button";
@@ -6,13 +7,12 @@ import type { Instrument } from "@/core/schemas/api";
 import type { Me } from "@/server/services/profile";
 
 export const LEVEL_NAMES = ["Foundations", "Building blocks", "Harmony basics", "Fluency on the instrument", "Colour and movement", "Advanced"];
-const STRAND_NAMES: Partial<Record<LessonSummary["strand"], string>> = { guitar: "Guitar", piano: "Piano", ear: "Ear", rhythm: "Rhythm" };
+const STRAND_NAMES: Partial<Record<LessonSummary["strand"], string>> = { guitar: "Guitar", piano: "Piano", bass: "Bass", ear: "Ear", rhythm: "Rhythm" };
 
 /** Lessons a learner on this instrument is expected to take, in path order. */
 function progress(path: Path, instrument: Instrument) {
-  const other = instrument === "guitar" ? "piano" : "guitar";
   const mine = path.flatMap((t) => t.levels).flatMap((l) => l.modules).flatMap((m) => m.lessons.map((l) => ({ ...l, module: m.title })))
-    .filter((l) => !l.locked && l.strand !== other);
+    .filter((l) => !l.locked && strandFits(l.strand, instrument));
   return { mine, done: mine.filter((l) => l.completed).length, next: mine.find((l) => !l.completed) };
 }
 

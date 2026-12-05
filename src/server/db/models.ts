@@ -1,4 +1,5 @@
 import { model, models, Schema, type Model } from "mongoose";
+import { INSTRUMENTS, type Instrument } from "@/core/schemas/api";
 
 // Content collections are written only by `npm run seed`, which validates every document with Zod
 // first, so Mongoose just stores what it is given.
@@ -16,7 +17,7 @@ const appModel = <T>(name: string, collection: string, schema: Schema<T>): Model
 export type Profile = {
   userId: string;
   displayName: string;
-  instrument: "guitar" | "piano";
+  instrument: Instrument;
   leftHanded: boolean;
   noteNaming: "letters" | "solfege" | "sargam";
   level: "beginner" | "intermediate" | "advanced";
@@ -27,7 +28,7 @@ export type Profile = {
 export const ProfileModel = appModel<Profile>("Profile", "profiles", new Schema<Profile>({
   userId: { type: String, required: true, unique: true },
   displayName: { type: String, required: true },
-  instrument: { type: String, enum: ["guitar", "piano"], required: true },
+  instrument: { type: String, enum: INSTRUMENTS, required: true },
   leftHanded: { type: Boolean, default: false },
   noteNaming: { type: String, enum: ["letters", "solfege", "sargam"], default: "letters" },
   level: { type: String, enum: ["beginner", "intermediate", "advanced"], required: true },

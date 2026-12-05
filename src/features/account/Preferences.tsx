@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { DAILY_GOALS, type Instrument } from "@/core/schemas/api";
+import { DAILY_GOALS, INSTRUMENT_NAMES, type Instrument } from "@/core/schemas/api";
 import type { NoteNaming } from "@/core/theory/syllables";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
@@ -30,7 +30,7 @@ export function PreferencesForm({ initial }: { initial: Prefs }) {
   return (
     <section aria-label="Preferences" className="flex flex-col gap-6 rounded-2xl border bg-card p-6">
       <h2 className="text-2xl">Preferences</h2>
-      <Choice legend="Instrument" value={prefs.instrument} options={[["guitar", "Guitar"], ["piano", "Piano"]]} onChange={(instrument) => change({ instrument })} />
+      <Choice legend="Instrument" value={prefs.instrument} options={INSTRUMENT_NAMES} onChange={(instrument) => change({ instrument })} />
       <Choice legend="Daily goal" value={prefs.dailyGoalMinutes} options={DAILY_GOALS.map((n) => [n, `${n} min`] as [number, string])} onChange={(dailyGoalMinutes) => change({ dailyGoalMinutes })} />
       <div className="flex flex-col gap-2">
         <Choice legend="Note names on the instruments" value={prefs.noteNaming} options={[["letters", "C D E"], ["solfege", "Do Re Mi"], ["sargam", "Sa Re Ga"]]} onChange={(noteNaming) => change({ noteNaming })} />

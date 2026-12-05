@@ -257,6 +257,19 @@ Tick tasks as they complete. Each phase ends in something you can use.
   - [x] Sa Re Ga and Do Re Mi on the instruments: a canvas label option and an account preference (the Hindi language option is still open)
 - [x] Ear trainer in the practice room: intervals, chords and scales
 
+### Bass guitar and tuner (owner request, December 2026)
+Bass is a full third instrument (Guitar / Piano / Bass toggle) with its own syllabus in `docs/BASS.md`. The tuner is free, needs no sign-in, and is the first feature to use the microphone; the owner approved building it before launch.
+- [x] Bass syllabus and constants in `docs/BASS.md` (draft; technique items await owner review)
+- [x] `src/core`: bass tunings (4-string E1 A1 D2 G2, 5-string B0 E1 A1 D2 G2), fretboard mapping, with tests
+- [x] Data model: `instrument` gains `"bass"` in content schemas, API contracts and the saved preference
+- [x] Fretboard draws 4 or 5 strings; keyboard extends to E1 (B0) beside the bass; three-way instrument toggle
+- [ ] Bass sound (pitched-down samples first, recorded bass samples later)
+- [ ] Bass versions of the instrument-specific theory sections (1.3, 3.6, 4.2)
+- [ ] Bass tracks Basic: B1 groove, B2 bass lines, B3 technique
+- [ ] Bass tracks Intermediate
+- [ ] Bass tracks Advanced
+- [ ] Tuner: pitch detection in `src/core` (pure, tested with synthetic tones), public `/tuner` page for guitar and bass (standard and common alternate tunings), microphone only after a tap, nothing recorded or uploaded
+
 ### Phase 7 — Android and iOS
 - [ ] Expo (React Native) app using the same `/api/v1` and `src/core`
 - [ ] Better Auth Expo plugin for sign-in

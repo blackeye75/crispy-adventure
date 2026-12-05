@@ -31,11 +31,11 @@ function LinkedInstrument({ canvas, instrument, playLabel, bpm, loop, steps, met
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const naming = useContext(Naming);
   const state = useMemo(() => {
-    const base = lessonState(canvas);
+    const base = lessonState(canvas, instrument);
     // Do Re Mi and Sa Re Ga need a home note, so plain note pictures (show.kind "notes") keep their letters.
     const labels = base.labels === "notes" && naming !== "letters" && base.show.kind !== "notes" ? naming : base.labels;
     return { ...base, labels, show: base.show.kind === "progression" ? { ...base.show, activeIndex } : base.show, focusPitch };
-  }, [canvas, focusPitch, activeIndex, naming]);
+  }, [canvas, instrument, focusPitch, activeIndex, naming]);
   const resolved = useMemo(() => resolveCanvas(state), [state]);
   const play = steps ?? playbackSteps(state, "up");
   const tap = (marker: Marker) => {

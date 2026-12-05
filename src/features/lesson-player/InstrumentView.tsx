@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import { STANDARD_TUNING, fretMidi } from "@/core/instruments/fretboard";
+import { BASS_TUNING, STANDARD_TUNING, fretMidi } from "@/core/instruments/fretboard";
 import type { ResolvedCanvas } from "@/core/instruments/resolveCanvas";
 import type { CanvasState } from "@/core/schemas/canvas";
 import { midi } from "@/core/theory/notes";
@@ -13,6 +13,8 @@ import type { NoteNaming } from "@/core/theory/syllables";
 
 // Lessons show twelve frets: one full octave per string, and less to scroll on a phone.
 const GUITAR = { tuning: STANDARD_TUNING, frets: 12, leftHanded: false };
+/** The fretboard tuning for a fretted instrument; piano lessons keep the guitar's, which they never draw. */
+const tuningOf = (instrument: Instrument) => (instrument === "bass" ? BASS_TUNING : STANDARD_TUNING);
 
 /** The learner's left-handed preference, set once by the lesson or review screen. Mirrors the fretboard only. */
 export const LeftHanded = createContext(false);
@@ -21,14 +23,17 @@ export const Naming = createContext<NoteNaming>("letters");
 const KEYS = { from: "E2", to: "E6" };
 const NO_EVENTS: NoteEvents = { sounding: [], onNoteHover: () => {}, onNoteTap: () => {} };
 
-/** A lesson's musical selection on the lesson instruments. */
-export const lessonState = ({ frets, ...canvas }: Pick<CanvasState, "root" | "show" | "labels" | "position"> & { frets?: number }): CanvasState => ({ ...canvas, guitar: { ...GUITAR, frets: frets ?? GUITAR.frets }, keyboard: KEYS });
+/** A lesson's musical selection on the lesson instruments. On bass, the guitar-only string and position picks are dropped. */
+export const lessonState = ({ frets, ...canvas }: Pick<CanvasState, "root" | "show" | "labels" | "position"> & { frets?: number }, instrument: Instrument = "guitar"): CanvasState => {
+  const show = instrument === "bass" && canvas.show.kind === "notes" ? { kind: "notes" as const, pitches: canvas.show.pitches, within: canvas.show.within } : canvas.show;
+  return { ...canvas, show, guitar: { ...GUITAR, tuning: tuningOf(instrument), frets: frets ?? GUITAR.frets }, keyboard: KEYS };
+};
 
 export type Tap = { midi: number; string?: number; fret?: number };
 type Markers = Pick<ResolvedCanvas, "fretboard" | "keyboard">;
 
-/** Guitar string number the way players count: 1 = thinnest. */
-export const stringNumber = (tap: Tap) => (tap.string === undefined ? undefined : GUITAR.tuning.length - tap.string);
+/** String number the way players count: 1 = thinnest. */
+export const stringNumber = (tap: Tap, instrument: Instrument = "guitar") => (tap.string === undefined ? undefined : tuningOf(instrument).length - tap.string);
 
 /** Drill markers for tapped positions, on whichever instrument is showing. */
 export function tapMarkers(taps: (Tap & { label: string; pitch: string; state?: "correct" | "wrong" })[]): Markers {
@@ -49,13 +54,14 @@ type Props = Partial<NoteEvents> & {
   onTap?: (tap: Tap) => void;
 };
 
-/** The fretboard or the keyboard, whichever the learner plays. */
+/** The fretboard (guitar or bass) or the keyboard, whichever the learner plays. */
 export function InstrumentView({ instrument, markers, position, frets = GUITAR.frets, onTap, ...events }: Props) {
   const all = { ...NO_EVENTS, ...events };
   const leftHanded = useContext(LeftHanded);
-  return instrument === "guitar" ? (
-    <Fretboard markers={markers.fretboard} strings={GUITAR.tuning.length} frets={frets} leftHanded={leftHanded} position={position}
-      onCellTap={onTap && ((string, fret) => onTap({ midi: fretMidi(GUITAR.tuning, string, fret), string, fret }))} {...all} />
+  const tuning = tuningOf(instrument);
+  return instrument !== "piano" ? (
+    <Fretboard markers={markers.fretboard} strings={tuning.length} frets={frets} leftHanded={leftHanded} position={position}
+      onCellTap={onTap && ((string, fret) => onTap({ midi: fretMidi(tuning, string, fret), string, fret }))} {...all} />
   ) : (
     <Keyboard markers={markers.keyboard} from={KEYS.from} to={KEYS.to} onKeyTap={onTap && ((m) => onTap({ midi: m }))} {...all} />
   );

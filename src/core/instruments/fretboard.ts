@@ -2,6 +2,10 @@ import { midi } from "../theory/notes";
 
 /** Low to high. Strings are indexed the same way everywhere in core: 0 = lowest string. */
 export const STANDARD_TUNING = ["E2", "A2", "D3", "G3", "B3", "E4"];
+/** Bass guitar, low to high (docs/BASS.md): one octave below the guitar's lowest four strings. */
+export const BASS_TUNING = ["E1", "A1", "D2", "G2"];
+/** 5-string bass: a low B below the 4-string tuning. */
+export const BASS_5_TUNING = ["B0", ...BASS_TUNING];
 
 /** MIDI number at a string and fret (fret 0 = open string). */
 export function fretMidi(tuning: readonly string[], string: number, fret: number): number {

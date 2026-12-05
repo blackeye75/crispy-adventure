@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { DEFAULT_CANVAS, canvasFromQuery, canvasToQuery, type CanvasState } from "../schemas/canvas";
-import { STANDARD_TUNING, fretColumn, fretMidi, positionsOf, shapeMidis } from "./fretboard";
+import { DEFAULT_CANVAS, canvasFromQuery, canvasToQuery, keyboardFor, type CanvasState } from "../schemas/canvas";
+import { BASS_5_TUNING, BASS_TUNING, STANDARD_TUNING, fretColumn, fretMidi, positionsOf, shapeMidis } from "./fretboard";
 import { keyboardKeys } from "./keyboard";
 import { playbackSteps, resolveCanvas } from "./resolveCanvas";
 
@@ -19,6 +19,19 @@ describe("fretboard", () => {
     expect(positionsOf(60, STANDARD_TUNING, 15)).toEqual([{ string: 1, fret: 15 }, { string: 2, fret: 10 }, { string: 3, fret: 5 }, { string: 4, fret: 1 }]);
     expect(positionsOf(60, STANDARD_TUNING, 24)).toHaveLength(5);
     expect(positionsOf(39, STANDARD_TUNING, 24)).toEqual([]); // below the low E string
+  });
+  test("bass: E1 A1 D2 G2, all fourths, one octave below the guitar's low four strings", () => {
+    const open = BASS_TUNING.map((_, s) => fretMidi(BASS_TUNING, s, 0));
+    expect(open).toEqual([28, 33, 38, 43]);
+    expect(open.slice(1).map((m, i) => m - open[i])).toEqual([5, 5, 5]);
+    expect(open).toEqual(STANDARD_TUNING.slice(0, 4).map((_, s) => fretMidi(STANDARD_TUNING, s, 0) - 12));
+    expect(fretMidi(BASS_TUNING, 3, 24)).toBe(67); // G4, the top of a 24-fret bass
+  });
+  test("5-string bass adds B0 a fourth below E1; middle C sits above fret 15 on bass", () => {
+    expect(BASS_5_TUNING.map((_, s) => fretMidi(BASS_5_TUNING, s, 0))).toEqual([23, 28, 33, 38, 43]);
+    expect(positionsOf(60, BASS_TUNING, 15)).toEqual([]);
+    expect(positionsOf(60, BASS_TUNING, 24)).toEqual([{ string: 2, fret: 22 }, { string: 3, fret: 17 }]);
+    expect(positionsOf(36, BASS_5_TUNING, 12)).toEqual([{ string: 1, fret: 8 }, { string: 2, fret: 3 }]); // C2: fret 13 on low B is past fret 12
   });
   test("tuning is a parameter: Drop D", () => {
     const dropD = ["D2", ...STANDARD_TUNING.slice(1)];
@@ -191,3 +204,17 @@ describe("canvas URL", () => {
     expect(canvasFromQuery({ root: ["C", "D"] })).toEqual(DEFAULT_CANVAS);
   });
 });
+
+describe("keyboard beside the fretboard", () => {
+  test("guitar tunings keep E2 to E6; bass starts at its lowest string and ends at G4", () => {
+    expect(keyboardFor(STANDARD_TUNING)).toEqual({ from: "E2", to: "E6" });
+    expect(keyboardFor(["D2", ...STANDARD_TUNING.slice(1)])).toEqual({ from: "E2", to: "E6" });
+    expect(keyboardFor(BASS_TUNING)).toEqual({ from: "E1", to: "G4" });
+    expect(keyboardFor(BASS_5_TUNING)).toEqual({ from: "B0", to: "G4" });
+    expect(keyboardFor(["C#1", "F#1", "B1", "E2"])).toEqual({ from: "C1", to: "G4" }); // a black-key low string starts on the white key below
+  });
+  test("a shared bass link opens with the bass keyboard", () => {
+    expect(canvasFromQuery({ root: "E", scale: "minor-pentatonic", tuning: "E1-A1-D2-G2" }).keyboard).toEqual({ from: "E1", to: "G4" });
+  });
+});
+

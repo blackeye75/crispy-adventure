@@ -4,6 +4,7 @@ import { CHORD_IDS } from "../theory/chords";
 import { INTERVAL_IDS } from "../theory/intervals";
 import { NUMERAL_PATTERN } from "../theory/keys";
 import { SCALE_IDS } from "../theory/scales";
+import { midi, nameMidi } from "../theory/notes";
 
 export const pitchSchema = z.string().regex(/^[A-G](#|b)?\d$/);
 const pitch = pitchSchema;
@@ -60,6 +61,17 @@ export const DEFAULT_CANVAS: CanvasState = {
   keyboard: { from: "E2", to: "E6" },
 };
 
+/**
+ * The keyboard range shown beside a fretboard. Guitar tunings keep E2–E6; a bass tuning (4 or 5 strings reaching
+ * below E2) starts at the white key at or below its lowest string and ends at G4, the top of a 24-fret bass.
+ */
+export function keyboardFor(tuning: readonly string[]): CanvasState["keyboard"] {
+  const lowest = Math.min(...tuning.map(midi));
+  if (tuning.length > 5 || lowest >= midi("E2")) return DEFAULT_CANVAS.keyboard;
+  const white = [1, 3, 6, 8, 10].includes(lowest % 12) ? lowest - 1 : lowest;
+  return { from: nameMidi(white), to: "G4" };
+}
+
 /** Shareable URL form: `root=C&scale=major`. Defaults are left out to keep links short. */
 export function canvasToQuery(state: CanvasState): string {
   const q = new URLSearchParams({ root: state.root });
@@ -97,16 +109,18 @@ export function canvasFromQuery(query: Query): CanvasState {
     (get("prog") && { kind: "progression", numerals: get("prog")!.split("-"), activeIndex: 0 }) ||
     (get("scale") && { kind: "scale", scale: get("scale") }) ||
     DEFAULT_CANVAS.show;
+  const tuning = get("tuning")?.split("-") ?? STANDARD_TUNING;
   const parsed = canvasStateSchema.safeParse({
     ...DEFAULT_CANVAS,
     root: get("root") ?? DEFAULT_CANVAS.root,
     show,
     labels: get("labels") ?? DEFAULT_CANVAS.labels,
     guitar: {
-      tuning: get("tuning")?.split("-") ?? STANDARD_TUNING,
+      tuning,
       frets: get("frets") ? Number(get("frets")) : DEFAULT_CANVAS.guitar.frets,
       leftHanded: get("lh") === "1",
     },
+    keyboard: tuning.every((p) => pitch.safeParse(p).success) ? keyboardFor(tuning) : DEFAULT_CANVAS.keyboard,
   });
   return parsed.success ? parsed.data : DEFAULT_CANVAS;
 }
