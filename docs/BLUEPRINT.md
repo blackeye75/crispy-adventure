@@ -268,7 +268,7 @@ Bass is a full third instrument (Guitar / Piano / Bass toggle) with its own syll
 - [ ] Bass tracks Basic: B1 groove, B2 bass lines, B3 technique
 - [ ] Bass tracks Intermediate
 - [ ] Bass tracks Advanced
-- [ ] Tuner: pitch detection in `src/core` (pure, tested with synthetic tones), public `/tuner` page for guitar and bass (standard and common alternate tunings), microphone only after a tap, nothing recorded or uploaded
+- [x] Tuner: pitch detection in `src/core` (pure, tested with synthetic tones), public `/tuner` page for guitar and bass (standard and common alternate tunings), microphone only after a tap, nothing recorded or uploaded
 
 ### Phase 7 — Android and iOS
 - [ ] Expo (React Native) app using the same `/api/v1` and `src/core`

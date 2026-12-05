@@ -13,7 +13,9 @@ export default function PrivacyPage() {
 - **Subscription:** which plan you are on, its status and renewal date, and the identifiers Razorpay or Paddle gives us for your subscription.
 - **Technical:** a sign-in cookie that keeps you logged in, and for each session your IP address and browser type.`],
       ["What we never hold", `
-Payments in India are handled by Razorpay, and payments from everywhere else by Paddle. Your card number, UPI ID, PayPal and bank details go straight to them; Fretkey never sees or stores them.`],
+Payments in India are handled by Razorpay, and payments from everywhere else by Paddle. Your card number, UPI ID, PayPal and bank details go straight to them; Fretkey never sees or stores them.
+
+The tuner uses your microphone only after you tap Start, and only until you stop it or leave the page. The sound is analysed in your browser; it is never recorded, stored or sent to us.`],
       ["How we use it", `
 - To run your account and save your progress.
 - To choose what you review and when.

@@ -20,4 +20,4 @@ export const INSTAGRAM_URL = "https://www.instagram.com/fret.key/";
 export const LANDING_ONLY = process.env.NEXT_PUBLIC_LANDING_ONLY === "1";
 
 /** The pages that work without a database: the landing page and the policies. Everything else waits for launch. */
-export const landingOnlyAllows = (pathname: string) => ["/", "/privacy", "/terms", "/refunds"].includes(pathname.replace(/\/$/, "") || "/");
+export const landingOnlyAllows = (pathname: string) => ["/", "/tuner", "/privacy", "/terms", "/refunds"].includes(pathname.replace(/\/$/, "") || "/");

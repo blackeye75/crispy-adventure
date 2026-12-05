@@ -17,6 +17,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
               <Link href="/learn" className={link}>The path</Link>
             </>
           )}
+          <Link href="/tuner" className={link}>Tuner</Link>
           <Link href="/privacy" className={link}>Privacy</Link>
           <Link href="/terms" className={link}>Terms</Link>
           <Link href="/refunds" className={link}>Refunds</Link>
