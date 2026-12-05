@@ -127,8 +127,8 @@ export const blockSchema = z.discriminatedUnion("type", [
     beatsPerBar: z.number().int().min(2).max(7).default(4),
     /** How long one count is, in quarter notes. 0.5 with beatsPerBar 6 counts the six eighth notes of 6/8. */
     pulse: z.number().min(0.5).max(1).default(1),
-    /** The six open strings, lowest first, when the piece is not in standard tuning. */
-    tuning: z.array(pitchSchema).length(6).optional(),
+    /** The open strings, lowest first, when the piece is not for a guitar in standard tuning: six for guitar, four or five for bass. */
+    tuning: z.array(pitchSchema).min(4).max(6).optional(),
     bpm: bpm.default(70),
     caption: z.string().optional(),
   }).refine((b) => {
@@ -138,7 +138,13 @@ export const blockSchema = z.discriminatedUnion("type", [
     } catch {
       return true; // the notes are already reported as invalid
     }
-  }, "fingers must name one finger (or -) for every note and rest"),
+  }, "fingers must name one finger (or -) for every note and rest").refine((b) => {
+    try {
+      return parseTab(b.notes).every((item) => item.bar || item.notes.every((n) => n.string <= (b.tuning?.length ?? 6)));
+    } catch {
+      return true;
+    }
+  }, "every note must be on a string the tuning has"),
   z.object({
     type: z.literal("hands"),
     /** The right-hand part, and optionally the left, in the notation text form (no ties). */
@@ -164,7 +170,7 @@ export const blockSchema = z.discriminatedUnion("type", [
     prompt: z.string().min(1),
     /** A note name ("C": any octave) or an exact pitch ("C4"). */
     answer: z.union([noteName, pitchSchema]),
-    /** Guitar only: the answer must be on one of these strings (1 = thinnest). */
+    /** The answer must be on one of these strings (1 = thinnest), on guitar, or on bass when the block is bass-only. */
     strings: z.array(z.number().int().min(1).max(6)).optional(),
     only: instrument.optional(),
     why: z.string().min(1),

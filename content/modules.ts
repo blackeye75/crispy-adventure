@@ -9,7 +9,11 @@ export const tracks: Track[] = [
   { slug: "piano-accompaniment", title: "Piano accompaniment", order: 5, description: "From your first block chord to backing a melody with both hands." },
   { slug: "piano-melody", title: "Piano melody and solos", order: 6, description: "From five fingers on five keys to making up your own tunes." },
   { slug: "piano-solo", title: "Solo piano", order: 7, description: "Melody and harmony together, from a lead sheet." },
-  { slug: "musicianship", title: "Playing music", order: 8, description: "Charts, time, playing with others, and how to practise. For both instruments." },
+  { slug: "musicianship", title: "Playing music", order: 8, description: "Charts, time, playing with others, and how to practise. For every instrument." },
+  // Bass tracks from docs/BASS.md.
+  { slug: "bass-groove", title: "Bass groove and timing", order: 9, description: "The bass player's main job: rock-solid time with the drums, from roots on the beat to full grooves." },
+  { slug: "bass-lines", title: "Bass lines and harmony", order: 10, description: "What notes to play: roots, fifths, octaves and passing notes, up to walking lines." },
+  { slug: "bass-technique", title: "Bass technique", order: 11, description: "Both hands: plucking, fretting and muting, from first position to the whole neck." },
 ];
 
 // The whole theory path from docs/CURRICULUM.md. Modules without lessons yet show as "coming soon".
@@ -81,5 +85,8 @@ export const modules: Module[] = [
   { slug: "musicianship-intermediate", trackSlug: "musicianship", level: 1, title: "Intermediate", order: 161, summary: "Learning a song from start to finish, chords by ear, dynamics, transposing for a singer, and recording yourself.", isFree: false },
   { slug: "musicianship-advanced", trackSlug: "musicianship", level: 1, title: "Advanced", order: 162, summary: "Playing with others, arranging guitar and piano together, writing a song, performing, and finding your own style.", isFree: false },
   { slug: "fingerstyle-intermediate", trackSlug: "guitar-fingerstyle", level: 1, title: "Intermediate", order: 121, summary: "Travis picking, melody over a bass, 6/8, classical strokes, walking bass, harmonics and alternate tunings.", isFree: false },
+  { slug: "bass-groove-basic", trackSlug: "bass-groove", level: 1, title: "Basic", order: 170, summary: "What the bass does, roots on the beat, driving eighths, note length and rests, changing roots in time, and two grooves.", isFree: false },
+  { slug: "bass-lines-basic", trackSlug: "bass-lines", level: 1, title: "Basic", order: 180, summary: "Roots on the E and A strings, root and fifth, root and octave, passing notes, reading bass tab and clef, and a study in two keys.", isFree: false },
+  { slug: "bass-technique-basic", trackSlug: "bass-technique", level: 1, title: "Basic", order: 190, summary: "Posture, two-finger plucking, one finger per fret, muting with both hands, and a first-position study.", isFree: false },
   { slug: "lead-basic", trackSlug: "guitar-lead", level: 1, title: "Basic", order: 110, summary: "Alternate picking, the minor pentatonic box, hammer-ons, slides, bends, and a first blues solo.", isFree: false },
 ];

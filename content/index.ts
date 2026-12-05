@@ -60,6 +60,9 @@ import { leadAdvanced } from "./playing/lead-advanced";
 import { strummingBasic } from "./playing/strumming-basic";
 import { strummingIntermediate } from "./playing/strumming-intermediate";
 import { strummingAdvanced } from "./playing/strumming-advanced";
+import { bassGrooveBasic } from "./playing/bass-groove-basic";
+import { bassLinesBasic } from "./playing/bass-lines-basic";
+import { bassTechniqueBasic } from "./playing/bass-technique-basic";
 import { modules, tracks } from "./modules";
 
 export const content = {
@@ -71,5 +74,6 @@ export const content = {
     ...modes, ...secondaryDominants, ...borrowedChords, ...voiceLeading, ...extendedChords, ...modulation, ...ear5,
     ...jazzHarmony, ...substitution, ...minorModes, ...symmetricScales, ...improvisation, ...arranging, ...formAndAnalysis, ...furtherTopics,
     ...strummingBasic, ...strummingIntermediate, ...strummingAdvanced, ...leadBasic, ...leadIntermediate, ...leadAdvanced, ...fingerstyleBasic, ...fingerstyleIntermediate, ...fingerstyleAdvanced, ...accompanimentBasic, ...accompanimentIntermediate, ...accompanimentAdvanced, ...melodyBasic, ...melodyIntermediate, ...melodyAdvanced, ...soloPianoBasic, ...soloPianoIntermediate, ...soloPianoAdvanced, ...musicianshipBasic, ...musicianshipIntermediate, ...musicianshipAdvanced,
+    ...bassGrooveBasic, ...bassLinesBasic, ...bassTechniqueBasic,
   ],
 };

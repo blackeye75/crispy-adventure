@@ -23,9 +23,12 @@ export const Naming = createContext<NoteNaming>("letters");
 const KEYS = { from: "E2", to: "E6" };
 const NO_EVENTS: NoteEvents = { sounding: [], onNoteHover: () => {}, onNoteTap: () => {} };
 
-/** A lesson's musical selection on the lesson instruments. On bass, the guitar-only string and position picks are dropped. */
-export const lessonState = ({ frets, ...canvas }: Pick<CanvasState, "root" | "show" | "labels" | "position"> & { frets?: number }, instrument: Instrument = "guitar"): CanvasState => {
-  const show = instrument === "bass" && canvas.show.kind === "notes" ? { kind: "notes" as const, pitches: canvas.show.pitches, within: canvas.show.within } : canvas.show;
+/**
+ * A lesson's musical selection on the lesson instruments. String and position picks are written for one fretted instrument
+ * (`positionsFor`, guitar unless the block is bass-only); on the other they are dropped and every position shows.
+ */
+export const lessonState = ({ frets, ...canvas }: Pick<CanvasState, "root" | "show" | "labels" | "position"> & { frets?: number }, instrument: Instrument = "guitar", positionsFor: Instrument = "guitar"): CanvasState => {
+  const show = instrument === "bass" && positionsFor !== "bass" && canvas.show.kind === "notes" ? { kind: "notes" as const, pitches: canvas.show.pitches, within: canvas.show.within } : canvas.show;
   return { ...canvas, show, guitar: { ...GUITAR, tuning: tuningOf(instrument), frets: frets ?? GUITAR.frets }, keyboard: KEYS };
 };
 
@@ -52,13 +55,14 @@ type Props = Partial<NoteEvents> & {
   frets?: number;
   /** Drills: taps on any position, marked or not. */
   onTap?: (tap: Tap) => void;
+  /** A tuning other than the instrument's standard one (tab in another tuning). */
+  tuning?: readonly string[];
 };
 
 /** The fretboard (guitar or bass) or the keyboard, whichever the learner plays. */
-export function InstrumentView({ instrument, markers, position, frets = GUITAR.frets, onTap, ...events }: Props) {
+export function InstrumentView({ instrument, markers, position, frets = GUITAR.frets, onTap, tuning = tuningOf(instrument), ...events }: Props) {
   const all = { ...NO_EVENTS, ...events };
   const leftHanded = useContext(LeftHanded);
-  const tuning = tuningOf(instrument);
   return instrument !== "piano" ? (
     <Fretboard markers={markers.fretboard} strings={tuning.length} frets={frets} leftHanded={leftHanded} position={position}
       onCellTap={onTap && ((string, fret) => onTap({ midi: fretMidi(tuning, string, fret), string, fret }))} {...all} />

@@ -15,9 +15,11 @@ export function AudioBlock({ block }: { block: BlockOf<"audio"> }) {
 }
 
 /** The lesson's selection on the learner's instrument: tap to hear, play it through, or open it in the Canvas. */
-function LinkedInstrument({ canvas, instrument, playLabel, bpm, loop, steps, metronome, onStep }: {
+function LinkedInstrument({ canvas, instrument, positionsFor, playLabel, bpm, loop, steps, metronome, onStep }: {
   canvas: BlockOf<"instrument">["canvas"];
   instrument: Instrument;
+  /** The instrument the canvas's string and position picks are written for. */
+  positionsFor?: Instrument;
   playLabel: string;
   bpm?: number;
   loop?: boolean;
@@ -31,11 +33,11 @@ function LinkedInstrument({ canvas, instrument, playLabel, bpm, loop, steps, met
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const naming = useContext(Naming);
   const state = useMemo(() => {
-    const base = lessonState(canvas, instrument);
+    const base = lessonState(canvas, instrument, positionsFor);
     // Do Re Mi and Sa Re Ga need a home note, so plain note pictures (show.kind "notes") keep their letters.
     const labels = base.labels === "notes" && naming !== "letters" && base.show.kind !== "notes" ? naming : base.labels;
     return { ...base, labels, show: base.show.kind === "progression" ? { ...base.show, activeIndex } : base.show, focusPitch };
-  }, [canvas, instrument, focusPitch, activeIndex, naming]);
+  }, [canvas, instrument, positionsFor, focusPitch, activeIndex, naming]);
   const resolved = useMemo(() => resolveCanvas(state), [state]);
   const play = steps ?? playbackSteps(state, "up");
   const tap = (marker: Marker) => {
@@ -69,7 +71,7 @@ export function InstrumentBlock({ block, instrument }: { block: BlockOf<"instrum
   return (
     <figure className="flex flex-col gap-4">
       {block.caption && <figcaption className="text-lg text-foreground/85">{block.caption}</figcaption>}
-      <LinkedInstrument canvas={block.canvas} instrument={block.only ?? instrument} playLabel={block.canvas.show.kind === "progression" ? "Play the chords" : "Play these notes"} />
+      <LinkedInstrument canvas={block.canvas} instrument={block.only ?? instrument} positionsFor={block.only} playLabel={block.canvas.show.kind === "progression" ? "Play the chords" : "Play these notes"} />
     </figure>
   );
 }

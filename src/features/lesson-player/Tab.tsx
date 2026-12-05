@@ -37,7 +37,7 @@ function layoutOf(items: TabItem[], pulse: number) {
   });
 }
 
-/** Guitar tablature with rhythm. Wider gaps are longer notes; the beat is counted underneath; the fretboard above follows along. */
+/** Tablature with rhythm, for guitar or (four or five lines) bass. Wider gaps are longer notes; the beat is counted underneath; the fretboard above follows along. */
 export function TabBlock({ block }: { block: BlockOf<"tab"> }) {
   const [active, setActive] = useState<number>(); // index among the notes and rests, bar lines not counted
   const items = useMemo(() => parseTab(block.notes), [block.notes]);
@@ -48,7 +48,8 @@ export function TabBlock({ block }: { block: BlockOf<"tab"> }) {
   const steps = useMemo(() => tabSteps(items, tuning), [items, tuning]);
   const width = Math.max(260, layout.length ? layout[layout.length - 1].x + 60 : 260);
   const fingers = block.fingers?.split(" ");
-  const height = TOP + 5 * LINE + (fingers ? 56 : 34);
+  const lines = tuning.length;
+  const height = TOP + (lines - 1) * LINE + (fingers ? 56 : 34);
 
   const board = useMemo(() => {
     const at = [...new Map(sounding.flatMap((item) => (item.bar ? [] : item.notes)).map((n) => [`${n.string}:${n.fret}`, [n.string, n.fret] as [number, number]])).values()];
@@ -62,7 +63,7 @@ export function TabBlock({ block }: { block: BlockOf<"tab"> }) {
   return (
     <figure className="flex flex-col gap-4">
       {block.caption && <figcaption className="text-lg text-foreground/85">{block.caption}</figcaption>}
-      <InstrumentView instrument="guitar" markers={board} sounding={active === undefined ? [] : tabFretted(sounding[active], tuning)} />
+      <InstrumentView instrument={lines < 6 ? "bass" : "guitar"} tuning={tuning} markers={board} sounding={active === undefined ? [] : tabFretted(sounding[active], tuning)} />
       <div className="overflow-x-auto rounded-xl border bg-card p-3">
         <svg role="img" aria-label={`Tab. ${spoken}`} width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="block">
           {(block.tuning ? [...block.tuning].reverse().map((p) => p.slice(0, -1)) : STRING_NAMES).map((name, s) => (
@@ -71,10 +72,10 @@ export function TabBlock({ block }: { block: BlockOf<"tab"> }) {
               <line x1={LEFT} x2={width - 8} y1={TOP + s * LINE} y2={TOP + s * LINE} className="stroke-muted-foreground/50" />
             </g>
           ))}
-          <line x1={LEFT} x2={LEFT} y1={TOP} y2={TOP + 5 * LINE} className="stroke-muted-foreground/50" />
+          <line x1={LEFT} x2={LEFT} y1={TOP} y2={TOP + (lines - 1) * LINE} className="stroke-muted-foreground/50" />
           {items.map((item, i) => {
             const { x, count, index } = layout[i];
-            if (item.bar) return <line key={i} x1={x} x2={x} y1={TOP} y2={TOP + 5 * LINE} className="stroke-muted-foreground/50" />;
+            if (item.bar) return <line key={i} x1={x} x2={x} y1={TOP} y2={TOP + (lines - 1) * LINE} className="stroke-muted-foreground/50" />;
             const on = active === index;
             return (
               <g key={i} data-active={on || undefined} className="tab-note">

@@ -72,7 +72,8 @@ export function FindQuiz({ block, instrument, onSolved }: { block: BlockOf<"quiz
   const tap = (t: Tap) => {
     if (solved) return;
     const rightNote = exact ? nameMidi(t.midi, [block.answer]) === block.answer : t.midi % 12 === chroma(block.answer);
-    const rightString = !block.strings || shown !== "guitar" || t.string === undefined || block.strings.includes(stringNumber(t)!);
+    // string numbers are written for the block's own instrument (guitar unless it is bass-only); elsewhere any position counts
+    const rightString = !block.strings || shown !== (block.only ?? "guitar") || t.string === undefined || block.strings.includes(stringNumber(t, shown)!);
     const ok = rightNote && rightString;
     playNotes([t.midi]);
     setTaps([...taps, { ...t, ok }]);

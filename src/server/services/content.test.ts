@@ -2,11 +2,11 @@ import { describe, expect, test } from "vitest";
 import { handsPlayback } from "@/core/schemas/hands";
 import { parseTab, tabSteps } from "@/core/schemas/tab";
 import { content } from "../../../content";
-import { STANDARD_TUNING, fretMidi, shapeMidis } from "@/core/instruments/fretboard";
+import { BASS_TUNING, STANDARD_TUNING, fretMidi, shapeMidis } from "@/core/instruments/fretboard";
 import { getChord } from "@/core/theory/chords";
 import { resolveCanvas } from "@/core/instruments/resolveCanvas";
 import { DEFAULT_CANVAS, type CanvasState } from "@/core/schemas/canvas";
-import { isQuiz, soundSteps, validateContent } from "@/core/schemas/content";
+import { isQuiz, soundSteps, strandFits, validateContent } from "@/core/schemas/content";
 import { chroma, midi } from "@/core/theory/notes";
 import { getLesson, getPath, missingNeeds } from "./content";
 
@@ -19,8 +19,9 @@ describe("content/", () => {
     for (const lesson of valid.lessons) {
       for (const block of lesson.steps.flatMap((s) => s.blocks)) {
         if (!("sound" in block) || !block.sound) continue;
-        // down to D2: a guitar tuned down a whole step on its sixth string still has to be heard
-        for (const m of soundSteps(block.sound).flatMap((s) => s.midis)) expect(m >= 38 && m <= 88, `${lesson.slug}: ${m}`).toBe(true);
+        // down to D2: a guitar tuned down a whole step on its sixth string still has to be heard; bass lessons go down to E1
+        const low = lesson.strand === "bass" ? 28 : 38;
+        for (const m of soundSteps(block.sound).flatMap((s) => s.midis)) expect(m >= low && m <= 88, `${lesson.slug}: ${m}`).toBe(true);
       }
     }
   });
@@ -30,12 +31,13 @@ describe("content/", () => {
       for (const block of lesson.steps.flatMap((s) => s.blocks)) {
         const canvas = block.type === "instrument" || block.type === "play-along" ? block.canvas : undefined;
         if (canvas?.show.kind === "notes") {
-          const r = resolveCanvas(state(canvas));
           const only = "only" in block ? block.only : undefined;
+          const base = state(canvas);
+          const r = resolveCanvas(only === "bass" ? { ...base, guitar: { ...base.guitar, tuning: BASS_TUNING } } : base);
           for (const pitch of canvas.show.pitches) {
             const m = midi(pitch);
             if (only !== "piano") expect(r.fretboard.some((x) => x.midi === m), `${lesson.slug}: ${pitch} on the fretboard`).toBe(true);
-            if (only !== "guitar") expect(r.keyboard.some((x) => x.midi === m), `${lesson.slug}: ${pitch} on the keyboard`).toBe(true);
+            if (only !== "guitar" && only !== "bass") expect(r.keyboard.some((x) => x.midi === m), `${lesson.slug}: ${pitch} on the keyboard`).toBe(true);
           }
         }
         if (block.type === "chord-diagram") {
@@ -63,19 +65,29 @@ describe("content/", () => {
             expect(ok, `${lesson.slug}: ^${item.mark} at note ${k + 1} of "${block.notes}"`).toBe(true);
           });
           // a lowered sixth string may go down to D2; the tab block draws its own fretboard, so the keyboard range does not apply
-          for (const step of tabSteps(parseTab(block.notes), block.tuning)) for (const m of step.midis) expect(m >= (block.tuning ? 38 : 40) && m <= 88, `${lesson.slug}: tab pitch`).toBe(true);
+          for (const step of tabSteps(parseTab(block.notes), block.tuning)) for (const m of step.midis) expect(m >= (!block.tuning ? 40 : block.tuning.length < 6 ? 28 : 38) && m <= 88, `${lesson.slug}: tab pitch`).toBe(true);
         }
         if (block.type === "hands") for (const m of handsPlayback(block.right, block.left).steps.flatMap((s) => s.midis)) expect(m >= 40 && m <= 88, `${lesson.slug}: hands pitch`).toBe(true);
         if (block.type === "strum-pattern") for (const pitch of [...block.chord, ...(block.bars ?? []).flatMap((b) => b.chord)]) expect(midi(pitch) >= 40 && midi(pitch) <= 88, `${lesson.slug}: ${pitch}`).toBe(true);
         if (block.type === "quiz-find" && block.only !== "piano") {
           // somewhere on an allowed string, within 12 frets, the answer can be tapped
-          const strings = block.strings ?? [1, 2, 3, 4, 5, 6];
-          const reachable = strings.some((n) => Array.from({ length: 13 }, (_, fret) => fretMidi(STANDARD_TUNING, 6 - n, fret))
+          const tuning = block.only === "bass" ? BASS_TUNING : STANDARD_TUNING;
+          const strings = block.strings ?? tuning.map((_, i) => i + 1);
+          const reachable = strings.some((n) => Array.from({ length: 13 }, (_, fret) => fretMidi(tuning, tuning.length - n, fret))
             .some((m) => (/\d$/.test(block.answer) ? m === midi(block.answer) : m % 12 === chroma(block.answer))));
           expect(reachable, `${lesson.slug}: "${block.prompt}"`).toBe(true);
         }
       }
     }
+  });
+  test("bass lessons never need guitar or piano lessons, which bass players never see", () => {
+    // shortcut: bass only; two guitar lessons still need piano ones (arpeggiated-rhythm-with-a-pick, jazz-comping-on-guitar), widen once fixed.
+    const bySlug = new Map(valid.lessons.map((l) => [l.slug, l]));
+    for (const lesson of valid.lessons) {
+      if (lesson.strand !== "bass") continue;
+      for (const need of lesson.needs) expect(strandFits(bySlug.get(need)!.strand, "bass"), `${lesson.slug} needs ${need}`).toBe(true);
+    }
+    expect(valid.lessons.filter((l) => l.strand === "bass").length).toBeGreaterThanOrEqual(18);
   });
   test("lessons stay short: at most six drills", () => {
     for (const lesson of valid.lessons) expect(lesson.steps[3].blocks.filter(isQuiz).length, lesson.slug).toBeLessThanOrEqual(6);
