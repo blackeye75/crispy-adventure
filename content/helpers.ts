@@ -40,7 +40,7 @@ type ScaleName = Extract<CanvasInput["show"], { kind: "scale" }>["scale"];
 export const scale = (root: string, id: ScaleName, labels: "notes" | "degrees" = "notes"): CanvasInput => ({ root, show: { kind: "scale", scale: id }, labels });
 export const chord = (root: string, id: "major" | "minor"): CanvasInput => ({ root, show: { kind: "chord", chord: id } });
 /** Tap a set of notes: build("Build G major", "G A B C D E F#", why). */
-export const build = (prompt: string, notes: string, why: string, only?: "guitar" | "piano"): BlockInput => ({ type: "quiz-build", prompt, notes: notes.split(" "), why, only });
+export const build = (prompt: string, notes: string, why: string, only?: Instrument): BlockInput => ({ type: "quiz-build", prompt, notes: notes.split(" "), why, only });
 export const circle = (highlight: string, caption: string): BlockInput => ({ type: "circle-of-fifths", highlight, caption });
 /** Eight eighth-note slots: strum("D - D U - U D U", G_CHORD, caption). */
 export const strum = (pattern: string, chordNotes: string, caption: string, bpm = 80, feel: StrumFeel = "4/4"): BlockInput => ({ type: "strum-pattern", pattern, chord: chordNotes.split(" "), bpm, caption, feel });
@@ -123,11 +123,10 @@ export const dynamic = (notes: string, velocity: number, bpm = 80): Sound => ({ 
 // Bass additions (docs/BASS.md). Bass blocks are bass-only: the string numbers and positions are the bass's.
 import { BASS_TUNING } from "@/core/instruments/fretboard";
 
-const BASS = BASS_TUNING.join(" ");
-/** Bass tab with rhythm, string 1 = G, string 4 = low E: bassTab("4:0/q 4:0/q 3:0/h", caption). */
-export const bassTab = (notes: string, caption: string, bpm = 70): BlockInput => tuned(notes, BASS, caption, bpm);
-/** The same bass tab as a sound over a click. */
-export const bassTabSound = (notes: string, bpm = 70, beatsPerBar = 4, click = 1): Sound => tabSound(notes, bpm, beatsPerBar, BASS, click);
+/** Bass tab with rhythm, string 1 = G, string 4 = low E: bassTab("4:0/q 4:0/q 3:0/h", caption). 6/8: beatsPerBar 6, pulse 0.5. */
+export const bassTab = (notes: string, caption: string, bpm = 70, beatsPerBar = 4, pulse = 1): BlockInput => ({ type: "tab", notes, tuning: [...BASS_TUNING], caption, bpm, beatsPerBar, pulse });
+/** The same bass tab as a sound over a click, ghost notes and accents included. */
+export const bassTabSound = (notes: string, bpm = 70, beatsPerBar = 4, click = 1): Sound => ({ kind: "tab", notes, tuning: [...BASS_TUNING], bpm, beatsPerBar, click });
 /** Exact places on the bass neck as "string:fret" pairs (string 1 = G): bassShape("4:0 3:2"). */
 export function bassShape(positions: string, spell = ""): CanvasInput {
   const at = positions.split(" ").map((p) => p.split(":").map(Number) as [number, number]);

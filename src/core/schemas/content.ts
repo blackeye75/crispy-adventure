@@ -5,7 +5,7 @@ import { CHORD_IDS } from "../theory/chords";
 import { canvasShowSchema, pitchSchema } from "./canvas";
 import { notationSteps, parseNotation } from "./notation";
 import { fingersFit } from "./hands";
-import { parseTab } from "./tab";
+import { parseTab, tabSteps } from "./tab";
 import { INSTRUMENTS, type Instrument } from "./api";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
@@ -42,6 +42,17 @@ const strumPattern = z.string().regex(/^((D|U)[>.]?|x|-)( ((D|U)[>.]?|x|-))*$/);
 const strumFits = (s: { pattern: string; feel: StrumFeel }) => s.pattern.split(" ").length === STRUM_FEELS[s.feel].slots;
 
 /** Audio is data, synthesised from samples: lessons need no recorded files. */
+/** Tablature in the text form of ./tab.ts. */
+const tabText = z.string().refine((value) => {
+  try {
+    return parseTab(value).length > 0;
+  } catch {
+    return false;
+  }
+}, "not valid tab");
+/** Open strings, lowest first: six for guitar, four or five for bass. */
+const tabTuning = z.array(pitchSchema).min(4).max(6);
+
 export const soundSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("sequence"), notes: z.array(pitchSchema).min(1), bpm: bpm.optional(), /** How hard the notes are played, 0.1 (very soft) to 1. */ velocity: z.number().min(0.1).max(1).optional() }),
   z.object({ kind: z.literal("chord"), notes: z.array(pitchSchema).min(2) }),
@@ -52,6 +63,8 @@ export const soundSchema = z.discriminatedUnion("kind", [
   // A strumming pattern on one chord, over a click.
   z.object({ kind: z.literal("strum"), pattern: strumPattern, chord: z.array(pitchSchema).min(3).max(6), feel: strumFeel, bpm: bpm.default(80) }).refine(strumFits, "the pattern must fill the bar"),
   z.object({ kind: z.literal("rhythm"), notes: notation, bpm: bpm.default(80), beatsPerBar: z.number().int().min(0).max(7).default(4), click: z.number().min(0.25).max(1).default(1) }),
+  // Tab played as written, ghost notes and accents included, over the same click as "rhythm".
+  z.object({ kind: z.literal("tab"), notes: tabText, tuning: tabTuning.optional(), bpm: bpm.default(80), beatsPerBar: z.number().int().min(0).max(7).default(4), click: z.number().min(0.25).max(1).default(1) }),
 ]);
 export type Sound = z.infer<typeof soundSchema>;
 
@@ -113,22 +126,15 @@ export const blockSchema = z.discriminatedUnion("type", [
   }).refine(strumFits, "the pattern must fill the bar"),
   z.object({
     type: z.literal("tab"),
-    /** Guitar tablature in the text form of ./tab.ts. */
-    notes: z.string().refine((value) => {
-      try {
-        return parseTab(value).length > 0;
-      } catch {
-        return false;
-      }
-    }, "not valid tab"),
+    notes: tabText,
     /** A picking pattern: the plucking finger for each note or rest in turn. p i m a, joined for a pinch ("pa"), "-" for a rest. */
     fingers: z.string().regex(/^(-|[pima]{1,4})( (-|[pima]{1,4}))*$/).optional(),
     /** Beats in a bar, for the count and the click: 3 for 3/4. */
     beatsPerBar: z.number().int().min(2).max(7).default(4),
     /** How long one count is, in quarter notes. 0.5 with beatsPerBar 6 counts the six eighth notes of 6/8. */
     pulse: z.number().min(0.5).max(1).default(1),
-    /** The open strings, lowest first, when the piece is not for a guitar in standard tuning: six for guitar, four or five for bass. */
-    tuning: z.array(pitchSchema).min(4).max(6).optional(),
+    /** The open strings when the piece is not for a guitar in standard tuning. */
+    tuning: tabTuning.optional(),
     bpm: bpm.default(70),
     caption: z.string().optional(),
   }).refine((b) => {
@@ -279,7 +285,7 @@ export type Click = { every: number; accent: number };
 
 /** Everything the player needs for a sound: steps, tempo, and the click that goes with it, if any. */
 export function soundPlayback(sound: Sound): { steps: PlaybackStep[]; bpm?: number; metronome?: Click } {
-  const metronome = sound.kind === "strum" ? STRUM_FEELS[sound.feel].click : sound.kind === "rhythm" && sound.beatsPerBar ? { every: sound.click, accent: sound.beatsPerBar } : undefined;
+  const metronome = sound.kind === "strum" ? STRUM_FEELS[sound.feel].click : (sound.kind === "rhythm" || sound.kind === "tab") && sound.beatsPerBar ? { every: sound.click, accent: sound.beatsPerBar } : undefined;
   return { steps: soundSteps(sound), bpm: "bpm" in sound ? sound.bpm : undefined, metronome };
 }
 
@@ -300,6 +306,7 @@ export function strumSteps(pattern: string, chord: string[], feel: StrumFeel = "
 /** Turn a sound into transport steps. Single notes last one beat, chords two. */
 export function soundSteps(sound: Sound): PlaybackStep[] {
   if (sound.kind === "rhythm") return notationSteps(parseNotation(sound.notes));
+  if (sound.kind === "tab") return tabSteps(parseTab(sound.notes), sound.tuning);
   if (sound.kind === "strum") return strumSteps(sound.pattern, sound.chord, sound.feel);
   if (sound.kind === "sequence") return sound.notes.map((note) => ({ midis: [midi(note)], beats: 1, velocity: sound.velocity }));
   if (sound.kind === "chord") return [{ midis: sound.notes.map(midi), beats: 2 }];

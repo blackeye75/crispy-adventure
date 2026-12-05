@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { handsPlayback } from "@/core/schemas/hands";
 import { parseTab, tabSteps } from "@/core/schemas/tab";
+import { itemBeats } from "@/core/schemas/notation";
 import { content } from "../../../content";
 import { BASS_TUNING, STANDARD_TUNING, fretMidi, shapeMidis } from "@/core/instruments/fretboard";
 import { getChord } from "@/core/theory/chords";
@@ -88,6 +89,20 @@ describe("content/", () => {
       for (const need of lesson.needs) expect(strandFits(bySlug.get(need)!.strand, "bass"), `${lesson.slug} needs ${need}`).toBe(true);
     }
     expect(valid.lessons.filter((l) => l.strand === "bass").length).toBeGreaterThanOrEqual(18);
+  });
+  test("every bar of bass tab is full: its notes and rests add up to the time signature", () => {
+    for (const lesson of valid.lessons.filter((l) => l.strand === "bass")) {
+      for (const block of lesson.steps.flatMap((s) => s.blocks)) {
+        const tabs: [string, number][] = [];
+        if (block.type === "tab") tabs.push([block.notes, block.beatsPerBar * block.pulse]);
+        const sound = "sound" in block ? block.sound : undefined;
+        if (sound?.kind === "tab" && sound.beatsPerBar) tabs.push([sound.notes, sound.beatsPerBar * sound.click]);
+        for (const [notes, length] of tabs) {
+          const bars = notes.split("|").map((bar) => parseTab(bar).reduce((sum, item) => sum + (item.bar ? 0 : itemBeats(item)), 0));
+          bars.forEach((beats, i) => expect(Math.abs(beats - length) < 0.01, `${lesson.slug}: bar ${i + 1} of "${notes}" has ${beats} beats`).toBe(true));
+        }
+      }
+    }
   });
   test("lessons stay short: at most six drills", () => {
     for (const lesson of valid.lessons) expect(lesson.steps[3].blocks.filter(isQuiz).length, lesson.slug).toBeLessThanOrEqual(6);

@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { describe, expect, it, test } from "vitest";
 import { midi } from "../theory/notes";
 import { parseTab, tabFretted, tabSteps } from "./tab";
 
@@ -32,5 +32,20 @@ test("tab: another tuning moves every note on the retuned strings", () => {
   expect(tabSteps(parseTab("6:0/q 1:0/q"))[0].midis).toEqual([midi("E2")]);
 });
 test("tab: bad input is refused", () => {
-  for (const bad of ["7:5/q", "3:25/q", "3:5", "3:5/q^x", "3:5+3:7/q"]) expect(() => parseTab(bad), bad).toThrow();
+  for (const bad of ["7:5/q", "3:25/q", "3:5", "3:5/q^z", "3:5+3:7/q"]) expect(() => parseTab(bad), bad).toThrow();
+});
+
+describe("ghost notes and accents", () => {
+  const BASS = ["E1", "A1", "D2", "G2"];
+  it("plays a ghost note very soft and very short, drawn as x", () => {
+    const [ghost] = tabSteps(parseTab("4:5/16^x"), BASS);
+    expect(ghost.midis).toEqual([33]); // A1: the fretting hand rests at fret 5
+    expect(ghost.velocity).toBeLessThan(0.5);
+    expect(ghost.holds![0]).toBeLessThan(ghost.beats);
+  });
+  it("makes accented notes stand out by softening the others", () => {
+    const steps = tabSteps(parseTab("4:0/8^a 4:0/8 4:0/8^a 4:0/8"), BASS);
+    expect(steps.map((s) => s.velocity)).toEqual([1, 0.55, 1, 0.55]);
+    expect(tabSteps(parseTab("4:0/8 4:0/8"), BASS).map((s) => s.velocity)).toEqual([undefined, undefined]);
+  });
 });

@@ -266,7 +266,7 @@ Bass is a full third instrument (Guitar / Piano / Bass toggle) with its own syll
 - [ ] Bass sound (pitched-down samples first, recorded bass samples later)
 - [ ] Bass versions of the instrument-specific theory sections (1.3, 3.6, 4.2)
 - [x] Bass tracks Basic: B1 groove, B2 bass lines, B3 technique (technique and hand passages marked OWNER REVIEW; kick-drum lesson and pick path wait for drum audio and owner input)
-- [ ] Bass tracks Intermediate
+- [x] Bass tracks Intermediate (hand passages marked OWNER REVIEW; reggae and Motown-style studies still to come)
 - [ ] Bass tracks Advanced
 - [x] Tuner: pitch detection in `src/core` (pure, tested with synthetic tones), public `/tuner` page for guitar and bass (standard and common alternate tunings), microphone only after a tap, nothing recorded or uploaded
 

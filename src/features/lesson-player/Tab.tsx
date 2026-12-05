@@ -14,7 +14,7 @@ import { BarPlayer } from "./BarPlayer";
 const LINE = 22; // gap between string lines
 const TOP = 30;
 const LEFT = 34;
-const MARK_TEXT: Record<TabMark, string> = { h: "h", p: "p", s: "sl", b: "full", bh: "½", v: "~~", r: "rel", pb: "pre", ub: "full", n: "harm" };
+const MARK_TEXT: Record<TabMark, string> = { h: "h", p: "p", s: "sl", b: "full", bh: "½", v: "~~", r: "rel", pb: "pre", ub: "full", n: "harm", x: "", a: ">" };
 const FINGER_NAMES: Record<string, string> = { p: "thumb", i: "index", m: "middle", a: "ring" };
 const STRING_NAMES = ["e", "B", "G", "D", "A", "E"];
 
@@ -82,10 +82,10 @@ export function TabBlock({ block }: { block: BlockOf<"tab"> }) {
                 {item.notes.map((n) => (
                   <g key={n.string}>
                     <rect x={x - 10} y={TOP + (n.string - 1) * LINE - 10} width={20} height={20} rx={4} className={on ? "fill-primary" : "fill-card"} />
-                    <text x={x} y={TOP + (n.string - 1) * LINE + 5} textAnchor="middle" className={cn("text-[15px] font-semibold tabular-nums", on ? "fill-primary-foreground" : "fill-foreground")}>{n.fret}</text>
+                    <text x={x} y={TOP + (n.string - 1) * LINE + 5} textAnchor="middle" className={cn("text-[15px] font-semibold tabular-nums", on ? "fill-primary-foreground" : "fill-foreground")}>{item.mark === "x" ? "x" : n.fret}</text>
                   </g>
                 ))}
-                {item.mark && item.notes.length > 0 && (
+                {item.mark && MARK_TEXT[item.mark] && item.notes.length > 0 && (
                   <text x={x} y={TOP + (Math.min(...item.notes.map((n) => n.string)) - 1) * LINE - 14} textAnchor="middle" className="fill-primary text-xs font-medium">{MARK_TEXT[item.mark]}</text>
                 )}
                 {fingers && fingers[index] !== "-" && <text x={x} y={height - 28} textAnchor="middle" className="fill-primary text-sm font-semibold italic">{fingers[index].split("").join("+")}</text>}
