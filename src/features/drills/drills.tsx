@@ -75,7 +75,7 @@ export function FindQuiz({ block, instrument, onSolved }: { block: BlockOf<"quiz
     // string numbers are written for the block's own instrument (guitar unless it is bass-only); elsewhere any position counts
     const rightString = !block.strings || shown !== (block.only ?? "guitar") || t.string === undefined || block.strings.includes(stringNumber(t, shown)!);
     const ok = rightNote && rightString;
-    playNotes([t.midi]);
+    playNotes([t.midi], undefined, shown === "bass" ? "bass" : undefined);
     setTaps([...taps, { ...t, ok }]);
     if (ok) onSolved(taps.length === 0);
   };
@@ -109,7 +109,7 @@ export function BuildQuiz({ block, instrument, onSolved }: { block: BlockOf<"qui
     const same = (a: Tap) => a.midi === t.midi && a.string === t.string;
     setResult("idle");
     if (taps.some(same)) return setTaps(taps.filter((a) => !same(a)));
-    playNotes([t.midi]);
+    playNotes([t.midi], undefined, shown === "bass" ? "bass" : undefined);
     setTaps([...taps, t]);
   };
   const check = () => {

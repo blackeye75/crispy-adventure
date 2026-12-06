@@ -43,7 +43,7 @@ function LinkedInstrument({ canvas, instrument, positionsFor, playLabel, bpm, lo
   const tap = (marker: Marker) => {
     clearTimeout(timer.current);
     setSounding([marker.midi]);
-    playNotes([marker.midi]);
+    playNotes([marker.midi], undefined, instrument === "bass" ? "bass" : undefined);
     timer.current = setTimeout(() => setSounding([]), 500);
   };
   return (
@@ -58,7 +58,7 @@ function LinkedInstrument({ canvas, instrument, positionsFor, playLabel, bpm, lo
       <InstrumentView instrument={instrument} markers={resolved} position={state.position} frets={state.guitar.frets} sounding={sounding} onNoteHover={(m) => setFocusPitch(m?.pitch)} onNoteTap={tap} />
       <div className="flex flex-wrap items-center gap-4">
         {/* in a progression, the instrument follows the chord that is sounding */}
-        <PlayButton steps={play} label={playLabel} bpm={bpm} loop={loop} metronome={metronome} onSounding={setSounding} onStep={(i) => { setActiveIndex((i === undefined ? undefined : play[i]?.index) ?? 0); onStep?.(i); }} />
+        <PlayButton steps={play} sound={instrument === "bass" && !steps ? "bass" : undefined} label={playLabel} bpm={bpm} loop={loop} metronome={metronome} onSounding={setSounding} onStep={(i) => { setActiveIndex((i === undefined ? undefined : play[i]?.index) ?? 0); onStep?.(i); }} />
         <Link href={`/practice?${canvasToQuery(state)}`} target="_blank" className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
           Explore in the Canvas
         </Link>

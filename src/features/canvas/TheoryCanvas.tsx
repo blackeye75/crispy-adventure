@@ -83,16 +83,16 @@ export function TheoryCanvas({ initial }: { initial: CanvasState }) {
   const changeShow = (next: CanvasShow, root = state.root) => change({ show: next, root: respellRoot(root, spellingOf(next)) });
 
   /** Light up and play notes for a moment (a tap on an instrument or the panel). */
-  const pulse = (midis: number[]) => {
+  const pulse = (midis: number[], sound?: "bass") => {
     clearTimeout(pulseTimer.current);
     setSounding(midis);
-    playNotes(midis);
+    playNotes(midis, undefined, sound);
     pulseTimer.current = setTimeout(() => setSounding([]), 500);
   };
   const hover = (marker: Marker | undefined) => setState((s) => (s.focusPitch === marker?.pitch ? s : { ...s, focusPitch: marker?.pitch }));
   const tap = (marker: Marker) => {
     if (playing) stop();
-    pulse([marker.midi]);
+    pulse([marker.midi], guitar.tuning.length < 6 ? "bass" : undefined); // a note on a bass neck sounds like a bass
   };
   const setActiveChord = (index: number) => setState((s) => (s.show.kind === "progression" ? { ...s, show: { ...s.show, activeIndex: index } } : s));
 

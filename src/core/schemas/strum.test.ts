@@ -28,3 +28,9 @@ test("a pattern must fill its bar, and the click follows the feel", () => {
   expect(block("D ? D U - U D U")).toBe(false);
   expect(soundPlayback({ kind: "strum", pattern: "D> D D D> D D", chord: G, feel: "6/8", bpm: 80 }).metronome).toEqual({ every: 0.5, accent: 3 });
 });
+test("a tab for a bass tuning plays on the bass voice; a guitar tab and other sounds do not", () => {
+  const bass = ["E1", "A1", "D2", "G2"];
+  expect(soundPlayback({ kind: "tab", notes: "4:0/w", tuning: bass, bpm: 80, beatsPerBar: 4, click: 1 }).sound).toBe("bass");
+  expect(soundPlayback({ kind: "tab", notes: "6:0/w", bpm: 80, beatsPerBar: 4, click: 1 }).sound).toBeUndefined();
+  expect(soundPlayback({ kind: "chord", notes: ["E1", "B1"] }).sound).toBeUndefined();
+});

@@ -4,12 +4,13 @@ import { useMemo, useState } from "react";
 import type { PlaybackStep } from "@/core/instruments/resolveCanvas";
 import { stepBars } from "@/core/schemas/notation";
 import { cn } from "@/lib/utils";
+import type { SoundKind } from "@/features/audio/engine";
 import { PlayButton } from "./PlayButton";
 
-type Props = { steps: PlaybackStep[]; barBeats: number; label: string; bpm?: number; metronome?: { every: number; accent: number }; onStep: (index: number | undefined) => void };
+type Props = { steps: PlaybackStep[]; barBeats: number; label: string; bpm?: number; metronome?: { every: number; accent: number }; onStep: (index: number | undefined) => void; sound?: SoundKind };
 
 /** Play the whole part, or pick one bar (then a second for a range) to loop just that passage. */
-export function BarPlayer({ steps, barBeats, label, bpm, metronome, onStep }: Props) {
+export function BarPlayer({ steps, barBeats, label, bpm, metronome, onStep, sound }: Props) {
   const bars = useMemo(() => stepBars(steps, barBeats), [steps, barBeats]);
   const count = bars.length ? bars[bars.length - 1] + 1 : 0;
   const [range, setRange] = useState<[number, number]>();
@@ -33,7 +34,7 @@ export function BarPlayer({ steps, barBeats, label, bpm, metronome, onStep }: Pr
         </div>
       )}
       {/* key: a new range restarts playback from its first bar */}
-      <div><PlayButton key={`${first}-${last}`} steps={steps.slice(first, last + 1)} label={loopLabel ?? label} bpm={bpm} loop={!!range} metronome={metronome} onStep={(i) => onStep(i === undefined ? undefined : i + first)} /></div>
+      <div><PlayButton key={`${first}-${last}`} steps={steps.slice(first, last + 1)} label={loopLabel ?? label} bpm={bpm} loop={!!range} metronome={metronome} sound={sound} onStep={(i) => onStep(i === undefined ? undefined : i + first)} /></div>
     </div>
   );
 }

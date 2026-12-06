@@ -95,7 +95,7 @@ export function TabBlock({ block }: { block: BlockOf<"tab"> }) {
           })}
         </svg>
       </div>
-      <BarPlayer steps={steps} barBeats={block.beatsPerBar * block.pulse} label="Play the tab" bpm={block.bpm} metronome={{ every: block.pulse, accent: block.pulse < 1 ? 3 : block.beatsPerBar }} onStep={setActive} />
+      <BarPlayer steps={steps} barBeats={block.beatsPerBar * block.pulse} label="Play the tab" sound={lines < 6 ? "bass" : undefined} bpm={block.bpm} metronome={{ every: block.pulse, accent: block.pulse < 1 ? 3 : block.beatsPerBar }} onStep={setActive} />
     </figure>
   );
 }

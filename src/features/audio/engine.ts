@@ -5,8 +5,11 @@ import type { PlaybackStep } from "@/core/instruments/resolveCanvas";
 type Tone = typeof import("tone");
 type Voice = { triggerAttackRelease(notes: number[], duration: number | number[], time?: number, velocity?: number): unknown };
 type Engine = { Tone: Tone; voice: Voice; click: Voice };
+/** Which voice plays: the default (piano samples or a synth) or the bass. */
+export type SoundKind = "bass";
 
 let loading: Promise<Engine> | undefined;
+let bassLoading: Promise<Voice> | undefined;
 let engine: Engine | undefined;
 let muted = false;
 let endCurrent: (() => void) | undefined; // onEnd of whatever is playing
@@ -17,6 +20,12 @@ const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12); // A4 = 440 Hz
 // Sample set layout: one file every minor third, named A2.mp3, C3.mp3, Ds3.mp3, Fs3.mp3 ...
 const SAMPLES = Object.fromEntries(
   [1, 2, 3, 4, 5, 6].flatMap((o) => [[`A${o}`, `A${o}.mp3`], [`C${o + 1}`, `C${o + 1}.mp3`], [`D#${o + 1}`, `Ds${o + 1}.mp3`], [`F#${o + 1}`, `Fs${o + 1}.mp3`]]),
+);
+
+// Bass sample set layout (the tonejs-instruments electric bass): one file every minor third from C#1 to G4,
+// named Cs1.mp3, E1.mp3, G1.mp3, As1.mp3 ... Notes between samples are pitched from the nearest one.
+const BASS_SAMPLES = Object.fromEntries(
+  [1, 2, 3, 4].flatMap((o) => [[`C#${o}`, `Cs${o}.mp3`], [`E${o}`, `E${o}.mp3`], [`G${o}`, `G${o}.mp3`], [`A#${o}`, `As${o}.mp3`]]),
 );
 
 /** Fetch the Tone.js chunk ahead of the first tap, so the tap itself can start audio at once. */
@@ -58,11 +67,38 @@ function load(): Promise<Engine> {
   }));
 }
 
+/** The bass voice, loaded the first time a bass part plays. */
+function loadBass(): Promise<Voice> {
+  return (bassLoading ??= load().then(async ({ Tone }) => {
+    // shortcut: with no bass sample set this is a synth bass (a filtered sawtooth that closes like a plucked string),
+    // not a recorded bass. Set NEXT_PUBLIC_BASS_SAMPLES_URL to a hosted folder (see BASS_SAMPLES) for the real sound.
+    const synth = () =>
+      new Tone.PolySynth(Tone.MonoSynth, {
+        oscillator: { type: "sawtooth" },
+        filter: { type: "lowpass", rolloff: -24, Q: 1 },
+        envelope: { attack: 0.004, decay: 0.6, sustain: 0.35, release: 0.25 },
+        filterEnvelope: { attack: 0.004, decay: 0.3, sustain: 0.15, release: 0.25, baseFrequency: 90, octaves: 3.5 },
+        volume: -10,
+      }).toDestination();
+    const baseUrl = process.env.NEXT_PUBLIC_BASS_SAMPLES_URL;
+    if (!baseUrl) return synth();
+    return new Promise<Voice>((resolve) => {
+      const sampler = new Tone.Sampler({ urls: BASS_SAMPLES, baseUrl, release: 0.4, onload: () => resolve(sampler), onerror: () => resolve(synth()) }).toDestination();
+    });
+  }).catch((err) => {
+    bassLoading = undefined;
+    throw err;
+  }));
+}
+
+/** The engine with the voice for this kind of sound. */
+const ready = (sound?: SoundKind) => (sound === "bass" ? Promise.all([load(), loadBass()]).then(([e, bass]) => ({ ...e, voice: bass })) : load());
+
 const report = (err: unknown) => console.error("Audio unavailable", err);
 
 /** Play one note or a chord now. */
-export function playNotes(midis: number[], seconds = 0.8) {
-  load().then(({ voice }) => voice.triggerAttackRelease(midis.map(hz), seconds), report);
+export function playNotes(midis: number[], seconds = 0.8, sound?: SoundKind) {
+  ready(sound).then(({ voice }) => voice.triggerAttackRelease(midis.map(hz), seconds), report);
 }
 
 export type PlayOptions = {
@@ -74,14 +110,16 @@ export type PlayOptions = {
   onStep: (index: number) => void;
   /** Called once when the sequence finishes or is stopped or replaced. */
   onEnd: () => void;
+  /** "bass" for a bass part; otherwise the default voice. */
+  sound?: SoundKind;
 };
 
 /** Play a sequence on the transport. Replaces whatever was playing. */
-export function playSteps(steps: PlaybackStep[], { bpm, loop = false, metronome, onStep, onEnd }: PlayOptions) {
+export function playSteps(steps: PlaybackStep[], { bpm, loop = false, metronome, onStep, onEnd, sound }: PlayOptions) {
   stopAudio(); // ends whatever else was playing, and tells it so
   const id = ++run;
   endCurrent = onEnd;
-  load().then(({ Tone, voice, click }) => {
+  ready(sound).then(({ Tone, voice, click }) => {
     if (id !== run) return;
     const transport = Tone.getTransport();
     const draw = Tone.getDraw();

@@ -144,6 +144,6 @@ The shared track `M1. Playing music and musicianship` in `PLAYING.md` applies to
 - **Data model:** `instrument` gains `"bass"` (content schemas, API contracts, the user's saved preference). Bass has its own tunings (4-string standard, 5-string standard) in `src/core/instruments`.
 - **Instrument views:** the fretboard component draws 4 or 5 strings from the tuning; the keyboard view extends down to E1 (or B0) when shown with the bass.
 - **Lesson blocks:** `tab` supports 4 and 5 lines. A `groove` view (kick drum and bass on one grid) is useful for B1 and can be built from the existing beat-grid code.
-- **Audio:** bass samples for E1 to G4 (B0 for 5-string). Until real bass samples are sourced, notes can be pitched down from the nearest available sample, which sounds less real; recorded bass samples are the target.
+- **Audio:** bass samples for E1 to G4 (B0 for 5-string, pitched down from the lowest sample). Bass parts play on their own voice: a synth bass until `NEXT_PUBLIC_BASS_SAMPLES_URL` is set, then recorded samples in the tonejs-instruments electric bass layout (C#1 to G4, a file every minor third). That set is CC-BY 3.0, so it needs a credit if used; recorded bass samples of our own are the target. Backing chords and drill chimes keep the main voice.
 - **Backing tracks:** a "drums only" and a "drums and chords, no bass" option, so the learner is the bass player.
 - **Video:** like the guitar tracks, each technique lesson needs a short close-up demo. The owner plays guitar; bass footage needs the owner on bass or a bassist.

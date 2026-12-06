@@ -154,7 +154,7 @@ export function Tuner() {
         <div role="group" aria-label="Strings, low to high" className="flex flex-wrap gap-2">
           {tuning.map((p, string) => (
             <button key={`${p}${string}`} type="button" aria-pressed={locked === string} aria-label={`${label(p)} string (${p}): play its note`}
-              onClick={() => { setLocked(locked === string ? undefined : string); playNotes([midi(p)], 2); }}
+              onClick={() => { setLocked(locked === string ? undefined : string); playNotes([midi(p)], 2, kind === "bass" ? "bass" : undefined); }}
               className={cn("flex size-12 flex-col items-center justify-center rounded-full border text-lg font-medium outline-none transition-colors duration-150 focus-visible:ring-[3px] focus-visible:ring-ring/50",
                 target === string && fresh ? (inTune ? "border-success bg-success/15" : "border-primary bg-primary/15") : "bg-card",
                 locked === string && "ring-2 ring-primary")}>

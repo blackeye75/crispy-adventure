@@ -284,9 +284,10 @@ export function validateContent(raw: { tracks: unknown[]; modules: unknown[]; le
 export type Click = { every: number; accent: number };
 
 /** Everything the player needs for a sound: steps, tempo, and the click that goes with it, if any. */
-export function soundPlayback(sound: Sound): { steps: PlaybackStep[]; bpm?: number; metronome?: Click } {
+export function soundPlayback(sound: Sound): { steps: PlaybackStep[]; bpm?: number; metronome?: Click; sound?: "bass" } {
   const metronome = sound.kind === "strum" ? STRUM_FEELS[sound.feel].click : (sound.kind === "rhythm" || sound.kind === "tab") && sound.beatsPerBar ? { every: sound.click, accent: sound.beatsPerBar } : undefined;
-  return { steps: soundSteps(sound), bpm: "bpm" in sound ? sound.bpm : undefined, metronome };
+  // a tab for fewer than six strings is a bass part, so it plays on the bass voice
+  return { steps: soundSteps(sound), bpm: "bpm" in sound ? sound.bpm : undefined, metronome, ...(sound.kind === "tab" && sound.tuning && sound.tuning.length < 6 && { sound: "bass" as const }) };
 }
 
 /** A strumming pattern as sound: the chord on every swing that hits the strings, silence where it misses. */

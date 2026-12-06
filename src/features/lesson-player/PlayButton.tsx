@@ -3,7 +3,7 @@
 import { Play, Square } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { PlaybackStep } from "@/core/instruments/resolveCanvas";
-import { playSteps, stopAudio } from "@/features/audio/engine";
+import { playSteps, stopAudio, type SoundKind } from "@/features/audio/engine";
 import { Button } from "@/components/ui/button";
 
 type Props = {
@@ -18,10 +18,12 @@ type Props = {
   variant?: "default" | "secondary";
   /** The notes sounding right now, in time with the audio; empty when playback ends. */
   onSounding?: (midis: number[]) => void;
+  /** "bass" plays the part on the bass voice. */
+  sound?: SoundKind;
 };
 
 /** Plays a sequence. Starting another one, or leaving the screen, stops it. */
-export function PlayButton({ steps, label, bpm = 90, loop, metronome, variant = "secondary", onSounding, onStep }: Props) {
+export function PlayButton({ steps, label, bpm = 90, loop, metronome, variant = "secondary", onSounding, onStep, sound }: Props) {
   const [playing, setPlaying] = useState(false);
   useEffect(() => stopAudio, []);
 
@@ -32,6 +34,7 @@ export function PlayButton({ steps, label, bpm = 90, loop, metronome, variant = 
       bpm,
       loop,
       metronome,
+      sound,
       onStep: (i) => {
         onSounding?.(steps[i].midis);
         onStep?.(i);
