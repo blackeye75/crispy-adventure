@@ -1,28 +1,35 @@
 import type { PlacementAnswers } from "@/core/schemas/api";
-import type { BlockOf, Lesson } from "@/core/schemas/content";
+import { strandFits, type BlockOf, type Lesson } from "@/core/schemas/content";
+import type { Instrument } from "@/core/schemas/api";
 import type { Viewer } from "../auth/session";
 import { connectDb } from "../db/connect";
 import { LessonProgressModel } from "../db/models";
 import { accessibleLessons } from "./content";
+import { getProfile } from "./profile";
 import { startReviewing } from "./progress";
 
 const PER_MODULE = 3;
 type Question = { moduleSlug: string; lessonSlug: string; blockIndex: number; block: BlockOf<"quiz-choice"> | BlockOf<"quiz-ear"> };
 
-/** Up to three questions per module: the first multiple-choice drill of its last lessons. Always the same set, so answers can be checked. */
-function questions(lessons: Lesson[]): Question[] {
+/**
+ * Up to three questions per module: the first multiple-choice drill of its last lessons for the learner's instrument
+ * (a guitarist is never asked about bass or piano). Always the same set, so answers can be checked.
+ */
+function questions(lessons: Lesson[], instrument: Instrument): Question[] {
   const modules = [...new Set(lessons.map((l) => l.moduleSlug))];
   return modules.flatMap((moduleSlug) =>
-    lessons.filter((l) => l.moduleSlug === moduleSlug).flatMap((lesson) => {
+    lessons.filter((l) => l.moduleSlug === moduleSlug && strandFits(l.strand, instrument)).flatMap((lesson) => {
       const blockIndex = lesson.steps[3].blocks.findIndex((b) => b.type === "quiz-choice" || b.type === "quiz-ear");
       return blockIndex < 0 ? [] : [{ moduleSlug, lessonSlug: lesson.slug, blockIndex, block: lesson.steps[3].blocks[blockIndex] as Question["block"] }];
     }).slice(-PER_MODULE),
   );
 }
 
+const instrumentOf = async (viewer: Viewer) => (await getProfile(viewer.userId))?.instrument ?? "guitar";
+
 /** GET /placement */
 export async function getPlacement(viewer: Viewer): Promise<Question[]> {
-  return questions(await accessibleLessons(viewer));
+  return questions(await accessibleLessons(viewer), await instrumentOf(viewer));
 }
 
 /**
@@ -31,7 +38,7 @@ export async function getPlacement(viewer: Viewer): Promise<Question[]> {
  */
 export async function submitPlacement(viewer: Viewer, { answers }: PlacementAnswers, now = new Date()) {
   const lessons = await accessibleLessons(viewer);
-  const asked = questions(lessons);
+  const asked = questions(lessons, await instrumentOf(viewer));
   const right = (q: Question) => answers.some((a) => a.lessonSlug === q.lessonSlug && a.blockIndex === q.blockIndex && a.answer === q.block.answer);
   const modules = [...new Set(lessons.map((l) => l.moduleSlug))];
   const firstUnknown = modules.findIndex((m) => { const qs = asked.filter((q) => q.moduleSlug === m); return !qs.length || !qs.every(right); });

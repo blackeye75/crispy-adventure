@@ -124,6 +124,7 @@ describe.skipIf(!uri)("accounts and progress (MongoDB)", async () => {
     // three questions from each free module with lessons, in path order; paid modules are not asked of a free learner
     expect([...new Set(asked.map((q) => q.moduleSlug))]).toEqual(["sound-and-pitch", "musical-alphabet", "finding-notes", "rhythm-1", "reading-music", "ear-1"]);
     expect(asked).toHaveLength(18);
+    expect(asked.filter((q) => q.moduleSlug === "finding-notes").map((q) => q.lessonSlug)).toEqual(["the-twelfth-fret", "octave-shapes", "notes-on-all-strings"]); // guitar questions only
     const answers = asked.map((q) => ({ lessonSlug: q.lessonSlug, blockIndex: q.blockIndex, answer: q.block.answer }));
 
     const oneWrong = answers.map((a, i) => (i === 4 ? { ...a, answer: (a.answer + 1) % 2 } : a));
@@ -133,6 +134,6 @@ describe.skipIf(!uri)("accounts and progress (MongoDB)", async () => {
 
     const other = user();
     expect(await submitPlacement(other, { answers: answers.slice(3) }, day1)).toEqual({ skippedLessons: 0, skippedModules: 0 }); // first module unanswered
-    expect(await submitPlacement(other, { answers }, day1)).toEqual({ skippedLessons: 31, skippedModules: 6 }); // all of Level 1
+    expect(await submitPlacement(other, { answers }, day1)).toEqual({ skippedLessons: 36, skippedModules: 6 }); // all of Level 1, every instrument's lessons
   });
 });
