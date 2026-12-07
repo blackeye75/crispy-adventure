@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       ["What we never hold", `
 Payments in India are handled by Razorpay, and payments from everywhere else by Paddle. Your card number, UPI ID, PayPal and bank details go straight to them; Fretkey never sees or stores them.
 
-The tuner uses your microphone only after you tap Start, and only until you stop it or leave the page. The sound is analysed in your browser; it is never recorded, stored or sent to us.`],
+The tuner, and the "Play it" option in note drills, use your microphone only after you tap to start, and only until you stop, answer the drill or leave the page. The sound is analysed in your browser; it is never recorded, stored or sent to us.`],
       ["How we use it", `
 - To run your account and save your progress.
 - To choose what you review and when.

@@ -88,3 +88,19 @@ export function detectPitch(samples: ArrayLike<number>, sampleRate: number, { mi
   const shift = a + c - 2 * b ? (a - c) / (2 * (a + c - 2 * b)) : 0;
   return { hz: sampleRate / (lag + shift), clarity: 1 - b };
 }
+
+/**
+ * Turns a stream of pitch readings into played notes: returns a MIDI note once the same note has been heard
+ * `hold` readings in a row, and only once per held note, so a ringing note is not answered twice and a pick
+ * scrape or a passing harmonic is ignored. Call it again with null on silence to let the same note count again.
+ */
+export function steadyNotes(hold = 4) {
+  let last: number | null = null;
+  let count = 0;
+  return (hz: number | null) => {
+    const m = hz === null ? null : nearestNote(hz).midi;
+    count = m !== null && m === last ? count + 1 : 1;
+    last = m;
+    return m !== null && count === hold ? m : null;
+  };
+}

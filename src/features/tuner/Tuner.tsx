@@ -2,18 +2,18 @@
 
 import { Check, Mic, MicOff } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { detectPitch, midiHz, nearestNote, nearestString, TUNER_TUNINGS } from "@/core/instruments/tuner";
+import { midiHz, nearestNote, nearestString, TUNER_TUNINGS } from "@/core/instruments/tuner";
 import { glyphs, midi, nameMidi, pitchClass } from "@/core/theory/notes";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
 import { playNotes } from "@/features/audio/engine";
+import { listenToMic, MIC_RANGE } from "@/features/audio/mic";
 import { cn } from "@/lib/utils";
 
 type Kind = keyof typeof TUNER_TUNINGS;
 type Reading = { hz: number; at: number };
 
 const IN_TUNE = 5; // cents
-const RANGE: Record<Kind, { minHz: number; maxHz: number }> = { guitar: { minHz: 60, maxHz: 1400 }, bass: { minHz: 27, maxHz: 700 } };
 const STORE = "fretkey-tuner";
 const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[xs.length >> 1];
 const label = (pitch: string) => glyphs(pitchClass(pitch));
@@ -58,49 +58,31 @@ export function Tuner() {
   };
 
   // The detector reads the range from a ref, so switching instrument while listening needs no restart.
-  const range = useRef(RANGE[kind]);
+  const range = useRef(MIC_RANGE[kind]);
   useEffect(() => {
-    range.current = RANGE[kind];
+    range.current = MIC_RANGE[kind];
   }, [kind]);
 
   async function start() {
     setError(undefined);
-    if (!navigator.mediaDevices?.getUserMedia) return setError("This browser cannot use a microphone. Try Chrome, Safari or Firefox.");
-    let stream: MediaStream;
-    try {
-      // raw sound: voice processing would filter out the low strings
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-    } catch {
-      return setError("Microphone access was blocked. Allow it in your browser's site settings, then tap Start again.");
-    }
-    const context = new AudioContext();
-    const analyser = context.createAnalyser();
-    analyser.fftSize = 4096; // holds two periods of B0, the lowest string on a 5-string bass
-    context.createMediaStreamSource(stream).connect(analyser);
-    const buffer = new Float32Array(analyser.fftSize);
     const recent: number[] = [];
-    let frame = 0, last = 0;
-    const tick = (now: number) => {
-      frame = requestAnimationFrame(tick);
-      if (now - last < 50) return; // about 20 readings a second is plenty, and keeps phones cool
-      last = now;
-      analyser.getFloatTimeDomainData(buffer);
-      const found = detectPitch(buffer, context.sampleRate, range.current);
-      if (!found) return;
-      recent.push(found.hz);
-      if (recent.length > 5) recent.shift();
-      setReading({ hz: median(recent), at: now });
-    };
-    frame = requestAnimationFrame(tick);
-    stop.current = () => {
-      cancelAnimationFrame(frame);
-      stream.getTracks().forEach((t) => t.stop());
-      void context.close();
-      stop.current = undefined;
-      setListening(false);
-      setReading(undefined);
-    };
-    setListening(true);
+    try {
+      const stopMic = await listenToMic(() => range.current, (hz, now) => {
+        if (hz === null) return;
+        recent.push(hz);
+        if (recent.length > 5) recent.shift();
+        setReading({ hz: median(recent), at: now });
+      });
+      stop.current = () => {
+        stopMic();
+        stop.current = undefined;
+        setListening(false);
+        setReading(undefined);
+      };
+      setListening(true);
+    } catch (e) {
+      setError((e as Error).message);
+    }
   }
 
   // Readings older than this are shown dimmed: the string has stopped ringing.

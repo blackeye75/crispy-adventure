@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { midi } from "../theory/notes";
-import { centsOff, detectPitch, midiHz, nearestNote, nearestString, TUNER_TUNINGS } from "./tuner";
+import { centsOff, detectPitch, midiHz, nearestNote, nearestString, steadyNotes, TUNER_TUNINGS } from "./tuner";
 
 const RATE = 48000;
 /** A test tone: the fundamental plus optional harmonics, as [harmonic, amplitude] pairs. */
@@ -83,5 +83,28 @@ describe("detectPitch", () => {
     let seed = 1;
     const noise = Float32Array.from({ length: 4096 }, () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 0.5);
     expect(detectPitch(noise, RATE)).toBeNull();
+  });
+});
+
+describe("steadyNotes", () => {
+  it("answers once a note holds, once per held note", () => {
+    const next = steadyNotes(3);
+    const a = midiHz(midi("A2")), g = midiHz(midi("G2"));
+    expect([a, a].map(next)).toEqual([null, null]);
+    expect(next(a * 1.01)).toBe(midi("A2")); // a little sharp is still A
+    expect(next(a)).toBeNull(); // still ringing: not a new answer
+    expect([g, a, g, g, g].map(next)).toEqual([null, null, null, null, midi("G2")]); // a flicker resets the count
+  });
+
+  it("lets the same note count again after silence", () => {
+    const next = steadyNotes(2);
+    const e = midiHz(midi("E1"));
+    expect([e, e, null, e, e].map(next)).toEqual([null, midi("E1"), null, null, midi("E1")]);
+  });
+
+  it("works on real detector output for a bass note with strong harmonics", () => {
+    const next = steadyNotes(2);
+    const found = detectPitch(tone(midiHz(midi("A1")), [[1, 0.6], [2, 1], [3, 0.5]]), RATE, { minHz: 27, maxHz: 700 });
+    expect([found!.hz, found!.hz].map(next)[1]).toBe(midi("A1"));
   });
 });
