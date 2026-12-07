@@ -49,7 +49,7 @@ How many chords was that? Comment a number 🔢 The answer is at the end, and it
 
 You know this song, but not like this 🥲 How many notes did I change? Comment a number 👇
 
-🎹 Piano: play Twinkle Twinkle in C, then move two of its notes down to the black key on their left.
+🎹 Piano: play Twinkle Twinkle in C, then move a couple of its notes down to the black key on their left. Which ones? Watch the reel.
 🎸 Guitar: same idea, one fret lower.
 
 Which song should I make sad next? 🔖 Save this, and follow @fret.key for #2.
