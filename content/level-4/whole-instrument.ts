@@ -1,9 +1,10 @@
 import type { LessonInput } from "@/core/schemas/content";
-import { along, audio, choice, chords, diagram, find, pitches, position, rhythm, scale, seq, shape, show, text } from "../helpers";
+import { along, audio, bassShape, bassTab, bassTabSound, choice, chords, diagram, ear, find, findOnBass, onBass, pitches, position, rhythm, scale, seq, shape, show, text } from "../helpers";
 
 const base = { moduleSlug: "whole-instrument", isFree: false, version: 1, minutes: 7 } as const;
 const guitar = { ...base, strand: "guitar" } as const;
 const piano = { ...base, strand: "piano" } as const;
+const bass = { ...base, strand: "bass" } as const;
 const G = { only: "guitar" } as const;
 const THREE_PER_STRING = "6:3 6:5 6:7 5:3 5:5 5:7 4:4 4:5 4:7 3:4 3:5 3:7 2:5 2:7 2:8 1:5 1:7 1:8";
 
@@ -304,6 +305,147 @@ In all three the left hand gives the bass and the right hand stays in the middle
         choice("Which pattern suits a slow song best?", ["The rolling arpeggio", "Fast repeated chords", "Single bass notes only"], 0, "A flowing left hand fills the space."),
         choice("Why does the right hand stay in the middle of the keyboard when accompanying?", ["To leave room for the melody above", "Because high notes are out of tune", "To play more quietly"], 0, "The accompaniment supports; it does not compete."),
         along("Play the bass-and-chord pattern on C major along with the track.", rhythm("C3/q C4+E4+G4/q G2/q C4+E4+G4/q", 70), 70),
+      ] },
+    ],
+  },
+  {
+    ...bass,
+    slug: "bass-major-scale-shape",
+    title: "The major scale in one position",
+    order: 10,
+    concepts: ["bass-major-scale-shape"],
+    needs: ["bass-major-and-minor-arpeggios", "major-scales-in-any-key"],
+    steps: [
+      // OWNER REVIEW: which finger takes the root (finger 2 here) and whether to use 1-2-4 in the low frets.
+      { kind: "understand", blocks: [text(`A **position** is a place where the hand stays still, one finger per fret over four frets. It is named after the fret under the first finger. In one position you can reach about an octave and a half without moving.
+
+That is enough for a whole major scale. With the root on the E string:
+
+- **E string:** the root, and two frets up.
+- **A string:** one fret back from the root's fret, the root's fret, and two frets up.
+- **D string:** one fret back, one fret up, two frets up. The last of these is the octave.
+
+From G at fret 3, that gives **G A B C D E F♯ G** in frets 2 to 5, with no stretch and no shift.
+
+The shape is the same in every key. Start it from the A string and it moves up one string, still the same.`)] },
+      { kind: "listen", blocks: [
+        audio("G major, one octave, in one position", bassTabSound("4:3/q 4:5/q 3:2/q 3:3/q | 3:5/q 2:2/q 2:4/q 2:5/q", 90)),
+        audio("C major, the same shape from the A string", bassTabSound("3:3/q 3:5/q 2:2/q 2:3/q | 2:5/q 1:2/q 1:4/q 1:5/q", 90)),
+      ] },
+      { kind: "learn", blocks: [
+        onBass(bassShape("4:3 4:5 3:2 3:3 3:5 2:2 2:4 2:5", "F#"), "G major in frets 2 to 5: two notes on the E string, three on the A string, three on the D string."),
+        onBass(bassShape("3:3 3:5 2:2 2:3 2:5 1:2 1:4 1:5"), "C major: the same shape, one string higher."),
+      ] },
+      { kind: "practice", blocks: [
+        findOnBass("G major, root at fret 3 of the E string. Tap the F♯.", "F#2", "The seventh note: fret 4 of the D string, one fret below the octave.", [2]),
+        findOnBass("Move the shape so the root is A, at fret 5 of the E string. Tap the octave.", "A2", "Two strings up, two frets up: fret 7 of the D string.", [2]),
+        findOnBass("Still in A major: tap the third, on the A string.", "C#2", "One fret back from the root's fret: fret 4 of the A string.", [3]),
+        choice("How many frets does this shape span?", ["Four", "Five", "Six"], 0, "One fret behind the root to two frets above it: four frets, one per finger."),
+        ear("Major scale or not?", bassTabSound("4:3/q 4:5/q 3:1/q 3:3/q | 3:5/q 2:1/q 2:3/q 2:5/q", 90), ["Major", "Not major"], 1, "The third, sixth and seventh are flat: this is G natural minor."),
+      ] },
+    ],
+  },
+  {
+    ...bass,
+    slug: "bass-minor-scale-shape",
+    title: "The minor scale in one position",
+    order: 11,
+    concepts: ["bass-minor-scale-shape"],
+    needs: ["bass-major-scale-shape", "the-natural-minor-scale"],
+    steps: [
+      // OWNER REVIEW: which finger takes the root (finger 1 here) and the stretch to fret 4 of the position.
+      { kind: "understand", blocks: [text(`The natural minor scale has its own one-position shape. With the root on the E string:
+
+- **E string:** the root, two frets up, three frets up.
+- **A string:** the same three frets.
+- **D string:** the root's fret, and two frets up. The last is the octave.
+
+From A at fret 5, that gives **A B C D E F G A** in frets 5 to 8.
+
+Notice the first two strings: the same three frets twice. That makes this shape easy to remember.
+
+A minor and C major share the same notes, and here you can see it: A minor in frets 5 to 8 uses exactly the notes of C major, starting from A.`)] },
+      { kind: "listen", blocks: [
+        audio("A natural minor, one octave, in one position", bassTabSound("4:5/q 4:7/q 4:8/q 3:5/q | 3:7/q 3:8/q 2:5/q 2:7/q", 90)),
+        audio("G natural minor, the same shape two frets lower", bassTabSound("4:3/q 4:5/q 4:6/q 3:3/q | 3:5/q 3:6/q 2:3/q 2:5/q", 90)),
+      ] },
+      { kind: "learn", blocks: [
+        onBass(bassShape("4:5 4:7 4:8 3:5 3:7 3:8 2:5 2:7"), "A minor in frets 5 to 8: the same three frets on the E and A strings, then two on the D string."),
+        onBass(bassShape("4:3 4:5 4:6 3:3 3:5 3:6 2:3 2:5", "Bb Eb"), "G minor: the same shape, two frets lower."),
+      ] },
+      { kind: "practice", blocks: [
+        findOnBass("G minor, root at fret 3 of the E string. Tap the minor third.", "Bb1", "Three frets above the root, on the E string: fret 6.", [4]),
+        findOnBass("Still in G minor: tap the E♭.", "Eb2", "The sixth note: fret 6 of the A string.", [3]),
+        choice("In the minor shape, which two strings use the same three frets?", ["The E and A strings", "The A and D strings", "The D and G strings"], 0, "Root, two up, three up on the E string, then the same frets on the A string."),
+        choice("A minor uses the same notes as which major scale?", ["C major", "G major", "A major"], 0, "C major is the relative major of A minor."),
+        ear("Major or minor scale?", bassTabSound("4:5/q 4:7/q 4:8/q 3:5/q | 3:7/q 3:8/q 2:5/q 2:7/q", 90), ["Major", "Minor"], 1, "A B C: the third is a minor third above the root."),
+      ] },
+    ],
+  },
+  {
+    ...bass,
+    slug: "bass-arpeggios-in-every-key",
+    title: "Arpeggios in every key",
+    order: 12,
+    concepts: ["bass-arpeggios-every-key"],
+    needs: ["bass-major-scale-shape"],
+    steps: [
+      { kind: "understand", blocks: [text(`On a bass, an arpeggio is a shape, and shapes do not care about the key. To play any arpeggio:
+
+1. **Find the root** on the E or A string.
+2. **Lay the shape** on it: major third one string up and one fret back (minor: two frets back), fifth one string up and two frets up, octave two strings up and two frets up.
+
+So every major arpeggio from the E string has the same look, and so does every minor one. Learn two shapes and you have all 24.
+
+If the shape would run off the end of the neck near the nut, play the root on the A string instead, seven frets higher: the same note, one octave up.
+
+One more pattern is worth knowing. A root on the next string up, at the same fret, is a **fourth** higher. Chords often move by fourths (G to C to F), and on bass that is simply one string over.`)] },
+      { kind: "listen", blocks: [
+        audio("Major arpeggios on G, A, B and C: one shape, sliding up", bassTabSound("4:3/q 3:2/q 3:5/q 2:5/q | 4:5/q 3:4/q 3:7/q 2:7/q | 4:7/q 3:6/q 3:9/q 2:9/q | 4:8/q 3:7/q 3:10/q 2:10/q", 90)),
+        audio("G, C and F: the same fret, one string over each time", bassTabSound("4:3/q 3:2/q 3:5/q 2:5/q | 3:3/q 2:2/q 2:5/q 1:5/q | 2:3/q 1:2/q 1:5/q 1:2/q", 90)),
+      ] },
+      { kind: "learn", blocks: [
+        onBass(bassShape("4:7 3:6 3:9 2:9", "D#"), "B major: the major shape with the root at fret 7 of the E string."),
+        onBass(bassShape("3:3 2:3 1:3", "Bb"), "C, F and B♭ at fret 3: each string over is a fourth higher."),
+      ] },
+      { kind: "practice", blocks: [
+        findOnBass("Root D, at fret 5 of the A string. Tap the major third.", "F#2", "One string up, one fret back: fret 4 of the D string.", [2]),
+        findOnBass("Root B, at fret 7 of the E string. Tap the minor third.", "D2", "One string up, two frets back: fret 5 of the A string.", [3]),
+        findOnBass("Root E♭, at fret 6 of the A string. Tap the fifth.", "Bb2", "One string up, two frets up: fret 8 of the D string.", [2]),
+        choice("How does the major arpeggio change from G major to E♭ major?", ["Not at all: slide it to the new root", "The third moves", "It needs a new shape"], 0, "Shapes on bass are the same in every key."),
+        choice("C is at fret 3 of the A string. What is at fret 3 of the D string?", ["F, a fourth higher", "G, a fifth higher", "C again"], 0, "Neighbouring strings are a fourth apart."),
+      ] },
+    ],
+  },
+  {
+    ...bass,
+    slug: "bass-linking-positions",
+    title: "Linking positions with shifts",
+    order: 13,
+    concepts: ["bass-shifts"],
+    needs: ["bass-minor-scale-shape", "bass-arpeggios-in-every-key"],
+    steps: [
+      // OWNER REVIEW: which finger leads each shift, and whether to slide or jump.
+      { kind: "understand", blocks: [text(`One position reaches about an octave and a half. To go higher, the hand has to move to a new position. That move is a **shift**.
+
+Two facts make shifts easy to plan:
+
+- **The same note lives in more than one place.** Fret 5 of a string is the next open string; the octave shape puts every note two strings over as well. Before a shift, you can often choose where the next note sits.
+- **The scale does not change.** G major is G major in every position. Only the frets under the hand change.
+
+Here is G major over two octaves. It starts in frets 2 to 5. It shifts up to frets 4 to 7 at the A on the D string, then shifts again at the E on the G string, to finish at fret 12: the G an octave above the open G string.
+
+Plan the shift on a note where you have time, such as a longer note or one you reach with the first or last finger.`)] },
+      { kind: "listen", blocks: [audio("G major over two octaves, with two shifts", bassTabSound("4:3/8 4:5/8 3:2/8 3:3/8 3:5/8 2:2/8 2:4/8 2:5/8 | 2:7/8 1:4/8 1:5/8 1:7/8 1:9/8 1:11/8 1:12/q", 80))] },
+      { kind: "learn", blocks: [
+        bassTab("4:3/8 4:5/8 3:2/8 3:3/8 3:5/8 2:2/8 2:4/8 2:5/8 | 2:7/8 1:4/8 1:5/8 1:7/8 1:9/8 1:11/8 1:12/q", "Two octaves of G major. The hand moves after the G on the D string, and again after the D on the G string.", 60),
+        onBass(bassShape("1:7 2:12"), "The same D in two places: fret 7 of the G string and fret 12 of the D string."),
+      ] },
+      { kind: "practice", blocks: [
+        choice("About how far does one position reach?", ["An octave and a half", "One octave", "Three octaves"], 0, "Four strings of four frets: from the lowest note to the highest is about an octave and a half."),
+        findOnBass("D is at fret 7 of the G string. Tap the same D on the D string.", "D3", "Fret 12 of the D string: the open D an octave up.", [2]),
+        findOnBass("A is at fret 5 of the E string. Tap the same A on the A string.", "A1", "The open A string: fret 5 of a string matches the next open string.", [3]),
+        choice("When is a good moment to shift?", ["On a longer note, or one you reach with the first or last finger", "In the middle of a fast run", "Never: stay in one position"], 0, "A longer note gives the hand time to move."),
       ] },
     ],
   },

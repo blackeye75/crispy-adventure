@@ -1,9 +1,10 @@
 import type { LessonInput } from "@/core/schemas/content";
-import { along, audio, choice, chords, diagram, ear, find, prog, rhythm, seq, staff, text, together } from "../helpers";
+import { along, audio, bassShape, bassTabSound, choice, chords, diagram, ear, find, findOnBass, onBass, prog, rhythm, seq, staff, text, together } from "../helpers";
 
 const base = { moduleSlug: "chords-on-your-instrument", isFree: false, version: 1, minutes: 7 } as const;
 const guitar = { ...base, strand: "guitar" } as const;
 const piano = { ...base, strand: "piano" } as const;
+const bass = { ...base, strand: "bass" } as const;
 const G = { only: "guitar" } as const;
 
 export const chordsOnYourInstrument: LessonInput[] = [
@@ -198,6 +199,106 @@ Each one outlines the chord without playing all of it at once, which keeps the l
         ear("Which pattern is this?", rhythm("C3/8 G3/8 E3/8 G3/8 C3/8 G3/8 E3/8 G3/8"), ["Alberti bass", "Root and fifth"], 0, "Three different notes, with the top one repeating."),
         ear("And this?", rhythm("C3/q G3/q C3/q G3/q"), ["Alberti bass", "Root and fifth"], 1, "Only two notes, alternating."),
         along("Play an Alberti bass on C major, left hand, along with the track.", rhythm("C3/8 G3/8 E3/8 G3/8 C3/8 G3/8 E3/8 G3/8", 60), 60),
+      ] },
+    ],
+  },
+  {
+    ...bass,
+    slug: "bass-chords-one-note-at-a-time",
+    title: "Chords one note at a time",
+    order: 7,
+    concepts: ["bass-chord-frame"],
+    needs: ["major-and-minor-triads", "bass-notes-on-all-four-strings"],
+    steps: [
+      { kind: "understand", blocks: [text(`A bass rarely plays a whole chord. Low notes close together sound muddy, and the guitar or piano is already playing the chord. So the bass plays the chord's notes **one at a time**, and the lowest note it plays tells the ear which chord it is.
+
+Three notes make a strong frame for any chord:
+
+- **Root:** the note that names the chord.
+- **Fifth:** one string up, two frets up.
+- **Octave:** two strings up, two frets up. It is the root again, higher.
+
+Root, fifth and octave are the same for major and minor chords, so this frame fits under both. The shape is the same in every key, too: move the root and the rest follows.`)] },
+      { kind: "listen", blocks: [
+        audio("Root, fifth, octave, fifth under C, then under G", bassTabSound("3:3/q 2:5/q 1:5/q 2:5/q | 4:3/q 3:5/q 2:5/q 3:5/q", 80)),
+      ] },
+      { kind: "learn", blocks: [
+        onBass(bassShape("4:3 3:5 2:5"), "G: root on the E string, fifth one string up and two frets up, octave two strings up and two frets up."),
+        onBass(bassShape("3:3 2:5 1:5"), "C: the same shape, one string higher."),
+      ] },
+      { kind: "practice", blocks: [
+        choice("Why does a bass usually play a chord one note at a time?", ["Low notes close together sound muddy", "Bass strings cannot ring together", "Chords are only for guitar"], 0, "Close notes in the low range blur; one clear note at a time carries the harmony."),
+        findOnBass("The root is A, at fret 5 of the E string. Tap the fifth on the A string.", "E2", "One string up, two frets up: fret 7 of the A string.", [3]),
+        findOnBass("Now tap A's octave on the D string.", "A2", "Two strings up, two frets up: fret 7 of the D string.", [2]),
+        choice("Does root, fifth, octave fit under an A minor chord too?", ["Yes, minor chords have the same root and fifth", "No, minor needs a different fifth"], 0, "Major and minor triads differ only in the third."),
+      ] },
+    ],
+  },
+  {
+    ...bass,
+    slug: "bass-major-and-minor-arpeggios",
+    title: "Major and minor arpeggios",
+    order: 8,
+    concepts: ["bass-arpeggio-shapes"],
+    needs: ["bass-chords-one-note-at-a-time"],
+    steps: [
+      { kind: "understand", blocks: [text(`An **arpeggio** is a chord played one note at a time: root, third, fifth, and often the octave on top. The **third** is what tells major from minor.
+
+From a root on the E or A string:
+
+- **Major third:** one string up, **one fret back**.
+- **Minor third:** one string up, **two frets back**.
+- **Fifth** and **octave:** as in the last lesson.
+
+So **G major** is G (E string, 3), B (A string, 2), D (A string, 5), G (D string, 5). **G minor** moves only the third down one fret, to B♭ (A string, 1).
+
+The shapes do not change from key to key. Move the root and the whole arpeggio moves with it.`)] },
+      { kind: "listen", blocks: [
+        audio("G major arpeggio: G, B, D, G", bassTabSound("4:3/q 3:2/q 3:5/q 2:5/q", 80)),
+        audio("G minor arpeggio: G, B♭, D, G", bassTabSound("4:3/q 3:1/q 3:5/q 2:5/q", 80)),
+      ] },
+      { kind: "learn", blocks: [
+        onBass(bassShape("4:3 3:2 3:5 2:5"), "G major: root, major third (one string up, one fret back), fifth, octave."),
+        onBass(bassShape("4:3 3:1 3:5 2:5", "Bb"), "G minor: only the third moves, one fret down to B♭."),
+      ] },
+      { kind: "practice", blocks: [
+        choice("Where is the minor third, from a root on the A string?", ["One string up, two frets back", "One string up, one fret back", "One string up, two frets up"], 0, "Three half steps above the root."),
+        findOnBass("The root is C, at fret 3 of the A string. Tap the major third on the D string.", "E2", "One string up, one fret back: fret 2 of the D string.", [2]),
+        findOnBass("The root is D, at fret 5 of the A string. Tap the minor third on the D string.", "F2", "One string up, two frets back: fret 3 of the D string.", [2]),
+        ear("Major or minor arpeggio?", bassTabSound("3:5/q 2:3/q 2:7/q 1:7/q", 80), ["Major", "Minor"], 1, "D, F, A: the third is three half steps above the root."),
+        ear("And this one?", bassTabSound("4:5/q 3:4/q 3:7/q 2:7/q", 80), ["Major", "Minor"], 0, "A, C♯, E: the third is four half steps above the root."),
+      ] },
+    ],
+  },
+  {
+    ...bass,
+    slug: "bass-double-stops-theory",
+    title: "Two notes at once",
+    order: 9,
+    concepts: ["bass-double-stop-shapes"],
+    needs: ["bass-major-and-minor-arpeggios"],
+    steps: [
+      // OWNER REVIEW: no fretting or plucking instructions here; the playing track's double-stops lesson covers the hands.
+      { kind: "understand", blocks: [text(`Sometimes a bass does play two notes together. This is called a **double stop**. Because low notes close together turn to mud, the shapes that work are **wide** or **high**.
+
+- **Tenths:** the root on the E string and the third, **an octave higher**, on the G string. The wide gap keeps it clear. **Major tenth:** the G string one fret above the root's fret. **Minor tenth:** the same fret.
+- **Thirds:** on the D and G strings, high enough to be clear. **Major third:** the G string one fret below the D string note. **Minor third:** two frets below.
+
+A tenth or a third holds the two notes that decide a chord: the root and the third. That is enough for the ear to hear major or minor.`)] },
+      { kind: "listen", blocks: [
+        audio("Tenths: G major, then G minor", bassTabSound("4:3+1:4/h 4:3+1:3/h", 70)),
+        audio("Thirds on the D and G strings: A major, then A minor", bassTabSound("2:7+1:6/h 2:7+1:5/h", 70)),
+      ] },
+      { kind: "learn", blocks: [
+        onBass(bassShape("4:3 1:4"), "G major tenth: G on the E string, B on the G string one fret higher."),
+        onBass(bassShape("4:3 1:3", "Bb"), "G minor tenth: the same fret, B♭."),
+        onBass(bassShape("2:7 1:6", "C#"), "A major third, high on the D and G strings."),
+      ] },
+      { kind: "practice", blocks: [
+        choice("Why are bass double stops wide or high?", ["Low notes close together sound muddy", "Low strings cannot ring together", "It is easier to reach"], 0, "Close intervals in the low range blur together."),
+        findOnBass("The root is A, at fret 5 of the E string. Tap the major tenth on the G string.", "C#3", "The G string, one fret higher than the root: fret 6.", [1]),
+        findOnBass("Now tap the minor tenth.", "C3", "The same fret as the root: fret 5 of the G string.", [1]),
+        ear("Major or minor tenth?", bassTabSound("4:5+1:5/w", 70), ["Major", "Minor"], 1, "The upper note is at the same fret as the root: a minor tenth."),
       ] },
     ],
   },

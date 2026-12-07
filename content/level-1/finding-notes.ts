@@ -1,9 +1,10 @@
 import type { LessonInput } from "@/core/schemas/content";
-import { along, audio, choice, ear, everyNote, find, pitches, seq, show, text } from "../helpers";
+import { along, audio, bassShape, bassTabSound, choice, ear, everyNote, find, findOnBass, onBass, pitches, seq, show, text } from "../helpers";
 
 const base = { moduleSlug: "finding-notes", isFree: true, version: 1, minutes: 6 } as const;
 const guitar = { ...base, strand: "guitar" } as const;
 const piano = { ...base, strand: "piano" } as const;
+const bass = { ...base, strand: "bass" } as const;
 const G = { only: "guitar" } as const;
 const P = { only: "piano" } as const;
 
@@ -255,6 +256,150 @@ A **five-finger position** rests one finger on each of five neighbouring white k
         choice("And which note is under finger 5?", ["G", "F", "A"], 0, "Five fingers cover C D E F G."),
         choice("The left hand rests over the same five keys, C to G. Which finger is on C?", ["Finger 5, the little finger", "Finger 1, the thumb"], 0, "The left hand mirrors the right: its little finger is on the lowest note."),
         along("Play C D E F G and back down, one finger per key, along with the track.", seq("C4 D4 E4 F4 G4 F4 E4 D4 C4"), 60, pitches("C4 D4 E4 F4 G4")),
+      ] },
+    ],
+  },
+  {
+    ...bass,
+    slug: "bass-notes-on-e-and-a-strings",
+    title: "Notes on the E and A strings",
+    order: 10,
+    concepts: ["bass-strings-e-and-a"],
+    needs: ["natural-notes", "half-and-whole-steps"],
+    steps: [
+      { kind: "understand", blocks: [text(`A bass has four strings. Players number them from the thinnest: string 1 is **G**, string 4 is the low **E**. From low to high the open strings are **E A D G**, the same names as the lowest four strings of a guitar, one octave lower.
+
+The two thickest strings, **E and A**, are your map of the neck. Most bass lines start from a root on one of them.
+
+Each fret is one half step. Walk up the musical alphabet, remembering that B–C and E–F are one fret apart and every other pair is two frets apart.
+
+- **E string:** E open, F at fret 1, G 3, A 5, B 7, C 8, D 10, E 12.
+- **A string:** A open, B at fret 2, C 3, D 5, E 7, F 8, G 10, A 12.`)] },
+      { kind: "listen", blocks: [
+        audio("The natural notes up the E string, from E to E", bassTabSound("4:0/q 4:1/q 4:3/q 4:5/q | 4:7/q 4:8/q 4:10/q 4:12/q", 90)),
+        audio("The natural notes up the A string, from A to A", bassTabSound("3:0/q 3:2/q 3:3/q 3:5/q | 3:7/q 3:8/q 3:10/q 3:12/q", 90)),
+      ] },
+      { kind: "learn", blocks: [
+        onBass(bassShape("4:0 4:1 4:3 4:5 4:7 4:8 4:10 4:12"), "The E string: E F G A B C D E. Notice the one-fret gaps at E–F and B–C."),
+        onBass(bassShape("3:0 3:2 3:3 3:5 3:7 3:8 3:10 3:12"), "The A string: A B C D E F G A."),
+      ] },
+      { kind: "practice", blocks: [
+        findOnBass("Tap G on the E string.", "G", "G is at fret 3 of the E string.", [4]),
+        findOnBass("Tap C on the A string.", "C", "C is at fret 3 of the A string.", [3]),
+        choice("Which note is at fret 5 of the E string?", ["A", "G", "B"], 0, "E, F at 1, G at 3, A at 5."),
+        choice("Which note is at fret 7 of the A string?", ["E", "D", "F"], 0, "A, B at 2, C at 3, D at 5, E at 7."),
+        findOnBass("Tap D on the E string.", "D", "D is at fret 10 of the E string, two frets above C.", [4]),
+      ] },
+    ],
+  },
+  {
+    ...bass,
+    slug: "bass-one-fret-one-half-step",
+    title: "One fret, one half step",
+    order: 11,
+    concepts: ["fret-half-step"],
+    needs: ["bass-notes-on-e-and-a-strings"],
+    steps: [
+      { kind: "understand", blocks: [text(`Every fret is exactly one half step. That single fact finds every sharp and flat on the neck.
+
+The frets you skipped in the last lesson are the in-between notes. F is at fret 1 of the E string and G is at fret 3, so fret 2 is F♯, which is also G♭.
+
+To find any sharp, go one fret above the natural note. To find any flat, go one fret below. A whole step is two frets.`)] },
+      { kind: "listen", blocks: [audio("The E string: open, then frets 1, 2 and 3. Each is a half step higher", bassTabSound("4:0/q 4:1/q 4:2/q 4:3/q", 60))] },
+      { kind: "learn", blocks: [onBass(bassShape("4:0 4:1 4:2 4:3 4:4 4:5", "F# G#"), "Fret by fret along the E string. The frets between the natural notes are the sharps and flats.")] },
+      { kind: "practice", blocks: [
+        choice("F is at fret 1 of the E string. What is at fret 2?", ["F♯, also called G♭", "G", "E"], 0, "One fret above F is F♯; it is also one fret below G, so G♭."),
+        choice("How many frets is a whole step?", ["One", "Two", "Three"], 1, "A whole step is two half steps, so two frets."),
+        findOnBass("Tap B♭ on the A string.", "Bb", "B is at fret 2, so B♭ is one fret lower, at fret 1.", [3]),
+        findOnBass("Tap F♯ on the E string.", "F#", "F is at fret 1, so F♯ is at fret 2.", [4]),
+        choice("C is at fret 8 of the E string. Where is C♯?", ["Fret 9", "Fret 7", "Fret 10"], 0, "A sharp is one fret higher."),
+      ] },
+    ],
+  },
+  {
+    ...bass,
+    slug: "bass-twelfth-fret",
+    title: "The 12th fret starts again",
+    order: 12,
+    concepts: ["twelfth-fret"],
+    needs: ["bass-one-fret-one-half-step"],
+    steps: [
+      { kind: "understand", blocks: [text(`There are twelve notes, and each fret is one of them. So twelve frets up, you are back on the note you started from, one octave higher.
+
+Fret 12 of every string has the same name as the open string. Most basses mark it with two dots.
+
+Above fret 12 the whole pattern repeats: fret 13 is the same note as fret 1, fret 15 the same as fret 3. To find a note's octave on the same string, add 12.`)] },
+      { kind: "listen", blocks: [audio("The A string open, then at fret 12: A, and A an octave higher", bassTabSound("3:0/h 3:12/h", 60))] },
+      { kind: "learn", blocks: [onBass(bassShape("4:12 3:12 2:12 1:12"), "Fret 12 on every string: E A D G again, one octave above the open strings.")] },
+      { kind: "practice", blocks: [
+        choice("Which note is at fret 12 of the A string?", ["A", "E", "D"], 0, "Fret 12 has the same name as the open string."),
+        choice("G is at fret 3 of the E string. Where is the next G up the same string?", ["Fret 15", "Fret 12", "Fret 9"], 0, "Add 12 frets for one octave: 3 + 12 = 15."),
+        findOnBass("Tap the note one octave above the open D string, on the D string.", "D3", "Fret 12 of the D string is D again.", [2]),
+        ear("You hear the open E string, then a second note. Where on the E string is the second note?", bassTabSound("4:0/h 4:12/h", 60), ["Fret 12", "Fret 7"], 0, "It is the same note an octave higher, and that is fret 12."),
+      ] },
+    ],
+  },
+  {
+    ...bass,
+    slug: "bass-octave-shapes",
+    title: "The octave shape",
+    order: 13,
+    concepts: ["octave-shapes"],
+    needs: ["bass-twelfth-fret"],
+    steps: [
+      { kind: "understand", blocks: [text(`An **octave shape** is a fixed pattern that takes you from a note to the same note one octave higher. On bass there is just one to learn:
+
+- **Two strings over, towards the G string, and two frets up.** From the E string you land on the D string; from the A string, on the G string.
+- Going down, reverse it: **two strings over, towards the E string, and two frets back.**
+
+The shape never changes because every pair of neighbouring bass strings is the same distance apart, a perfect fourth. (A guitar's B string breaks that pattern, which is why guitarists need a second shape.)
+
+With this shape, every note you know on the E and A strings also gives you a note on the D and G strings.`)] },
+      { kind: "listen", blocks: [
+        audio("G on the E string, then its octave on the D string", bassTabSound("4:3/h 2:5/h", 60)),
+        audio("C on the A string, then its octave on the G string", bassTabSound("3:3/h 1:5/h", 60)),
+      ] },
+      { kind: "learn", blocks: [
+        onBass(bassShape("4:3 2:5"), "E string fret 3 to D string fret 5: two strings over, two frets up."),
+        onBass(bassShape("3:3 1:5"), "A string fret 3 to G string fret 5: the same shape, one string higher."),
+      ] },
+      { kind: "practice", blocks: [
+        findOnBass("A is at fret 5 of the E string. Tap its octave on the D string.", "A2", "Two strings over and two frets up: fret 7 of the D string.", [2]),
+        findOnBass("C is at fret 3 of the A string. Tap its octave on the G string.", "C3", "Two strings over and two frets up: fret 5 of the G string.", [1]),
+        findOnBass("F is at fret 3 of the D string. Tap the F an octave lower, on the E string.", "F1", "Two strings back and two frets back: fret 1 of the E string.", [4]),
+        choice("Why does the bass need only one octave shape?", ["Every pair of neighbouring strings is a fourth apart", "Bass strings are thicker", "The bass has fewer frets"], 0, "The same tuning between every pair of strings keeps every shape the same."),
+      ] },
+    ],
+  },
+  {
+    ...bass,
+    slug: "bass-notes-on-all-four-strings",
+    title: "Notes on all four strings",
+    order: 14,
+    concepts: ["fretboard-notes"],
+    needs: ["bass-octave-shapes"],
+    steps: [
+      { kind: "understand", blocks: [text(`You now have three ways to name any fret:
+
+- **The octave shape** carries a note you know on the E and A strings over to the D and G strings.
+- **The next open string:** fret 5 of any string is the same note as the open string above it. On bass this works on every string, with no exception.
+- **Start from the open string:** the D string starts on D, the G string on G. Walk up the alphabet as you did on the E and A strings.
+
+With practice the natural notes on the D and G strings become landmarks of their own.`)] },
+      { kind: "listen", blocks: [
+        audio("Fret 5 of the E string, then the open A string: the same A", bassTabSound("4:5/h 3:0/h", 60)),
+        audio("Fret 5 of the D string, then the open G string: the same G", bassTabSound("2:5/h 1:0/h", 60)),
+      ] },
+      { kind: "learn", blocks: [
+        onBass(bassShape("2:0 2:2 2:3 2:5 2:7 2:9 2:10 2:12"), "The D string: D E F G A B C D."),
+        onBass(bassShape("1:0 1:2 1:4 1:5 1:7 1:9 1:10 1:12"), "The G string: G A B C D E F G."),
+      ] },
+      { kind: "practice", blocks: [
+        findOnBass("Tap F on the D string.", "F", "The D string starts on D; E is at fret 2 and F at fret 3.", [2]),
+        findOnBass("Tap C on the G string.", "C", "Fret 5 of the G string is C, two strings over and two frets up from C on the A string.", [1]),
+        findOnBass("Tap A on the D string.", "A", "A is at fret 7 of the D string: the octave of A at fret 5 of the E string.", [2]),
+        choice("Which fret of the A string gives the same note as the open D string?", ["Fret 5", "Fret 4", "Fret 7"], 0, "Fret 5 of any string matches the next open string up."),
+        choice("Is there a string where fret 5 does not match the next open string?", ["No, it works on every bass string", "Yes, the G string", "Yes, the D string"], 0, "All bass strings are a fourth apart. The exception exists only on guitar, because of its B string."),
       ] },
     ],
   },

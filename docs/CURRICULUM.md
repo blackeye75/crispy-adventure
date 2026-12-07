@@ -35,6 +35,7 @@ The owner reviews every lesson for accuracy before it is published. Claude Code 
 ### 1.3 Finding notes on your instrument
 - **Guitar:** notes on the 6th and 5th strings · one fret = one half step · the 12th fret repeats · octave shapes to find any note · notes on all six strings
 - **Piano:** naming every white key · naming black keys two ways · octave numbers (C4) · hand position and finger numbers 1–5
+- **Bass:** notes on the E and A strings · one fret = one half step · the 12th fret repeats · the octave shape · notes on all four strings
 
 ### 1.4 Rhythm I (Rhythm)
 - Pulse and tempo (BPM)
@@ -136,6 +137,7 @@ The owner reviews every lesson for accuracy before it is published. Claude Code 
 ### 3.6 Chords on your instrument
 - **Guitar:** open chords · E-shape and A-shape barre chords · muting and clean changes
 - **Piano:** block chords · broken chords and arpeggios · left-hand patterns (root–fifth, Alberti bass)
+- **Bass:** chords one note at a time (root, fifth, octave) · major and minor arpeggio shapes · double stops: tenths and high thirds
 
 ### 3.7 Ear III (Ear)
 - Triad quality by ear
@@ -156,6 +158,7 @@ The owner reviews every lesson for accuracy before it is published. Claude Code 
 ### 4.2 Owning the whole instrument
 - **Guitar:** the CAGED system · five major scale positions · three-notes-per-string scales · linking positions along the neck · triads across the neck
 - **Piano:** all 12 major and minor scales with fingering · arpeggios in all keys · shell and spread voicings · accompaniment patterns
+- **Bass:** the major and minor scale in one position · arpeggios in every key · linking positions with shifts
 
 ### 4.3 Seventh chords (Core)
 - maj7, dominant 7, m7, m7b5, dim7, m(maj7)

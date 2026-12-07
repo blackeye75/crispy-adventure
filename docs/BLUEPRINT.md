@@ -264,7 +264,7 @@ Bass is a full third instrument (Guitar / Piano / Bass toggle) with its own syll
 - [x] Data model: `instrument` gains `"bass"` in content schemas, API contracts and the saved preference
 - [x] Fretboard draws 4 or 5 strings; keyboard extends to E1 (B0) beside the bass; three-way instrument toggle
 - [ ] Bass sound: bass parts (bass tabs, taps and playback on a bass neck) have their own voice, a synth bass until `NEXT_PUBLIC_BASS_SAMPLES_URL` points at hosted recorded samples; tick once real samples are live
-- [ ] Bass versions of the instrument-specific theory sections (1.3, 3.6, 4.2)
+- [x] Bass versions of the instrument-specific theory sections (1.3, 3.6, 4.2): position fingerings marked OWNER REVIEW
 - [x] Bass tracks Basic: B1 groove, B2 bass lines, B3 technique (technique and hand passages marked OWNER REVIEW; kick-drum lesson and pick path wait for drum audio and owner input)
 - [x] Bass tracks Intermediate (hand passages marked OWNER REVIEW; reggae and Motown-style studies still to come)
 - [x] Bass tracks Advanced (all of B3 marked OWNER REVIEW; pocket and linear-groove lessons wait for drum audio and finer timing)
