@@ -1,0 +1,7 @@
+[
+  {"id": "hook", "say": ["Four chords that take you to another country.", "Which one? Comment."], "show": "4 chords that take you to *another country*. Which one? *Comment.*"},
+  {"id": "piano", "say": ["A minor, G, F, E.", "Step down one key each time. The last chord needs G sharp."], "show": "*Am → G → F → E*. Step down one key each time. Last chord: *G♯*."},
+  {"id": "guitar", "say": ["On guitar: A minor, G, F, E."], "show": "Guitar: *Am · G · F · E*."},
+  {"id": "twist", "say": ["Now the twist: play it twice as fast."], "show": "The twist: *twice as fast*…"},
+  {"id": "why", "say": ["Here's why it works.", "The bass walks down, A, G, F, E, and E major pulls you home.", "That's flamenco. The answer is Spain."], "show": "Here's why: the bass walks *down*, and *E major* pulls you home. The answer: *Spain*."}
+]

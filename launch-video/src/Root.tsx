@@ -37,6 +37,9 @@ import { MINOR_SHAPE_FRAMES, MinorShapeCover, MinorShapeReel } from "./vertical/
 import { JAZZ_FRAMES, JazzCover, JazzReel } from "./vertical/jazz/JazzReel";
 import { FIND_C_FRAMES, FindCCover, FindCReel } from "./vertical/find-c/FindCReel";
 import { VICTORY_FRAMES, VictoryCover, VictoryReel } from "./vertical/victory/VictoryReel";
+import { SPANISH_FRAMES, SpanishCover, SpanishReel } from "./vertical/spanish/SpanishReel";
+import { SPY_FRAMES, SpyCover, SpyReel } from "./vertical/spy/SpyReel";
+import { SAD_TWINKLE_FRAMES, SadTwinkleCover, SadTwinkleReel } from "./vertical/sad-twinkle/SadTwinkleReel";
 import { PROMO2_FRAMES, Promo2Cover, PromoReel as Promo2Reel } from "./vertical/promo2/PromoReel";
 import { CoverBarre, CoverBittersweet, CoverChordQuiz, CoverEarTest, CoverPentatonic, CoverSus, CoverFourChords, CoverHomeChord, CoverMajorMinor, CoverPowerChord, CoverTwelve } from "./vertical/Covers";
 import { FPS } from "./theme";
@@ -77,6 +80,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ReelJazz" component={JazzReel} durationInFrames={JAZZ_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelFindC" component={FindCReel} durationInFrames={FIND_C_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelVictory" component={VictoryReel} durationInFrames={VICTORY_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelSpanish" component={SpanishReel} durationInFrames={SPANISH_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelSpy" component={SpyReel} durationInFrames={SPY_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelSadTwinkle" component={SadTwinkleReel} durationInFrames={SAD_TWINKLE_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelMajorMinor" component={MajorMinorReel} durationInFrames={MAJOR_MINOR_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelFourChords" component={FourChordsReel} durationInFrames={FOUR_CHORDS_FRAMES} width={1080} height={1920} fps={FPS} />
     {/* Covers for the 9:16 lesson reels. */}
@@ -102,6 +108,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CoverJazz" component={JazzCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverFindC" component={FindCCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverVictory" component={VictoryCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverSpanish" component={SpanishCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverSpy" component={SpyCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverSadTwinkle" component={SadTwinkleCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverFourChords" component={CoverFourChords} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     {/* Story posters: stills, 1080 × 1920. */}
     <Composition id="PosterUsp" component={PosterUsp} durationInFrames={1} width={1080} height={1920} fps={FPS} />

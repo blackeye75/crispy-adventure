@@ -1,0 +1,6 @@
+[
+  {"id": "hook", "say": ["You know this song. But not like this.", "How many notes did I change? Comment a number."], "show": "You know this song. *Not like this.* How many notes changed? *Comment.*"},
+  {"id": "change", "say": ["The happy version uses E and A.", "Move each one down to the black key on its left: E flat and A flat."], "show": "Happy uses *E* and *A*. Move each down one key: *E♭* and *A♭*."},
+  {"id": "sad", "say": ["Same song, but sad."], "show": "Same song, *but sad*."},
+  {"id": "why", "say": ["Here's why it works.", "Those two notes turn C major into C minor, and minor sounds sad.", "So the answer: just two notes. On guitar, each one moves down one fret."], "show": "Here's why: *E♭ and A♭* turn C major into *C minor*. The answer: *just two notes*."}
+]

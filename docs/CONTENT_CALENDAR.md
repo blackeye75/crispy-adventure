@@ -10,8 +10,8 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 1. [x] **The emotional minor swap:** C → F → Fm → C. Changing one chord to minor gives goosebumps. *Done as reel 10 (bittersweet, minor iv); don't repeat with the same promise.*
 2. [x] **The "victory" ending:** A♭ → B♭ → C (♭VI → ♭VII → I). It sounds like a level-complete fanfare. *Reel 25, Pattern #3; twist: end on C minor.*
 3. [x] **Instant jazz:** Am → Dm → G → C. Twist: add 7ths (Am7, Dm7, G7, Cmaj7) and it's suddenly jazz. *Reel 23, Pattern #2.*
-4. [ ] **Spanish in 4 chords:** Am → G → F → E. Twist: strum it faster and it sounds like flamenco.
-5. [ ] **The spy/detective sound:** hold Am while one note walks down A → G♯ → G → F♯.
+4. [x] **Spanish in 4 chords:** Am → G → F → E. Twist: strum it faster and it sounds like flamenco. *Reel 26, Pattern #4 (black and gold); comment question: which country?*
+5. [x] **The spy/detective sound:** hold Am while one note walks down A → G♯ → G → F♯. *Reel 27, Pattern #5 (black and gold); twist: C major walking up (C, C+, C6, C7); comment question: how many chords?*
 6. [ ] **The four chords, re-ordered:** C–G–Am–F is happy. Start on Am instead (Am–F–C–G) and it turns emotional.
 
 ### Shapes and riffs
@@ -37,7 +37,7 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 2. [ ] **Name the feeling:** play major, minor, sus, diminished and major 7th chords, and viewers comment the emotion each one gives them.
 3. [ ] **Which chord comes next?** Play C, F, G… then stop. The answer is C, because your ear wants to go home.
 4. [ ] **Higher or lower?** Two notes play; guess which is higher, getting harder each round.
-5. [ ] **Same song, but sad:** Twinkle Twinkle in major, then in minor, in 30 seconds.
+5. [x] **Same song, but sad:** Twinkle Twinkle in major, then in minor, in 30 seconds. *Reel 28, "Same song, but sad #1" (black and gold); comment question: how many notes changed? Next: another public-domain tune.*
 6. [ ] **The horror-movie chord:** one diminished chord, and why it sounds tense.
 
 ### "One shape" tricks
@@ -62,4 +62,4 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 - **Bright pop** (yellow, coral, blue, navy): the Pattern series and shape tricks.
 - **Notebook doodle** (cream paper, marker ink, hand-drawn circles): super-beginner basics ("Find it fast").
 - **Arcade game** (pixel score, levels, lives): ear quizzes. *Not made yet.*
-- **Black and gold:** full lesson videos only.
+- **Black and gold:** full lesson videos, and short reels when the owner asks (reels 26–28, shared frame in `launch-video/src/vertical/gold.tsx`).

@@ -1,0 +1,7 @@
+[
+  {"id": "hook", "say": ["This sounds like a spy movie.", "How many chords did I play? Comment a number."], "show": "Sounds like a *spy movie*. How many chords? *Comment a number.*"},
+  {"id": "piano", "say": ["Hold A minor.", "Walk the top note down: A, G sharp, G, F sharp."], "show": "Hold *A minor*. Walk the top note down: *A → G♯ → G → F♯*."},
+  {"id": "guitar", "say": ["On guitar: one note walks down, the rest stay."], "show": "Guitar: one note walks *down*, the rest stay."},
+  {"id": "twist", "say": ["The twist: C major, walking up."], "show": "The twist: *C major*, walking *up*…"},
+  {"id": "why", "say": ["Here's why it works.", "One note moves half a step at a time, so the tension builds.", "How many chords? Really, just one."], "show": "Here's why: *one note* moves half a step at a time. The answer: really *just one chord*."}
+]

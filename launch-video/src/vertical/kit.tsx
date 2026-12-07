@@ -44,11 +44,11 @@ export const pulse = (f: number, start: number) => (f < start ? 0 : interpolate(
 export const mix = (from: number[], to: number[], amount: number) => `rgb(${from.map((c, i) => Math.round(c + (to[i] - c) * amount)).join(",")})`;
 export const gold = (text: ReactNode) => <span style={{ color: C.gold }}>{text}</span>;
 
-/** The dark stage with a slow, drifting warm light, opening from black. */
-export const Backdrop = ({ frame }: { frame: number }) => (
+/** The dark stage with a slow, drifting warm light, opening from black unless `fromBlack` is false. */
+export const Backdrop = ({ frame, fromBlack = true }: { frame: number; fromBlack?: boolean }) => (
   <>
     <AbsoluteFill style={{ background: `radial-gradient(900px 1100px at ${50 + Math.sin(frame / 90) * 12}% ${45 + Math.cos(frame / 120) * 8}%, rgba(236,178,63,0.17), transparent 70%)` }} />
-    <AbsoluteFill style={{ backgroundColor: "#000", opacity: interpolate(frame, [0, 24], [1, 0], LINEAR) }} />
+    {fromBlack && <AbsoluteFill style={{ backgroundColor: "#000", opacity: interpolate(frame, [0, 24], [1, 0], LINEAR) }} />}
   </>
 );
 
