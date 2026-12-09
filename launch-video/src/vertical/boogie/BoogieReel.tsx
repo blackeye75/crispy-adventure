@@ -45,11 +45,11 @@ const { Reel, frames } = patternReel({
   marks: (held): Record<number, string> => Object.fromEntries([[58, "♭7"], [51, "♭3"]].filter(([m]) => held.includes(m as number))),
   boxes: [],
   guitar: {
-    frames: GUITAR_AT + FRETS.length * GUITAR_STEP + 30,
+    frames: GUITAR_AT + FRETS.length * GUITAR_STEP + 18,
     render: (f) => <OneString f={f} />,
     hits: FRETS.map((fret, k) => ({ at: GUITAR_AT + k * GUITAR_STEP, midis: [45 + fret] })),
   },
-  whyLength: 34,
+  whyLength: 22,
   whyHits: [{ cue: 1, at: 4, midis: [48, 52, 55] }, { cue: 1, at: BLUES, midis: [57] }, { cue: 1, at: BLUES + 10, midis: [58] }],
   why: (f, cue) => {
     if (f >= cue(2)) {
@@ -71,7 +71,7 @@ const { Reel, frames } = patternReel({
     const shown = Object.keys(lit).map(Number);
     return (
       <>
-        <Piano {...PIANO} top={640} lit={lit} labels={Object.fromEntries(shown.map((m) => [m, NOTE[m % 12]]))}
+        <Piano from={48} to={60} top={640} lit={lit} labels={Object.fromEntries(shown.map((m) => [m, NOTE[m % 12]]))}
           badges={Object.fromEntries(([[48, "1", chord], [52, "3", chord], [55, "5", chord], [57, "6", blues], [58, "♭7", flat]] as const).filter(([, , on]) => on).map(([m, t]) => [m, t]))} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 1240, display: "flex", justifyContent: "center", gap: 24 }}>
           {chord && <Tag f={f} at={cue(1) + 4} tilt={0} style={{ fontSize: 44 }}>the chord</Tag>}
