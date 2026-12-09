@@ -12,13 +12,13 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 3. [x] **Instant jazz:** Am → Dm → G → C. Twist: add 7ths (Am7, Dm7, G7, Cmaj7) and it's suddenly jazz. *Reel 23, Pattern #2.*
 4. [x] **Spanish in 4 chords:** Am → G → F → E. Twist: strum it faster and it sounds like flamenco. *Reel 26, Pattern #4 (black and gold); comment question: which country?*
 5. [x] **The spy/detective sound:** hold Am while one note walks down A → G♯ → G → F♯. *Reel 27, Pattern #5 (black and gold); twist: C major walking up (C, C+, C6, C7); comment question: how many chords?*
-6. [ ] **The four chords, re-ordered:** C–G–Am–F is happy. Start on Am instead (Am–F–C–G) and it turns emotional.
+6. [x] **The four chords, re-ordered:** C–G–Am–F is happy. Start on Am instead (Am–F–C–G) and it turns emotional. *Reel 29, Pattern #6 (black and gold); comment question: happy or sad?*
 
 ### Shapes and riffs
 
 7. [x] **Black keys only:** any order sounds good, because the black keys form a pentatonic scale. Twist: change which note feels like home, and the mood flips between major and minor. *Reel 21, Pattern #1.*
 8. [ ] **Anchor fingers (guitar):** G → Cadd9 → Em7 → Dsus4, keeping the 3rd fret on the top two strings the whole time. It sounds pro and is easy to play. *Guitar-only, so it needs the owner's real clip for the hook.*
-9. [ ] **The boogie bass line:** notes 1–3–5–6–♭7–6–5–3 over any chord give instant blues. Twist: use it in the minor version.
+9. [x] **The boogie bass line:** notes 1–3–5–6–♭7–6–5–3 over any chord give instant blues. Twist: use it in the minor version. *Reel 30, Pattern #7 (black and gold); comment question: guess the style (boogie-woogie).*
 10. [ ] **Sus to the real chord:** Dsus4 → D, Asus2 → A. One move makes any strum sound "produced". *Reel 14 covered sus chords; needs a new payoff.*
 11. [ ] **The walk-up:** G, then A, then B, then C. Step through the notes between two chords and the change sounds smooth.
 
@@ -35,17 +35,17 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 
 1. [ ] **Happy or sad? Part 2:** five chords, 3 seconds each, then the answer reveal. Make parts 3 and 4 harder by adding sus and 7th chords. *Reel 15 was part 1.*
 2. [ ] **Name the feeling:** play major, minor, sus, diminished and major 7th chords, and viewers comment the emotion each one gives them.
-3. [ ] **Which chord comes next?** Play C, F, G… then stop. The answer is C, because your ear wants to go home.
+3. [ ] **Which chord comes next?** Play C, F, G… then stop. The answer is C, because your ear wants to go home. *Close to reel 9 (G7 pulls home); give it a new payoff before making it.*
 4. [ ] **Higher or lower?** Two notes play; guess which is higher, getting harder each round.
 5. [x] **Same song, but sad:** Twinkle Twinkle in major, then in minor, in 30 seconds. *Reel 28, "Same song, but sad #1" (black and gold); comment question: how many notes changed? Next: another public-domain tune.*
-6. [ ] **The horror-movie chord:** one diminished chord, and why it sounds tense.
+6. [x] **The horror-movie chord:** one diminished chord, and why it sounds tense. *Reel 31, "Movie sounds #1" (Bdim7, B D F A♭, escaping to C); comment question: guess its name. Next: superhero, sad scene or chase.*
 
 ### "One shape" tricks
 
 7. [x] **One shape, every major chord:** the E-shape barre slid up the neck, naming each chord as it moves. *Reel 12 (2,500 views).*
 8. [x] **The same for minor:** the Em-shape barre, moving the same way. *Reel 22 (487 views: a sequel with the same promise underperforms).*
 9. [ ] **Find any note in 10 seconds:** the octave shape is two frets up and two strings up. For example, the 3rd fret on the low E string is G, and so is the 5th fret on the D string.
-10. [ ] **Piano: any major chord with one counting rule.** From the root, count 4 keys up (black keys too), then 3 more. Minor is 3 then 4.
+10. [x] **Piano: any major chord with one counting rule.** From the root, count 4 keys up (black keys too), then 3 more. Minor is 3 then 4. *Reel 32, Find it fast #2.*
 
 ### Super-beginner basics
 
@@ -56,6 +56,10 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 15. [ ] **3 chords, 5 songs:** C, F and G play Happy Birthday, Twinkle Twinkle, Jingle Bells, Old MacDonald and Mary Had a Little Lamb (all public domain). *Check every chord chart before making it.*
 16. [ ] **Sa Re Ga = Do Re Mi = C D E:** one scale in three naming systems, for the Indian audience.
 17. [ ] **The capo trick:** the same easy shapes in any key.
+
+## Original series
+
+1. [x] **Your name, played:** letters A–G are notes, and after G the alphabet starts again, so every name is a melody in C major. Viewers comment their names; each part plays the most-liked ones. *Reel 33, part #1 (MUSIC, OLIVIA, ANANYA). Part #2 must use names from the comments.*
 
 ## Visual styles
 

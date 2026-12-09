@@ -1,6 +1,6 @@
 // Renders a reel's audio from its arrangement.json: <out>/seg-<segment>.wav (piano samples for tune and riffs over
 // drums, bass and pads) and <out>/bed-<name>.wav (seamless loops for under the voice). "beatsPerBar" (default 3) and
-// "downbeat" (beat of the first bar line, default 1, for a pickup) set the groove.
+// "downbeat" (beat of the first bar line, default 1, for a pickup) set the groove; "drums": false leaves out the kit.
 // Run: node scripts/make-arrangement-music.mjs src/vertical/birthday/arrangement.json public/vertical/birthday
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -54,7 +54,8 @@ function render({ notes, chords, len }, { wrap = false, tail = 2 } = {}) {
     for (let x = b; x < end; x++) if (pos(x) === 0 || pos(x) === 2 || x === b) tone(x * BEAT, bass, 0.3, BEAT * 0.9, 0.01, [1, 0.3]);
   });
   const first = chords.length ? chords[0].b : 0;
-  for (let x = first; x < len; x++) {
+  const drums = A.drums !== false; // "drums": false for a quiet, eerie piece
+  for (let x = first; drums && x < len; x++) {
     if (METER === 3) {
       if (pos(x) === 0) kick(x * BEAT, 0.85);
       if (pos(x) === 2) snare(x * BEAT, 0.3);
@@ -65,7 +66,7 @@ function render({ notes, chords, len }, { wrap = false, tail = 2 } = {}) {
       if (pos(x) === 1) kick((x + 0.5) * BEAT, 0.4);
     }
   }
-  for (let e = 0; e < len * 2; e++) hat(e * BEAT / 2, e % 2 ? 0.06 : 0.1);
+  for (let e = 0; drums && e < len * 2; e++) hat(e * BEAT / 2, e % 2 ? 0.06 : 0.1);
   notes.forEach(({ b, m, kind }) => { const s = sample(m), g = kind === "melody" ? 0.6 : 0.5; for (let k = 0; k < s.length; k++) add(b * BEAT, k, s[k] * g); });
 
   const peak = out.reduce((p, v) => Math.max(p, Math.abs(v)), 0);

@@ -1,0 +1,6 @@
+[
+  {"id": "hook", "say": ["That was the word music, played as music.", "Your name is a melody too. Comment it."], "show": "That was the word *MUSIC*, played as music. Your name is a melody too. *Comment it.*"},
+  {"id": "rule", "say": ["Letters A to G are already notes.", "After G, start again: H is A, I is B, and so on."], "show": "*A to G* are already notes. After G, start again: *H is A*, *I is B*…"},
+  {"id": "names", "say": ["Olivia. Ananya."], "show": "*OLIVIA* · *ANANYA*"},
+  {"id": "why", "say": ["Here's why it works.", "Every letter lands on a white key: the notes of C major. So no name can play a wrong note.", "Even Bach hid his name in his music."], "show": "Here's why: every letter lands on a *white key*, the notes of *C major*. No wrong notes."}
+]

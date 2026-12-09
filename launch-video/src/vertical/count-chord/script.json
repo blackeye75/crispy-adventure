@@ -1,0 +1,7 @@
+[
+  {"id": "hook", "say": ["Every major chord on piano, with one rule.", "Which chord do you always forget? Comment."], "show": "Every *major chord* on piano, with one rule. Which do you forget? *Comment.*"},
+  {"id": "count", "say": ["From any key, count four keys up, black keys too.", "Then three more.", "C, E, G: C major."], "show": "Count *4 keys* up, black keys too. Then *3 more*. C E G: *C major*."},
+  {"id": "try", "say": ["Try D.", "Four up: F sharp. Three more: A."], "show": "Try *D*: four up, *F♯*. Three more, *A*."},
+  {"id": "twist", "say": ["The twist: count three, then four.", "Now it's minor."], "show": "The twist: *3 then 4*. Now it's *minor*."},
+  {"id": "why", "say": ["Here's why it works.", "Four keys make a major third. Three make a minor third.", "Stack them and you get a major chord, from any key."], "show": "Here's why: *4 keys* is a major third, *3* a minor third. Stacked: *a major chord*."}
+]

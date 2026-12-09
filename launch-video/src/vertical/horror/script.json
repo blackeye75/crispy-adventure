@@ -1,0 +1,7 @@
+[
+  {"id": "hook", "say": ["This one chord makes any scene scary.", "Guess its name. Comment before the answer."], "show": "One chord makes any scene *scary*. Guess its name. *Comment.*"},
+  {"id": "build", "say": ["Start on B.", "Count three keys up: D.", "Three more: F. Three more: A flat."], "show": "*B*, then three keys up each time: *D*, *F*, *A♭*."},
+  {"id": "play", "say": ["Now play it slowly."], "show": "Now play it *slowly*…"},
+  {"id": "escape", "say": ["Want the scene to end? Go to C."], "show": "Want the scene to end? Go to *C*."},
+  {"id": "why", "say": ["Here's why it works.", "Every note is three keys from the next, so none of them feels like home.", "Your ear can't relax. Its name: diminished."], "show": "Here's why: every note is *three keys apart*, so none feels like home. It's *diminished*."}
+]

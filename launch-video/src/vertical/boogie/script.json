@@ -1,0 +1,7 @@
+[
+  {"id": "hook", "say": ["Guess the style.", "Comment before the answer."], "show": "Guess the style. *Comment before the answer.*"},
+  {"id": "piano", "say": ["Left hand: C, E, G, A, B flat.", "Then back down."], "show": "Left hand: *C E G A B♭*, then back down."},
+  {"id": "guitar", "say": ["On guitar, in A, on one string: frets zero, four, seven, nine, ten."], "show": "Guitar, in A, on the A string: *0 4 7 9 10*."},
+  {"id": "twist", "say": ["The twist: lower the E to E flat."], "show": "The twist: *E → E♭*…"},
+  {"id": "why", "say": ["Here's why it works.", "C, E and G are the chord. A and B flat add the blues.", "The answer: boogie-woogie, the roots of rock and roll."], "show": "Here's why: *C E G* is the chord, *A* and *B♭* add the blues. It's *boogie-woogie*."}
+]

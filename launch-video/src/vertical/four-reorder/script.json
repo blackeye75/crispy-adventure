@@ -1,0 +1,7 @@
+[
+  {"id": "hook", "say": ["Happy or sad?", "Comment before the answer."], "show": "Happy or sad? *Comment before the answer.*"},
+  {"id": "piano", "say": ["First, a happy one.", "C, G, A minor, F."], "show": "A happy one: *C → G → Am → F*."},
+  {"id": "guitar", "say": ["On guitar: C, G, A minor, F."], "show": "Guitar: *C · G · Am · F*."},
+  {"id": "twist", "say": ["The twist: start on A minor."], "show": "The twist: *start on Am*…"},
+  {"id": "why", "say": ["Here's why it works.", "Your ear hears the first chord as home.", "Home on A minor sounds sad. Same four chords, and the answer is sad."], "show": "Here's why: the first chord feels like *home*. Home on *A minor* sounds *sad*."}
+]

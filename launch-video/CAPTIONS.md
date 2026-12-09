@@ -61,3 +61,103 @@ Which song should I make sad next? 🔖 Save this, and follow @fret.key for #2.
 **Pin this comment**
 
 How many notes changed? 🤔 Comment your number, then tell me which song I should make sad next 👇
+
+## Reel 29 · Pattern #6: Same four chords, now sad
+
+**Caption**
+
+Happy or sad? Comment before the answer 👇
+
+🎹 Piano: C → G → Am → F, then the twist: play the same four chords, but start on A minor.
+🎸 Guitar: C · G · Am · F (the small F is fine).
+
+Same chords, new first chord. Listen to what changes.
+🔖 Save this. Pattern #6 · follow @fret.key for #7.
+
+**Hashtags**
+
+#musictheory #pianotutorial #learnpiano #guitarlessons #learnguitar #chordprogression #pianochords #guitarchords #songwriting #fretkey
+
+**Pin this comment**
+
+Happy or sad? 🙂😢 Comment one word, then watch the end. Same four chords both times 👀
+
+## Reel 30 · Pattern #7: Instant boogie
+
+**Caption**
+
+Guess the style 👇 Comment before the answer.
+
+🎹 Left hand: C E G A B♭ A G E, round and round. Right hand: short chord stabs.
+🎸 Guitar, in A, all on the A string: frets 0 4 7 9 10 9 7 4.
+
+The twist: lower the E to E♭ and it turns dark.
+🔖 Save this. Pattern #7 · follow @fret.key for #8.
+
+**Hashtags**
+
+#musictheory #pianotutorial #learnpiano #bluespiano #guitarlessons #learnguitar #basslines #pianoriff #blues #fretkey
+
+**Pin this comment**
+
+What style is this? 🎹 Guess in one word. The answer is at the end, and it's older than you think.
+
+## Reel 31 · Movie sounds #1: The scary chord
+
+**Caption**
+
+One chord makes any scene scary 😱 Can you guess its name? Comment before the end 👇
+
+🎹 Start on B, then count three keys up, three more, three more: B D F A♭.
+Play it slowly, low on the piano, and turn the lights off.
+
+Want the scene to end? Go to C.
+🔖 Save this. Movie sounds #1 · follow @fret.key for #2.
+
+**Hashtags**
+
+#musictheory #pianotutorial #learnpiano #filmmusic #horrormusic #pianochords #eartraining #composer #soundtrack #fretkey
+
+**Pin this comment**
+
+Guess the chord's name 👻 Then tell me which movie sound I should explain next: superhero, sad scene or chase?
+
+## Reel 32 · Find it fast #2: Any major chord
+
+**Caption**
+
+Every major chord on piano, with one counting rule 🎹 Which chord do you always forget? Comment 👇
+
+From any key: count 4 keys up (black keys too), then 3 more. That's the chord.
+Try it on D, E♭ and A right now.
+
+The twist: 3 then 4 makes it minor.
+🔖 Save this for practice. Find it fast #2 · follow @fret.key for #3.
+
+**Hashtags**
+
+#pianotutorial #learnpiano #pianochords #beginnerpiano #easypiano #musictheory #pianotips #pianoforbeginners #chords #fretkey
+
+**Pin this comment**
+
+Which chord do you always forget? 🤔 Comment it and I'll count it out in the next one.
+
+## Reel 33 · Your name, played #1
+
+**Caption**
+
+Your name is a melody 🎶 Comment your name and I'll play the best ones in part 2 👇
+
+The rule: letters A to G are already notes. After G, start again: H is A, I is B, and so on.
+Every letter lands on a white key, so every name sounds good.
+
+Try yours on any piano or keyboard app.
+🔖 Save this, and follow @fret.key for part 2.
+
+**Hashtags**
+
+#yourname #musictheory #pianotutorial #learnpiano #piano #namesong #melody #musicchallenge #pianomusic #fretkey
+
+**Pin this comment**
+
+Drop your name below 👇 I'll play the most-liked names in Your name, played #2. (First names only, please.)

@@ -70,6 +70,8 @@ export type PatternSpec = {
   /** The right-hand notes each chord name lights when no segment is playing. */
   rest: { hook: number[]; piano: number[]; twist: number[] };
   boxes: { name: string; frets: string; midis: number[] }[];
+  /** Replaces the chord boxes when the guitar part is not chords (a riff on one string): the scene, its length and its sounds. */
+  guitar?: { frames: number; render: (f: number) => ReactNode; hits: { at: number; midis: number[] }[] };
   /** Keys marked above the piano while a segment plays, by MIDI. */
   marks?: (held: number[]) => Record<number, string>;
   why: (f: number, cue: (k: number) => number) => ReactNode;
@@ -84,7 +86,7 @@ export function patternReel(p: PatternSpec) {
   const SEGS = segmentsOf(p.A);
   const SEG_OF: Record<string, string> = { hook: "show", piano: "slow", twist: "twist" };
   const INTRO = SEGS.show.frames;
-  const tl = timeline(p.script, p.timing, { hook: INTRO + 4, piano: SEGS.slow.frames, guitar: 24 + p.boxes.length * STEP, twist: SEGS.twist.frames + 10, why: p.whyLength });
+  const tl = timeline(p.script, p.timing, { hook: INTRO + 4, piano: SEGS.slow.frames, guitar: p.guitar?.frames ?? 24 + p.boxes.length * STEP, twist: SEGS.twist.frames + 10, why: p.whyLength });
   const voiceAt = (id: string) => tl.start(id) + (id === "hook" ? INTRO : 0);
   const segAt = (id: string) => (id === "hook" ? 4 : tl.start(id) + tl.voice(id) + 4);
   const CHAPTERS: [string, string[]][] = [["Play", ["hook"]], ["Piano", ["piano"]], ["Guitar", ["guitar"]], ["Twist", ["twist"]], ["Why", ["why"]]];
@@ -112,7 +114,8 @@ export function patternReel(p: PatternSpec) {
           </div>
         </>
       );
-    } else if (id === "guitar") {
+    } else if (id === "guitar" && p.guitar) stage = p.guitar.render(f);
+    else if (id === "guitar") {
       stage = (
         <>
           <Boxes boxes={p.boxes} f={f} step={STEP} />
@@ -139,7 +142,9 @@ export function patternReel(p: PatternSpec) {
             <Audio src={staticFile(`${p.dir}/seg-${s}.wav`)} volume={0.9} />
           </Sequence>
         ))}
-        {p.boxes.map((b, k) => <Hit key={b.name} at={tl.start("guitar") + 4 + k * STEP} midis={b.midis} volume={0.32} />)}
+        {p.guitar
+          ? p.guitar.hits.map((h, k) => <Hit key={k} at={tl.start("guitar") + h.at} midis={h.midis} volume={0.32} />)
+          : p.boxes.map((b, k) => <Hit key={b.name} at={tl.start("guitar") + 4 + k * STEP} midis={b.midis} volume={0.32} />)}
         {p.whyHits.map((h, k) => <Hit key={k} at={tl.start("why") + tl.cue("why", h.cue) + h.at} midis={h.midis} volume={0.35} />)}
       </AbsoluteFill>
     );
