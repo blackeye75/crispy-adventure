@@ -17,7 +17,7 @@ const tl = timeline(script, timing, { hook: INTRO + 4, count: 16, try: 20, twist
 export const COUNT_CHORD_FRAMES = tl.total;
 const voiceAt = (id: string) => tl.start(id) + (id === "hook" ? INTRO : 0);
 
-const PIANO = { from: 60, to: 76 }; // C4 to E5
+const PIANO = { from: 60, to: 72 }; // C4 to C5: one octave, so the counting badges have room
 const STEP = 8; // frames between counted keys
 const NAMES: Record<string, string> = { C2: "C" };
 const NAME: Record<number, string> = { ...Object.fromEntries(Array.from({ length: 17 }, (_, i) => [60 + i, NOTE[i % 12]])), 66: "F♯", 63: "E♭" };

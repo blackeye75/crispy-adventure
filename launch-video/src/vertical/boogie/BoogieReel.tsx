@@ -71,9 +71,9 @@ const { Reel, frames } = patternReel({
     const shown = Object.keys(lit).map(Number);
     return (
       <>
-        <Piano from={48} to={60} top={640} lit={lit} labels={Object.fromEntries(shown.map((m) => [m, NOTE[m % 12]]))}
+        <Piano from={48} to={60} top={680} lit={lit} labels={Object.fromEntries(shown.map((m) => [m, NOTE[m % 12]]))}
           badges={Object.fromEntries(([[48, "1", chord], [52, "3", chord], [55, "5", chord], [57, "6", blues], [58, "♭7", flat]] as const).filter(([, , on]) => on).map(([m, t]) => [m, t]))} />
-        <div style={{ position: "absolute", left: 0, right: 0, top: 1240, display: "flex", justifyContent: "center", gap: 24 }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 1256, display: "flex", justifyContent: "center", gap: 24 }}>
           {chord && <Tag f={f} at={cue(1) + 4} tilt={0} style={{ fontSize: 44 }}>the chord</Tag>}
           {blues && <Tag f={f} at={cue(1) + BLUES} solid tilt={0} style={{ fontSize: 44 }}>+ the blues</Tag>}
         </div>

@@ -27,7 +27,8 @@ const CHAPTERS: [string, string[]][] = [["Hear", ["hook"]], ["Build", ["build"]]
 const TITLES: Record<string, ReactNode> = {
   hook: <>The {goldText("scary")} chord</>, build: <>{goldText("Three")} keys apart</>, play: <>Slowly…</>, escape: <>The {goldText("escape")}</>, why: <>Here’s {goldText("why")}<br />it works</>,
 };
-const labels = (ms: number[]) => Object.fromEntries(ms.map((m) => [m, NOTE[m % 12]]));
+// spelled for B D F A♭: the black key between G and A is A♭ here, never G♯
+const labels = (ms: number[]) => Object.fromEntries(ms.map((m) => [m, m % 12 === 8 ? "A♭" : NOTE[m % 12]]));
 
 /** Reel 31: Movie sounds #1, the diminished chord. 9:16, about 35 s. */
 export const HorrorReel = () => {
@@ -65,8 +66,8 @@ export const HorrorReel = () => {
   } else if (id === "why") {
     stage = f < cue(2) ? (
       <>
-        <Piano {...PIANO} top={600} lit={f >= cue(1) ? Object.fromEntries(DIM.map((m) => [m, 1])) : {}} labels={f >= cue(1) ? labels(DIM) : {}} badges={f >= cue(1) ? { 62: "3", 65: "3", 68: "3" } : {}} />
-        {f >= cue(1) && <div style={{ position: "absolute", left: 0, right: 0, top: 1190, textAlign: "center", fontSize: 40, fontWeight: 600, color: C.muted }}>evenly spaced: no note feels like home</div>}
+        <Piano {...PIANO} top={680} lit={f >= cue(1) ? Object.fromEntries(DIM.map((m) => [m, 1])) : {}} labels={f >= cue(1) ? labels(DIM) : {}} badges={f >= cue(1) ? { 62: "3", 65: "3", 68: "3" } : {}} />
+        {f >= cue(1) && <div style={{ position: "absolute", left: 0, right: 0, top: 1262, textAlign: "center", fontSize: 40, fontWeight: 600, color: C.muted }}>evenly spaced: no note feels like home</div>}
       </>
     ) : (
       <>
@@ -108,4 +109,4 @@ export const HorrorReel = () => {
   );
 };
 
-export const HorrorCover = () => <GoldCover tag="MOVIE SOUNDS #1" level="EASY" title={<>The {goldText("scary")}<br />chord</>} piano={PIANO} lit={DIM} line="Three keys apart, every time" />;
+export const HorrorCover = () => <GoldCover tag="MOVIE SOUNDS #1" level="EASY" title={<>The {goldText("scary")}<br />chord</>} piano={PIANO} lit={DIM} names={labels(DIM)} line="Three keys apart, every time" />;
