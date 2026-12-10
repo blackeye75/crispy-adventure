@@ -20,3 +20,12 @@ export function keyboardKeys(from: string, to: string): Key[] {
   }
   return keys;
 }
+
+/**
+ * The key pressed in one MIDI message, or null if the message is anything else.
+ * Note-on is status 0x90–0x9F; a note-on with velocity 0 is a key release, as many keyboards send it.
+ */
+export function midiKeyPressed(data: ArrayLike<number>): number | null {
+  const [status = 0, key = 0, velocity = 0] = Array.from(data);
+  return (status & 0xf0) === 0x90 && velocity > 0 ? key : null;
+}

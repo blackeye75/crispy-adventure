@@ -251,7 +251,7 @@ Tick tasks as they complete. Each phase ends in something you can use.
   - [x] Stages show the earlier lessons they build on (a soft gate: a notice with links, not a lock)
 - [x] Tempo trainer and section looping (practice room: metronome, trainer, loop a range of chords; in lessons, loop a bar or a range of bars of a tab or piano part)
 - [x] Play-along backing tracks (synth chords over a click, with chord display; real recorded tracks are still open)
-- [ ] Piano: MIDI keyboard input (Web MIDI)
+- [x] Piano: MIDI keyboard input (Web MIDI): "Use a MIDI keyboard" in find and build drills when the piano is shown; a key press counts as a tap on that key, and the connection lasts the session (Chrome, Edge, Firefox; Safari has no Web MIDI, so the option is hidden there)
 - [x] Guitar: microphone single-note detection for "play this note" drills (every find-the-note drill has "Play it on your guitar / bass / piano"; the string limit is not checked by ear)
 - [ ] Indian note names (Sa Re Ga) and Hindi language option
   - [x] Sa Re Ga and Do Re Mi on the instruments: a canvas label option and an account preference (the Hindi language option is still open)

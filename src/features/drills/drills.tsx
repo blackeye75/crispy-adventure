@@ -1,12 +1,13 @@
 "use client";
 
-import { Check, Mic, MicOff, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Check, Mic, MicOff, Piano, X } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { soundPlayback, type BlockOf } from "@/core/schemas/content";
 import { chroma, glyphs, nameMidi, pitchClass } from "@/core/theory/notes";
 import { steadyNotes } from "@/core/instruments/tuner";
 import { playNotes } from "@/features/audio/engine";
 import { listenToMic, MIC_RANGE } from "@/features/audio/mic";
+import { connectMidi, midiStatus, onMidiKey, onMidiStatus } from "@/features/audio/midi";
 import { InstrumentView, stringNumber, tapMarkers, type Tap } from "@/features/lesson-player/InstrumentView";
 import { PlayButton } from "@/features/lesson-player/PlayButton";
 import { NotationBlock } from "@/features/notation/Notation";
@@ -117,6 +118,35 @@ function PlayIt({ instrument, done, heard, onNote }: { instrument: Instrument; d
   );
 }
 
+/**
+ * Answer on a MIDI keyboard: each key pressed counts as a tap on that key on screen.
+ * The connection lasts the session, so later drills hear the keyboard without asking again.
+ */
+function MidiKeys({ onKey }: { onKey: (midi: number) => void }) {
+  const status = useSyncExternalStore(onMidiStatus, midiStatus, () => "unsupported");
+  const [error, setError] = useState<string>();
+  const latest = useRef(onKey);
+  useEffect(() => {
+    latest.current = onKey;
+  });
+  useEffect(() => onMidiKey((k) => latest.current(k)), []);
+
+  if (status === "unsupported") return null; // Safari and phones have no Web MIDI; the on-screen keys still work
+  if (status === "off") {
+    return (
+      <div className="flex flex-col items-start gap-2">
+        <Button variant="secondary" onClick={() => connectMidi().catch((e: Error) => setError(e.message))}><Piano aria-hidden />Use a MIDI keyboard</Button>
+        {error && <p role="alert" className="text-destructive">{error}</p>}
+      </div>
+    );
+  }
+  return (
+    <p className="text-sm text-muted-foreground" aria-live="polite">
+      {status ? <><Piano aria-hidden className="mr-1 inline size-4" /><strong className="text-foreground">{status}</strong> is ready. Press a key to answer.</> : "No MIDI keyboard found. Plug one in by USB; it will be picked up."}
+    </p>
+  );
+}
+
 /** Tap the right note on the fretboard or keyboard, or play it. Wrong answers stay marked; keep going until it is found. */
 export function FindQuiz({ block, instrument, onSolved }: { block: BlockOf<"quiz-find">; instrument: Instrument; onSolved: OnSolved }) {
   const shown = block.only ?? instrument;
@@ -135,7 +165,7 @@ export function FindQuiz({ block, instrument, onSolved }: { block: BlockOf<"quiz
     const rightString = !block.strings || shown !== (block.only ?? "guitar") || t.string === undefined || block.strings.includes(stringNumber(t, shown)!);
     const ok = rightNote(t.midi) && rightString;
     playNotes([t.midi], undefined, shown === "bass" ? "bass" : undefined);
-    setTaps([...taps, { ...t, ok }]);
+    setTaps((prev) => [...prev, { ...t, ok }]); // MIDI keys can arrive faster than renders
     setHeardWrong(undefined);
     if (ok) onSolved(tries === 0);
   };
@@ -158,6 +188,7 @@ export function FindQuiz({ block, instrument, onSolved }: { block: BlockOf<"quiz
     <div className="flex flex-col gap-5">
       <p className="text-xl">{block.prompt}</p>
       <InstrumentView instrument={shown} markers={markers} onTap={tap} />
+      {shown === "piano" && !solved && <MidiKeys onKey={(midi) => tap({ midi })} />}
       <PlayIt instrument={shown} done={solved} heard={lastPlayed && name(lastPlayed.midi)} onNote={play} />
       <Feedback state={solved ? "solved" : tries ? "wrong" : "idle"} why={block.why}
         hint={heardWrong && `That was ${heardWrong}. Not quite. Try again.`} />
@@ -180,9 +211,9 @@ export function BuildQuiz({ block, instrument, onSolved }: { block: BlockOf<"qui
     if (result === "solved") return;
     const same = (a: Tap) => a.midi === t.midi && a.string === t.string;
     setResult("idle");
-    if (taps.some(same)) return setTaps(taps.filter((a) => !same(a)));
-    playNotes([t.midi], undefined, shown === "bass" ? "bass" : undefined);
-    setTaps([...taps, t]);
+    if (!taps.some(same)) playNotes([t.midi], undefined, shown === "bass" ? "bass" : undefined);
+    // functional update: the keys of a chord played on a MIDI keyboard arrive faster than renders
+    setTaps((prev) => (prev.some(same) ? prev.filter((a) => !same(a)) : [...prev, t]));
   };
   const check = () => {
     const ok = found === wanted.size && extra === 0;
@@ -201,6 +232,7 @@ export function BuildQuiz({ block, instrument, onSolved }: { block: BlockOf<"qui
     <div className="flex flex-col gap-5">
       <p className="text-xl">{block.prompt}</p>
       <InstrumentView instrument={shown} markers={markers} onTap={toggle} onNoteTap={(m) => toggle(taps.find((t) => t.midi === m.midi && ("string" in m ? t.string === m.string : true))!)} />
+      {shown === "piano" && result !== "solved" && <MidiKeys onKey={(midi) => toggle({ midi })} />}
       <div className="flex flex-wrap items-center gap-4">
         <Button variant="secondary" onClick={check} disabled={taps.length === 0 || result === "solved"}>Check</Button>
         <Feedback state={result} why={block.why} hint={`${found} of ${wanted.size} found${extra ? `, and ${extra} that ${extra === 1 ? "does" : "do"} not belong` : ""}. Adjust and check again.`} />

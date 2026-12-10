@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { DEFAULT_CANVAS, canvasFromQuery, canvasToQuery, keyboardFor, type CanvasState } from "../schemas/canvas";
 import { BASS_5_TUNING, BASS_TUNING, STANDARD_TUNING, fretColumn, fretMidi, positionsOf, shapeMidis } from "./fretboard";
-import { keyboardKeys } from "./keyboard";
+import { keyboardKeys, midiKeyPressed } from "./keyboard";
 import { playbackSteps, resolveCanvas } from "./resolveCanvas";
 
 const canvas = (patch: Partial<CanvasState>): CanvasState => ({ ...DEFAULT_CANVAS, ...patch });
@@ -65,6 +65,20 @@ describe("keyboard", () => {
     expect(byMidi.get(61)).toMatchObject({ black: true, x: byMidi.get(60)!.x + 1 }); // C#4
     expect(byMidi.get(65)).toMatchObject({ black: false, x: byMidi.get(64)!.x + 1 }); // F4 right after E4
     expect(byMidi.get(60)).toMatchObject({ black: false, x: byMidi.get(59)!.x + 1 }); // C4 right after B3
+  });
+});
+
+describe("MIDI keyboard messages", () => {
+  test("a key press on any channel gives the key: middle C is 60, A4 is 69", () => {
+    expect(midiKeyPressed([0x90, 60, 100])).toBe(60);
+    expect(midiKeyPressed([0x9f, 69, 1])).toBe(69);
+  });
+  test("releases, pedals and clock ticks are not key presses", () => {
+    expect(midiKeyPressed([0x90, 60, 0])).toBeNull(); // note-on with velocity 0 means release
+    expect(midiKeyPressed([0x80, 60, 64])).toBeNull();
+    expect(midiKeyPressed([0xb0, 64, 127])).toBeNull(); // sustain pedal
+    expect(midiKeyPressed([0xf8])).toBeNull();
+    expect(midiKeyPressed([])).toBeNull();
   });
 });
 
