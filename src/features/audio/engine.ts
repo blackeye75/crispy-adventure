@@ -1,5 +1,6 @@
 // Audio engine. Tone.js is loaded lazily and the audio context starts on the first user gesture;
 // nothing here runs during first paint.
+import type { Arrangement, BandPart, BassSound } from "@/core/instruments/band";
 import type { PlaybackStep } from "@/core/instruments/resolveCanvas";
 
 type Tone = typeof import("tone");
@@ -10,6 +11,7 @@ export type SoundKind = "bass";
 
 let loading: Promise<Engine> | undefined;
 let bassLoading: Promise<Voice> | undefined;
+let bandLoading: Promise<Band> | undefined;
 let engine: Engine | undefined;
 let muted = false;
 let endCurrent: (() => void) | undefined; // onEnd of whatever is playing
@@ -144,6 +146,78 @@ export function playSteps(steps: PlaybackStep[], { bpm, loop = false, metronome,
     if (!loop) {
       transport.schedule((time) => draw.schedule(() => id === run && stopAudio(), time), at);
     }
+    transport.start("+0.05");
+  }, report);
+}
+
+type Hit = (duration: number, time: number, velocity: number, midi?: number) => void;
+type Band = Record<Exclude<BandPart, "bass" | "chords"> | "808", Hit>;
+
+/** Synth drums and the 808, made the first time the jam band plays. No samples to download. */
+function loadBand(): Promise<Band> {
+  return (bandLoading ??= load().then(({ Tone }): Band => {
+    const out = new Tone.Gain(0.9).toDestination();
+    const kick = new Tone.MembraneSynth({ pitchDecay: 0.04, octaves: 6, envelope: { attack: 0.001, decay: 0.35, sustain: 0, release: 0.1 }, volume: -4 }).connect(out);
+    const snare = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.16, sustain: 0 }, volume: -14 }).connect(new Tone.Filter(1800, "highpass").connect(out));
+    const clap = new Tone.NoiseSynth({ noise: { type: "pink" }, envelope: { attack: 0.002, decay: 0.2, sustain: 0 }, volume: -10 }).connect(new Tone.Filter(1200, "bandpass").connect(out));
+    const metal = (decay: number, volume: number) => new Tone.MetalSynth({ envelope: { attack: 0.001, decay, release: 0.01 }, harmonicity: 5.1, modulationIndex: 32, resonance: 6000, octaves: 1.5, volume }).connect(out);
+    const hat = metal(0.04, -30);
+    const open = metal(0.3, -32);
+    // An 808: a sine that drops in pitch at the start and rings long, with a little drive so phone speakers can hear it.
+    const eight = new Tone.MembraneSynth({ pitchDecay: 0.02, octaves: 1.5, oscillator: { type: "sine" }, envelope: { attack: 0.003, decay: 1.4, sustain: 0.5, release: 0.4 }, volume: -2 })
+      .connect(new Tone.Distortion(0.25).connect(out));
+    return {
+      kick: (d, t, v) => kick.triggerAttackRelease("C1", d, t, v),
+      snare: (d, t, v) => snare.triggerAttackRelease(d, t, v),
+      clap: (d, t, v) => clap.triggerAttackRelease(d, t, v),
+      hat: (d, t, v) => hat.triggerAttackRelease(400, d, t, v),
+      open: (d, t, v) => open.triggerAttackRelease(400, d, t, v),
+      "808": (d, t, v, m = 36) => eight.triggerAttackRelease(hz(m), d, t, v),
+    };
+  }).catch((err) => {
+    bandLoading = undefined;
+    throw err;
+  }));
+}
+
+export type BandOptions = {
+  bpm: number;
+  /** The parts to play; the others are left out. */
+  parts: ReadonlySet<BandPart>;
+  bassSound: BassSound;
+  /** Called in time with the audio as each bar starts. */
+  onBar: (index: number) => void;
+  onEnd: () => void;
+};
+
+/** Loop an arrangement until stopped. Replaces whatever was playing. */
+export function playBand(arrangement: Arrangement, { bpm, parts, bassSound, onBar, onEnd }: BandOptions) {
+  stopAudio();
+  const id = ++run;
+  endCurrent = onEnd;
+  Promise.all([load(), loadBand(), bassSound === "bass" && parts.has("bass") ? loadBass() : undefined]).then(([{ Tone, voice }, band, bass]) => {
+    if (id !== run) return;
+    const transport = Tone.getTransport();
+    const draw = Tone.getDraw();
+    transport.stop();
+    transport.cancel();
+    transport.bpm.value = bpm;
+    const beat = 60 / bpm;
+    for (const e of arrangement.events) {
+      if (!parts.has(e.part)) continue;
+      const seconds = e.beats * beat;
+      transport.schedule((time) => {
+        if (e.part === "chords") voice.triggerAttackRelease(e.midis.map(hz), seconds * 0.95, time, e.velocity);
+        else if (e.part === "bass") {
+          if (bass) bass.triggerAttackRelease(e.midis.map(hz), seconds * 0.9, time, e.velocity);
+          else band["808"](seconds * 0.95, time, e.velocity, e.midis[0]);
+        } else band[e.part](seconds, time, e.velocity);
+      }, e.at * beat);
+    }
+    arrangement.bars.forEach((bar, i) => transport.schedule((time) => draw.schedule(() => id === run && onBar(i), time), bar.at * beat));
+    transport.loop = true;
+    transport.loopStart = 0;
+    transport.loopEnd = arrangement.beats * beat;
     transport.start("+0.05");
   }, report);
 }

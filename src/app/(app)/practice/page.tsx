@@ -26,7 +26,10 @@ export default function PracticePage({ searchParams }: { searchParams: Query }) 
   return (
     <main className="flex-1">
       <h1 className="sr-only">Theory Canvas</h1>
-      <p className="mx-auto w-full max-w-[1400px] px-4 pt-4 text-sm lg:px-8"><Link href="/practice/ear" className="text-muted-foreground underline underline-offset-4 hover:text-foreground">Ear trainer: intervals, chords and scales</Link></p>
+      <p className="mx-auto flex w-full max-w-[1400px] flex-wrap gap-x-6 gap-y-2 px-4 pt-4 text-sm lg:px-8">
+        <Link href="/practice/jam" className="text-muted-foreground underline underline-offset-4 hover:text-foreground">Jam room: drums, 808 and chords to improvise over</Link>
+        <Link href="/practice/ear" className="text-muted-foreground underline underline-offset-4 hover:text-foreground">Ear trainer: intervals, chords and scales</Link>
+      </p>
       <Suspense fallback={<Skeleton />}>
         <Canvas searchParams={searchParams} />
       </Suspense>
