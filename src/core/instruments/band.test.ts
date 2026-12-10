@@ -3,7 +3,7 @@ import { chordIntervals } from "../theory/chords";
 import { parseNumeral } from "../theory/keys";
 import { chroma, midi, transpose } from "../theory/notes";
 import { scaleIntervals } from "../theory/scales";
-import { arrange, GROOVES, JAM_PROGRESSIONS, jamMarkers } from "./band";
+import { arrange, CHORD_CHOICES, drumTrack, GROOVES, JAM_PROGRESSIONS, jamMarkers, scalePositions } from "./band";
 import type { Marker } from "./resolveCanvas";
 
 const groove = (id: string) => GROOVES.find((g) => g.id === id)!;
@@ -13,22 +13,43 @@ describe("grooves", () => {
   test("every groove arranges its own progression, with every lane one full bar long", () => {
     for (const g of GROOVES) {
       const a = arrange(g, g.root, g.numerals);
-      expect(a.beats).toBe(g.numerals.length * 4);
+      expect(a.beats).toBe(Math.ceil(4 / g.numerals.length) * g.numerals.length * (g.beats ?? 4));
+      expect(a.bars.length).toBeGreaterThanOrEqual(4);
       expect(a.events.every((e) => e.at >= 0 && e.at < a.beats)).toBe(true);
       expect(a.events.some((e) => e.part === "kick")).toBe(true);
     }
   });
 
   test("backbeat: rock snare on beats 2 and 4, trap clap on beat 3 (half time), reggae kick only on beat 3 (one drop)", () => {
-    const at = (id: string, part: string) => arrange(groove(id), "C", ["I"]).events.filter((e) => e.part === part).map((e) => e.at);
+    const at = (id: string, part: string) => arrange(groove(id), "C", ["I"]).events.filter((e) => e.part === part && e.at < 4).map((e) => e.at);
     expect(at("rock", "snare")).toEqual([1, 3]);
     expect(at("trap", "clap")).toEqual([2]);
     expect(at("reggae", "kick")).toEqual([2]);
   });
 
   test("the shuffle plays on a triplet grid: hats long-short on each beat", () => {
-    const hats = arrange(groove("blues"), "A", ["I7"]).events.filter((e) => e.part === "hat").map((e) => +e.at.toFixed(3));
+    const hats = arrange(groove("blues"), "A", ["I7"]).events.filter((e) => e.part === "hat" && e.at < 4).map((e) => +e.at.toFixed(3));
     expect(hats).toEqual([0, 0.667, 1, 1.667, 2, 2.667, 3, 3.667]);
+  });
+});
+
+describe("arrangement", () => {
+  test("a short progression repeats to four bars, and only the last bar has the fill", () => {
+    const a = arrange(groove("rock"), "A", ["i", "bVII"]);
+    expect(a.bars.map((b) => b.symbol)).toEqual(["Am", "G", "Am", "G"]);
+    const toms = a.events.filter((e) => e.part === "tom").map((e) => e.at);
+    expect(toms.length).toBeGreaterThan(0);
+    expect(toms.every((at) => at >= 12)).toBe(true);
+    expect(arrange(groove("rock"), "A", ["i", "bVII"], { fills: false }).events.some((e) => e.part === "tom")).toBe(false);
+  });
+
+  test("6/8: two dotted-quarter beats per bar, six eighths, snare on the second pulse", () => {
+    const a = arrange(groove("six-eight"), "D", ["I"], { fills: false });
+    expect(a.barBeats).toBe(2);
+    expect(a.countIn.length).toBe(6); // the count-in counts the eighths: 1 2 3 4 5 6
+    expect(arrange(groove("rock"), "A", ["i"]).countIn).toEqual([0, 1, 2, 3]);
+    expect(a.events.filter((e) => e.part === "hat" && e.at < 2).length).toBe(6);
+    expect(a.events.filter((e) => e.part === "snare" && e.at < 2).map((e) => e.at)).toEqual([1]);
   });
 });
 
@@ -89,5 +110,30 @@ describe("jam markers", () => {
   });
   test("with chord names hidden only the key root stands out", () => {
     expect(jamMarkers(scale, "A").map((m) => m.role)).toEqual(["root", "scale", "scale", "scale", "scale"]);
+  });
+});
+
+describe("chord choices and positions", () => {
+  test("every chord choice is a numeral the arranger reads", () => {
+    expect(() => arrange(GROOVES[0], "C", CHORD_CHOICES)).not.toThrow();
+  });
+  test("A minor pentatonic on guitar: windows from fret 5 (A on the low E), then C, D, E, G above it", () => {
+    expect(scalePositions("A", scaleIntervals("minor-pentatonic"), "E2", 15)).toEqual([[5, 9], [8, 12], [10, 14]]);
+  });
+  test("E minor pentatonic starts at the open string", () => {
+    expect(scalePositions("E", scaleIntervals("minor-pentatonic"), "E2", 15).map(([a]) => a)).toEqual([0, 3, 5, 7, 10]);
+  });
+});
+
+describe("lesson drum track", () => {
+  test("eight beats of rock: two bars, snare on 2 and 4 of the first, the fill's toms in the second", () => {
+    const d = drumTrack("rock", 8);
+    expect(d.filter((e) => e.part === "snare" && e.at < 4).map((e) => e.at)).toEqual([1, 3]);
+    expect(d.filter((e) => e.part === "tom").every((e) => e.at >= 4)).toBe(true);
+    expect(d.every((e) => e.at < 8)).toBe(true);
+  });
+  test("a one-bar loop has no fill, and an unknown groove is an error", () => {
+    expect(drumTrack("rock", 4).some((e) => e.part === "tom")).toBe(false);
+    expect(() => drumTrack("polka", 4)).toThrow();
   });
 });

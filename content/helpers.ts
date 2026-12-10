@@ -33,6 +33,8 @@ export const read = (clef: "treble" | "bass", note: string, options: string[], a
 export const ear = (prompt: string, sound: Sound, options: string[], answer: number, why: string): BlockInput => ({ type: "quiz-ear", prompt, sound, options, answer, why });
 export const find = (prompt: string, answer: string, why: string, opts: FindOpts = {}): BlockInput => ({ type: "quiz-find", prompt, answer, why, ...opts });
 export const along = (prompt: string, sound: Sound, bpm = 60, canvas?: CanvasInput): BlockInput => ({ type: "play-along", prompt, sound, bpm, canvas });
+/** A play-along over a jam-room drum groove; `feel` sits the part ahead of, on or behind the drums. */
+export const withDrums = (prompt: string, sound: Sound, drums: string, bpm = 80, feel?: "ahead" | "on" | "behind"): BlockInput => ({ type: "play-along", prompt, sound, bpm, drums, feel });
 export const interval = (root: string, id: "2m" | "2M" | "3m" | "3M" | "4P" | "4A" | "5P" | "6m" | "6M" | "7m" | "7M" | "8P"): CanvasInput => ({ root, show: { kind: "interval", interval: id } });
 
 // Level 2 additions.
@@ -127,6 +129,8 @@ import { BASS_TUNING } from "@/core/instruments/fretboard";
 export const bassTab = (notes: string, caption: string, bpm = 70, beatsPerBar = 4, pulse = 1): BlockInput => ({ type: "tab", notes, tuning: [...BASS_TUNING], caption, bpm, beatsPerBar, pulse });
 /** The same bass tab as a sound over a click, ghost notes and accents included. */
 export const bassTabSound = (notes: string, bpm = 70, beatsPerBar = 4, click = 1): Sound => ({ kind: "tab", notes, tuning: [...BASS_TUNING], bpm, beatsPerBar, click });
+/** A bass part with no click, for playing over jam-room drums. */
+export const bassPart = (notes: string, bpm = 80): Sound => ({ kind: "tab", notes, tuning: [...BASS_TUNING], bpm, beatsPerBar: 0, click: 1 }); // beatsPerBar 0: no click
 /** Exact places on the bass neck as "string:fret" pairs (string 1 = G): bassShape("4:0 3:2"). */
 export function bassShape(positions: string, spell = ""): CanvasInput {
   const at = positions.split(" ").map((p) => p.split(":").map(Number) as [number, number]);

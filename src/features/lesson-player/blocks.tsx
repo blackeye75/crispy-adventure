@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useContext, useMemo, useRef, useState } from "react";
+import { drumTrack, type BandEvent } from "@/core/instruments/band";
 import { playbackSteps, resolveCanvas, type Marker } from "@/core/instruments/resolveCanvas";
 import { canvasToQuery } from "@/core/schemas/canvas";
 import { soundPlayback, soundSteps, type BlockOf } from "@/core/schemas/content";
-import { playNotes } from "@/features/audio/engine";
+import { playNotes, type SoundKind } from "@/features/audio/engine";
 import type { Instrument } from "@/core/schemas/api";
 import { InstrumentView, lessonState, Naming } from "./InstrumentView";
 import { PlayButton } from "./PlayButton";
@@ -15,7 +16,7 @@ export function AudioBlock({ block }: { block: BlockOf<"audio"> }) {
 }
 
 /** The lesson's selection on the learner's instrument: tap to hear, play it through, or open it in the Canvas. */
-function LinkedInstrument({ canvas, instrument, positionsFor, playLabel, bpm, loop, steps, metronome, onStep }: {
+function LinkedInstrument({ canvas, instrument, positionsFor, playLabel, bpm, loop, steps, metronome, onStep, sound, drums, pocket }: {
   canvas: BlockOf<"instrument">["canvas"];
   instrument: Instrument;
   /** The instrument the canvas's string and position picks are written for. */
@@ -26,6 +27,10 @@ function LinkedInstrument({ canvas, instrument, positionsFor, playLabel, bpm, lo
   steps?: ReturnType<typeof soundSteps>;
   metronome?: { every: number; accent: number };
   onStep?: (index: number | undefined) => void;
+  /** The voice for `steps` ("bass" for a bass part). */
+  sound?: SoundKind;
+  drums?: BandEvent[];
+  pocket?: number;
 }) {
   const [focusPitch, setFocusPitch] = useState<string>();
   const [activeIndex, setActiveIndex] = useState(0); // which chord of a progression is showing
@@ -58,7 +63,7 @@ function LinkedInstrument({ canvas, instrument, positionsFor, playLabel, bpm, lo
       <InstrumentView instrument={instrument} markers={resolved} position={state.position} frets={state.guitar.frets} sounding={sounding} onNoteHover={(m) => setFocusPitch(m?.pitch)} onNoteTap={tap} />
       <div className="flex flex-wrap items-center gap-4">
         {/* in a progression, the instrument follows the chord that is sounding */}
-        <PlayButton steps={play} sound={instrument === "bass" && !steps ? "bass" : undefined} label={playLabel} bpm={bpm} loop={loop} metronome={metronome} onSounding={setSounding} onStep={(i) => { setActiveIndex((i === undefined ? undefined : play[i]?.index) ?? 0); onStep?.(i); }} />
+        <PlayButton steps={play} sound={steps ? sound : instrument === "bass" ? "bass" : undefined} drums={drums} pocket={pocket} label={playLabel} bpm={bpm} loop={loop} metronome={metronome} onSounding={setSounding} onStep={(i) => { setActiveIndex((i === undefined ? undefined : play[i]?.index) ?? 0); onStep?.(i); }} />
         <Link href={`/practice?${canvasToQuery(state)}`} target="_blank" className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
           Explore in the Canvas
         </Link>
@@ -76,14 +81,19 @@ export function InstrumentBlock({ block, instrument }: { block: BlockOf<"instrum
   );
 }
 
+/** How far "ahead" or "behind" a play-along part sits from its drums: about 30 ms, a little more than players use, so it can be heard. */
+const POCKET = 0.03;
+
 export function PlayAlongBlock({ block, instrument }: { block: BlockOf<"play-along">; instrument: Instrument }) {
   const [bpm, setBpm] = useState(block.bpm);
   const steps = soundSteps(block.sound);
   const [bar, setBar] = useState<number>(); // which bar of a backing track is sounding
-  const metronome = soundPlayback(block.sound).metronome;
+  const { metronome, sound } = soundPlayback(block.sound);
   // the beat each step starts on; a bar of a backing track is four beats
   const starts = useMemo(() => steps.reduce<number[]>((all, step, i) => [...all, i ? all[i - 1] + steps[i - 1].beats : 0], []), [steps]);
   const onStep = (i: number | undefined) => setBar(i === undefined ? undefined : Math.floor((starts[i] + 0.001) / 4));
+  const pocket = { ahead: -POCKET, behind: POCKET, on: 0 }[block.feel ?? "on"];
+  const drums = useMemo(() => block.drums ? drumTrack(block.drums, steps.reduce((sum, s) => sum + s.beats, 0)) : undefined, [block.drums, steps]);
   return (
     <div className="flex flex-col gap-4">
       <p className="text-xl">{block.prompt}</p>
@@ -100,8 +110,8 @@ export function PlayAlongBlock({ block, instrument }: { block: BlockOf<"play-alo
         <input type="range" aria-label="Tempo in beats per minute" min={40} max={160} step={5} value={bpm} onChange={(e) => setBpm(Number(e.target.value))} className="h-11 w-48 accent-primary" />
       </label>
       {block.canvas
-        ? <LinkedInstrument key={bpm} canvas={block.canvas} instrument={instrument} playLabel="Play along (loops)" bpm={bpm} loop steps={steps} metronome={metronome} onStep={onStep} />
-        : <PlayButton key={bpm} steps={steps} label="Play along (loops)" bpm={bpm} loop metronome={metronome} onStep={onStep} />}
+        ? <LinkedInstrument key={bpm} canvas={block.canvas} instrument={instrument} playLabel="Play along (loops)" bpm={bpm} loop steps={steps} metronome={metronome} onStep={onStep} sound={sound} drums={drums} pocket={pocket} />
+        : <PlayButton key={bpm} steps={steps} label="Play along (loops)" bpm={bpm} loop metronome={metronome} onStep={onStep} sound={sound} drums={drums} pocket={pocket} />}
     </div>
   );
 }

@@ -1,9 +1,9 @@
 // Bass track B1, Groove and timing, Basic stage (docs/BASS.md).
 // OWNER REVIEW: the few lines about the hands (how a note is stopped) are standard teaching written from memory;
 // they are marked below and point to the technique track. These lessons also still need their demo videos.
-// Not here yet: "locking with the kick drum" waits for a drum sound in the audio engine; muting is in B3.
+// Muting is in B3.
 import type { LessonInput } from "@/core/schemas/content";
-import { audio, backing, bassShape, bassTab, bassTabSound, choice, ear, findOnBass, onBass, rhythm, seq, text } from "../helpers";
+import { audio, backing, bassShape, bassTab, bassTabSound, choice, ear, findOnBass, onBass, rhythm, seq, text, withDrums, bassPart } from "../helpers";
 
 const base = { moduleSlug: "bass-groove-basic", track: "bass-groove", strand: "bass", isFree: false, version: 1, minutes: 6 } as const;
 const EM = "E3 G3 B3";
@@ -12,6 +12,8 @@ const D = "D4 F#4 A4";
 /** A bar of four: the same tab note on every quarter or eighth. */
 const quarters = (note: string) => Array(4).fill(`${note}/q`).join(" ");
 const eighths = (note: string) => Array(8).fill(`${note}/8`).join(" ");
+/** The rock beat's kick as a bass line: 1, 3 and the "and" of 3, resting on 4. */
+const LOCK = (note: string) => `${note}/h ${note}/8 ${note}/8 r/q`;
 
 export const bassGrooveBasic: LessonInput[] = [
   {
@@ -197,9 +199,47 @@ This lesson's roots are all open strings: E, A and D. The chords come from the b
   },
   {
     ...base,
+    slug: "lock-in-with-the-kick",
+    title: "Lock in with the kick drum",
+    order: 6,
+    concepts: ["kick-lock"],
+    needs: ["changing-roots-in-time"],
+    steps: [
+      { kind: "understand", blocks: [text(`The kick drum is the lowest drum, and the bass is the lowest instrument. When they hit at the same moments, they sound like one big, deep instrument. Players call this **locking in** with the kick.
+
+The simplest way to start: **play a note every time the kick plays, and rest when it does not.**
+
+In this lesson's rock beat the kick plays on **1**, on **3**, and on the **"and" after 3**. The snare answers on **2** and **4**. So the bass plays:
+
+- a long note on **1**,
+- a short note on **3**,
+- another on the **"and" of 3**,
+- and rests on **4**.
+
+Count it: **1** (2) **3 &** (4). Listen to the drums on their own first, and find the kick: the low thump under the snare.`)] },
+      { kind: "listen", blocks: [
+        audio("The bass line alone: a long note on 1, two short ones on 3 and its \"and\".", bassTabSound(`${LOCK("4:0")} | ${LOCK("4:0")}`, 90)),
+        withDrums("The rock beat on its own. Tap your foot with the kick.", bassPart("r/w", 90), "rock", 90),
+        withDrums("The bass locked to the kick: E on 1, 3 and the \"and\" of 3.", bassPart(`${LOCK("4:0")} | ${LOCK("4:0")}`, 90), "rock", 90),
+        withDrums("Not locked: the bass plays on 2 and 4, with the snare. Hear how it fights the kick.", bassPart("r/q 4:0/q r/q 4:0/q | r/q 4:0/q r/q 4:0/q", 90), "rock", 90),
+      ] },
+      { kind: "learn", blocks: [
+        bassTab(`${LOCK("4:0")} | ${LOCK("3:0")}`, "The rock kick pattern on E, then on A. A half note on 1, two eighth notes on 3 and its \"and\", a rest on 4.", 80),
+      ] },
+      { kind: "practice", blocks: [
+        choice("Which drum does the bass lock in with?", ["The kick", "The snare", "The cymbals"], 0, "The kick is the lowest drum; together you sound like one instrument."),
+        choice("In this rock beat, where does the kick play?", ["On 1, 3 and the \"and\" of 3", "On 2 and 4", "On every eighth note"], 0, "The snare has 2 and 4."),
+        choice("What do you play when the kick is silent?", ["Rest, or let the note ring", "Fill the space with notes", "Play on the snare instead"], 0, "Locking in means the bass and the kick move together."),
+        withDrums("Play along: E for two bars, then A for two, a note with every kick.", bassPart(`${LOCK("4:0")} | ${LOCK("4:0")} | ${LOCK("3:0")} | ${LOCK("3:0")}`, 80), "rock", 80),
+        withDrums("Now a pop beat: its kick plays on every beat, so lock in with quarter notes. E, A, D, A.", bassPart(`${quarters("4:0")} | ${quarters("3:0")} | ${quarters("2:0")} | ${quarters("3:0")}`, 90), "pop", 90),
+      ] },
+    ],
+  },
+  {
+    ...base,
     slug: "first-groove-study",
     title: "Study: your first grooves",
-    order: 6,
+    order: 7,
     minutes: 8,
     concepts: ["groove-study"],
     needs: ["changing-roots-in-time"],

@@ -256,10 +256,12 @@ Tick tasks as they complete. Each phase ends in something you can use.
 - [ ] Indian note names (Sa Re Ga) and Hindi language option
   - [x] Sa Re Ga and Do Re Mi on the instruments: a canvas label option and an account preference (the Hindi language option is still open)
 - [x] Ear trainer in the practice room: intervals, chords and scales
-- [ ] Jam room and drums (owner request, December 2026)
-  - [x] `/practice/jam`: six grooves (rock, pop, trap 808, reggae one-drop, funk, blues shuffle) with synth drums, a bass line on 808 or bass guitar and chords, looping a progression in any key; the instrument shows the scale to improvise with and lights the tones of the chord playing now; parts can be muted; "Hide chord names" for ear practice
-  - [ ] Drums under lesson play-alongs (a `groove` on the `play-along` block), then the bass lessons that wait for drum audio (kick drum, pocket, linear grooves)
-  - [ ] Recorded drum samples instead of synth drums
+- [ ] Jam room and drums (owner request, December 2026); tick once recorded drum samples are live
+  - [x] `/practice/jam`: seven grooves (rock, pop, trap 808, reggae one-drop, funk, blues shuffle, 6/8 ballad) with synth drums, a bass line on 808 or bass guitar and chords, looping a progression in any key; the instrument shows the scale to improvise with and lights the tones of the chord playing now; parts can be muted; "Hide chord names" for ear practice
+  - [x] Arrangement: a drum fill on the last bar, a count-in, short progressions repeat to four bars, build your own progression bar by bar (up to 16)
+  - [x] Improvising: five-fret positions on guitar and bass, starting at each scale note on the lowest string
+  - [x] Drums under lesson play-alongs (`drums` and `feel` on the `play-along` block), and the bass lessons that waited for them: lock in with the kick (Basic), the pocket and linear grooves (Advanced)
+  - [ ] Recorded drum samples: supported through `NEXT_PUBLIC_DRUM_SAMPLES_URL` (synth drums until then)
 
 ### Bass guitar and tuner (owner request, December 2026)
 Bass is a full third instrument (Guitar / Piano / Bass toggle) with its own syllabus in `docs/BASS.md`. The tuner is free, needs no sign-in, and is the first feature to use the microphone; the owner approved building it before launch.
@@ -269,9 +271,9 @@ Bass is a full third instrument (Guitar / Piano / Bass toggle) with its own syll
 - [x] Fretboard draws 4 or 5 strings; keyboard extends to E1 (B0) beside the bass; three-way instrument toggle
 - [ ] Bass sound: bass parts (bass tabs, taps and playback on a bass neck) have their own voice, a synth bass until `NEXT_PUBLIC_BASS_SAMPLES_URL` points at hosted recorded samples; tick once real samples are live
 - [x] Bass versions of the instrument-specific theory sections (1.3, 3.6, 4.2): position fingerings marked OWNER REVIEW
-- [x] Bass tracks Basic: B1 groove, B2 bass lines, B3 technique (technique and hand passages marked OWNER REVIEW; kick-drum lesson and pick path wait for drum audio and owner input)
+- [x] Bass tracks Basic: B1 groove, B2 bass lines, B3 technique (technique and hand passages marked OWNER REVIEW; the pick path waits for owner input)
 - [x] Bass tracks Intermediate (hand passages marked OWNER REVIEW; reggae and Motown-style studies still to come)
-- [x] Bass tracks Advanced (all of B3 marked OWNER REVIEW; pocket and linear-groove lessons wait for drum audio and finer timing)
+- [x] Bass tracks Advanced (all of B3 marked OWNER REVIEW; the pocket lesson's feel and 30 ms offset too)
 - [x] Tuner: pitch detection in `src/core` (pure, tested with synthetic tones), public `/tuner` page for guitar and bass (standard and common alternate tunings), microphone only after a tap, nothing recorded or uploaded
 
 ### Phase 7 — Android and iOS

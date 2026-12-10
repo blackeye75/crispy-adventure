@@ -1,12 +1,16 @@
 // Bass track B1, Groove and timing, Advanced stage (docs/BASS.md).
-// Not here yet: playing behind, on and ahead of the beat (the pocket) and linear grooves with the drummer. Both need
-// a drum sound and timing finer than a sixteenth note, which the audio engine does not have.
+// OWNER REVIEW: the pocket lesson's feel descriptions and its 30 ms offset (exaggerated so it can be heard).
 // These lessons still need their demo videos.
 import type { LessonInput } from "@/core/schemas/content";
-import { audio, backing, bassTab, bassTabSound, choice, ear, text } from "../helpers";
+import { audio, backing, bassTab, bassTabSound, choice, ear, text, withDrums, bassPart } from "../helpers";
 
 const base = { moduleSlug: "bass-groove-advanced", track: "bass-groove", strand: "bass", stage: "advanced", isFree: false, version: 1, minutes: 7 } as const;
 const times = (n: number, part: string) => Array(n).fill(part).join(" ");
+/** The rock beat's kick as a bass line on E: 1, 3 and the "and" of 3. */
+const LOCK = "4:0/h 4:0/8 4:0/8 r/q";
+/** The funk beat's kick (1, & of 2, & of 3, e of 4) doubled on E, and the linear line that fills its gaps. */
+const DOUBLED = "4:0/8 r/8 r/8 4:0/8 r/8 4:0/8 r/16 4:0/16 r/8";
+const LINEAR = "r/8 4:0/8 2:2/8 r/8 4:0/8 r/8 4:0/16 r/16 2:2/8";
 const C = "C4 E4 G4";
 const G = "G3 B3 D4";
 const AM = "A3 C4 E4";
@@ -204,9 +208,73 @@ Below, one groove grows through the first four steps. Then it is your turn.`)] }
   },
   {
     ...base,
+    slug: "the-pocket",
+    title: "The pocket: ahead, on and behind the beat",
+    order: 6,
+    concepts: ["pocket"],
+    needs: ["lock-in-with-the-kick", "rhythmic-displacement"],
+    steps: [
+      { kind: "understand", blocks: [text(`Two bass players can play the same notes, in time, and still feel different. The difference is a few thousandths of a second: **where each note sits against the drums**.
+
+- **On the beat.** Each note starts with the kick and snare. Solid and neutral.
+- **Behind the beat.** Each note a hair late. The groove feels relaxed, heavy, laid back.
+- **Ahead of the beat.** Each note a hair early. The groove feels urgent; it pushes forward.
+
+Choosing one of these and staying there, bar after bar, is called **playing in the pocket**. The one thing that never works is wandering between them.
+
+The play-alongs here move the bass about **30 milliseconds** (thousandths of a second) against the drums. Players often use less; it is a little exaggerated so you can hear it. Listen to the same line three ways.`)] },
+      { kind: "listen", blocks: [
+        audio("The line alone, with a click on every beat.", bassTabSound(`${LOCK} | ${LOCK}`, 84)),
+        withDrums("On the beat.", bassPart(`${LOCK} | ${LOCK}`, 84), "rock", 84, "on"),
+        withDrums("Behind the beat: the same line, laid back.", bassPart(`${LOCK} | ${LOCK}`, 84), "rock", 84, "behind"),
+        withDrums("Ahead of the beat: the same line, pushing.", bassPart(`${LOCK} | ${LOCK}`, 84), "rock", 84, "ahead"),
+      ] },
+      { kind: "learn", blocks: [
+        bassTab(`${LOCK} | ${LOCK}`, "The line from the kick-drum lesson. Play it three times: on, behind, then ahead. Keep the tempo the same; only where you sit changes.", 84),
+      ] },
+      { kind: "practice", blocks: [
+        choice("A groove that feels relaxed and heavy is usually played…", ["Behind the beat", "Ahead of the beat", "Faster"], 0, "A hair late feels laid back."),
+        choice("A groove that feels urgent and pushing is usually played…", ["Ahead of the beat", "Behind the beat", "Louder"], 0, "A hair early drives the band forward."),
+        choice("What breaks the pocket?", ["Moving between ahead, on and behind from bar to bar", "Choosing to play behind the beat", "Resting on beat 4"], 0, "Any of the three works if it stays the same."),
+        withDrums("Play with the laid-back version: sit just after each kick, the same amount every time.", bassPart(`${LOCK} | ${LOCK} | ${LOCK} | ${LOCK}`, 80), "rock", 80, "behind"),
+        withDrums("Now push: sit just before each kick.", bassPart(`${LOCK} | ${LOCK} | ${LOCK} | ${LOCK}`, 80), "rock", 80, "ahead"),
+      ] },
+    ],
+  },
+  {
+    ...base,
+    slug: "linear-grooves",
+    title: "Linear grooves: the bass and the kick take turns",
+    order: 7,
+    concepts: ["linear-groove"],
+    needs: ["lock-in-with-the-kick"],
+    steps: [
+      { kind: "understand", blocks: [text(`So far the bass has doubled the kick: you play when it plays. A **linear groove** does the opposite. The bass plays **in the gaps** between the kick hits, so the two never sound at the same moment. Together they make one busy, interlocking line, and neither crowds the other. You hear it a lot in funk.
+
+Count sixteenth notes: **1 e & a, 2 e & a…** In this funk beat the kick plays on **1**, the **"&" of 2**, the **"&" of 3** and the **"e" of 4**.
+
+The bass takes the spaces: the **"&" of 1**, **2**, **3**, **4** and the **"&" of 4**. Write both parts on one grid and no note lines up.`)] },
+      { kind: "listen", blocks: [
+        audio("The linear bass line alone, with a click.", bassTabSound(`${LINEAR} | ${LINEAR}`, 80)),
+        withDrums("The funk beat on its own. Find the kick.", bassPart("r/w", 80), "funk", 80),
+        withDrums("Doubling: the bass plays with every kick.", bassPart(`${DOUBLED} | ${DOUBLED}`, 80), "funk", 80),
+        withDrums("Linear: the bass plays only in the gaps.", bassPart(`${LINEAR} | ${LINEAR}`, 80), "funk", 80),
+      ] },
+      { kind: "learn", blocks: [
+        bassTab(`${LINEAR} | ${LINEAR}`, "E and its octave (string 2, fret 2) in the gaps between the kicks. Every rest is a kick.", 70),
+      ] },
+      { kind: "practice", blocks: [
+        choice("In a linear groove, the bass and the kick…", ["Never play at the same moment", "Always play together", "Play the same rhythm an octave apart"], 0, "Each fills the other's gaps."),
+        choice("Here the kick plays on the \"&\" of 2. What does the bass do there?", ["Rests", "Plays its loudest note", "Plays with it"], 0, "A rest in the bass line is a kick."),
+        withDrums("Play the linear groove with the drums. Feel each rest as the kick's turn.", bassPart(`${LINEAR} | ${LINEAR} | ${LINEAR} | ${LINEAR}`, 72), "funk", 72),
+      ] },
+    ],
+  },
+  {
+    ...base,
     slug: "meter-change-study",
     title: "Study: a groove that changes meter",
-    order: 6,
+    order: 8,
     minutes: 8,
     concepts: ["meter-change-study"],
     needs: ["writing-your-own-groove"],

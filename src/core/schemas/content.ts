@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { GROOVE_IDS } from "../instruments/band";
 import type { PlaybackStep } from "../instruments/resolveCanvas";
 import { midi } from "../theory/notes";
 import { CHORD_IDS } from "../theory/chords";
@@ -190,7 +191,11 @@ export const blockSchema = z.discriminatedUnion("type", [
     canvas: lessonCanvas.optional(),
     /** A backing track: the chord name of each four-beat bar of the sound, shown and lit as it plays. */
     bars: z.array(z.string().min(1)).min(1).max(16).optional(),
-  }),
+    /** A drum groove from the jam room under the part (rock, pop, trap, reggae, funk, blues, six-eight). */
+    drums: z.enum(GROOVE_IDS).optional(),
+    /** With drums: where the part sits against them. "behind" is a little late (laid back), "ahead" a little early. */
+    feel: z.enum(["ahead", "on", "behind"]).optional(),
+  }).refine((b) => !b.feel || b.drums, { message: "A feel needs drums to be heard against", path: ["feel"] }),
 ]);
 export type Block = z.infer<typeof blockSchema>;
 export type BlockOf<T extends Block["type"]> = Extract<Block, { type: T }>;
