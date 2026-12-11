@@ -160,7 +160,7 @@ type Band = Record<Exclude<BandPart, "bass" | "chords"> | "808", Hit>;
 const DRUM_FILES = ["kick", "snare", "clap", "hat", "open", "tom"] as const;
 const ALL_DRUMS: ReadonlySet<BandPart> = new Set(DRUM_FILES);
 
-/** Drums (synth, or samples from NEXT_PUBLIC_DRUM_SAMPLES_URL) and the 808, made the first time the jam band plays. */
+/** Drums (recorded samples, synth if they fail to load) and the 808, made the first time the jam band plays. */
 function loadBand(): Promise<Band> {
   return (bandLoading ??= load().then(async ({ Tone }): Promise<Band> => {
     const out = new Tone.Gain(0.9).toDestination();
@@ -170,19 +170,24 @@ function loadBand(): Promise<Band> {
     const eightHit: Hit = (d, t, v, m = 36) => eight.triggerAttackRelease(hz(m), d, t, v);
 
     // Recorded drums: kick.mp3, snare.mp3, clap.mp3, hat.mp3, open.mp3 and tom.mp3 in one folder.
-    const baseUrl = process.env.NEXT_PUBLIC_DRUM_SAMPLES_URL;
-    if (baseUrl) {
+    // Default: FreePats synthesizer percussion (CC0), public/samples/drums.
+    const baseUrl = process.env.NEXT_PUBLIC_DRUM_SAMPLES_URL || "/samples/drums/";
+    {
       const players = await new Promise<InstanceType<Tone["Players"]> | undefined>((resolve) => {
         const p: InstanceType<Tone["Players"]> = new Tone.Players({ urls: Object.fromEntries(DRUM_FILES.map((d) => [d, `${d}.mp3`])), baseUrl, onload: () => resolve(p), onerror: () => resolve(undefined) }).connect(out);
       });
-      // shortcut: samples play at one loudness (accents are not louder); use a Sampler per drum if accents matter
       if (players) {
-        const sample = (d: (typeof DRUM_FILES)[number]): Hit => (_d, t) => void players.player(d).start(t);
+        // Velocity sets the drum's volume at the hit, so accents stay louder.
+        const sample = (d: (typeof DRUM_FILES)[number]): Hit => (_d, t, v = 1) => {
+          const p = players.player(d);
+          p.volume.setValueAtTime(Tone.gainToDb(v), t);
+          p.start(t);
+        };
         return { kick: sample("kick"), snare: sample("snare"), clap: sample("clap"), hat: sample("hat"), open: sample("open"), tom: sample("tom"), "808": eightHit };
       }
     }
 
-    // shortcut: synth drums until recorded samples are hosted (NEXT_PUBLIC_DRUM_SAMPLES_URL)
+    // Synth drums: used when the samples cannot load.
     const kick = new Tone.MembraneSynth({ pitchDecay: 0.04, octaves: 6, envelope: { attack: 0.001, decay: 0.35, sustain: 0, release: 0.1 }, volume: -4 }).connect(out);
     const tom = new Tone.MembraneSynth({ pitchDecay: 0.08, octaves: 2, envelope: { attack: 0.001, decay: 0.3, sustain: 0, release: 0.1 }, volume: -8 }).connect(out);
     const snare = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.16, sustain: 0 }, volume: -14 }).connect(new Tone.Filter(1800, "highpass").connect(out));

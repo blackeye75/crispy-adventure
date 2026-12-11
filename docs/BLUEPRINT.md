@@ -256,12 +256,12 @@ Tick tasks as they complete. Each phase ends in something you can use.
 - [ ] Indian note names (Sa Re Ga) and Hindi language option
   - [x] Sa Re Ga and Do Re Mi on the instruments: a canvas label option and an account preference (the Hindi language option is still open)
 - [x] Ear trainer in the practice room: intervals, chords and scales
-- [ ] Jam room and drums (owner request, December 2026); tick once recorded drum samples are live
-  - [x] `/practice/jam`: seven grooves (rock, pop, trap 808, reggae one-drop, funk, blues shuffle, 6/8 ballad) with synth drums, a bass line on 808 or bass guitar and chords, looping a progression in any key; the instrument shows the scale to improvise with and lights the tones of the chord playing now; parts can be muted; "Hide chord names" for ear practice
+- [x] Jam room and drums (owner request, December 2026)
+  - [x] `/practice/jam`: seven grooves (rock, pop, trap 808, reggae one-drop, funk, blues shuffle, 6/8 ballad) with drums, a bass line on 808 or bass guitar and chords, looping a progression in any key; the instrument shows the scale to improvise with and lights the tones of the chord playing now; parts can be muted; "Hide chord names" for ear practice
   - [x] Arrangement: a drum fill on the last bar, a count-in, short progressions repeat to four bars, build your own progression bar by bar (up to 16)
   - [x] Improvising: five-fret positions on guitar and bass, starting at each scale note on the lowest string
   - [x] Drums under lesson play-alongs (`drums` and `feel` on the `play-along` block), and the bass lessons that waited for them: lock in with the kick (Basic), the pocket and linear grooves (Advanced)
-  - [ ] Recorded drum samples: supported through `NEXT_PUBLIC_DRUM_SAMPLES_URL` (synth drums until then)
+  - [x] Recorded drum samples: FreePats synthesizer percussion (CC0) in `public/samples/drums`, swappable through `NEXT_PUBLIC_DRUM_SAMPLES_URL`; synth drums if they fail to load. An acoustic CC0 kit (Karoryfer Big Rusty Drums) can replace it later
 
 ### Bass guitar and tuner (owner request, December 2026)
 Bass is a full third instrument (Guitar / Piano / Bass toggle) with its own syllabus in `docs/BASS.md`. The tuner is free, needs no sign-in, and is the first feature to use the microphone; the owner approved building it before launch.
