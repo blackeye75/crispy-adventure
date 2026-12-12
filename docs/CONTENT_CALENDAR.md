@@ -24,8 +24,8 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 
 ### Melody and lead patterns
 
-12. [ ] **Groups of three:** play the scale as 1-2-3, 2-3-4, 3-4-5… and it sounds like a shred lick.
-13. [ ] **Add a second voice:** play a melody, then add the scale note a third above each note. It sounds like two singers.
+12. [x] **Groups of three:** play the scale as 1-2-3, 2-3-4, 3-4-5… and it sounds like a shred lick. *(Reel 40, Pattern #10)*
+13. [x] **Add a second voice:** play a melody, then add the scale note a third above each note. It sounds like two singers. *(Reel 39, Pattern #9)*
 14. [ ] **The jazz slide-in:** hit the note one fret below the target first, then slide up into it.
 15. [x] **The pretty arpeggio:** play notes 1–5–8–10 of any chord, i.e. root, fifth, octave and the 3rd an octave up. It's beautiful on any chord. Twist: lower the 10th by a half step for the minor version. *Reel 38, Pattern #8 (bright pop with the reference-clip motion); comment question: which note makes it pretty? (the 10th).*
 

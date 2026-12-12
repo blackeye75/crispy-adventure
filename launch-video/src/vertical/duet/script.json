@@ -1,0 +1,9 @@
+[
+  {"id": "hook", "say": ["One melody.", "Add one note to each, and it sounds like two singers.", "Name the song before I do!"], "hi": ["two", "singers", "song"], "show": "One melody. Add one note to each: *two singers*. Name the song 👇"},
+  {"id": "alone", "say": "Here's the melody alone.", "hi": ["alone"], "show": "Here's the melody *alone*."},
+  {"id": "teach", "say": ["Now, for every note,", "skip one white key,", "and play the next one too."], "hi": ["skip", "one", "too"], "show": "For every note, *skip one white key* and play the next one too."},
+  {"id": "guitar", "say": ["On guitar,", "put the second voice on the next thinner string."], "hi": ["second", "voice", "thinner"], "show": "On guitar: the second voice goes on the *next thinner string*."},
+  {"id": "twist", "say": ["Now the twist:", "skip one more key,", "and two singers become a choir."], "hi": ["one", "more", "choir"], "show": "The twist: skip *one more* key and it becomes a *choir*."},
+  {"id": "song", "say": ["And the song?", "Ode to Joy!"], "hi": ["Ode", "to", "Joy"], "show": "The song: *Ode to Joy*, Beethoven, 1824."},
+  {"id": "why", "say": ["Here's why it works.", "Notes a third apart blend sweetly,", "and staying on the white keys keeps both voices in the same key."], "hi": ["third", "apart", "same", "key"], "show": "A *third* apart, notes blend. White keys keep both voices in the *same key*."}
+]

@@ -267,3 +267,46 @@ Twist: lower the top note one key and C turns into C minor.
 **Pin this comment**
 
 Which note makes it pretty: the 1, 5, 8 or 10? 🤔 Answer at the end of the reel. Comment your guess first 👇
+
+## Reel 39 · Pattern #9: two singers (harmony in thirds)
+
+**Caption**
+
+1 melody → 2 singers 🎹🎸 Did you name the song before the reveal? Comment it 👇
+
+The trick: for every melody note, skip one white key and play the next one too. That's a third above, and it blends like a second singer.
+On guitar: the second voice goes on the next thinner string.
+Twist: skip one more key and two singers become a choir (full triads).
+
+The tune is Ode to Joy (Beethoven, 1824).
+🔖 Save this to try on any melody, and follow @fret.key for Pattern #10.
+
+**Hashtags**
+
+#pianotutorial #easypiano #harmony #odetojoy #learnpiano #guitarlesson #musictheory #beginnerpiano #pianotips #fretkey
+
+**Pin this comment**
+
+Name the song before I do 🎶 Comment your answer, then tell me: two singers or the choir? 👇
+
+## Reel 40 · Pattern #10: groups of three
+
+**Caption**
+
+Sounds hard? It's just groups of 3 🎹🎸 How many notes was the opening run? Guess before the answer 👇
+
+1 2 3, then 2 3 4, then 3 4 5… up the C major scale and back down.
+Start slow, count it out loud, then speed it up.
+On guitar: walk it up one string, three notes at a time.
+Twist: same white keys, start on A, and it turns dark (A minor).
+
+Why it works: each group is the same tiny pattern moved up one step. That's called a sequence, and your ear loves a pattern it can follow.
+🔖 Save this for practice, and follow @fret.key for Pattern #11.
+
+**Hashtags**
+
+#pianotutorial #pianoexercise #scales #learnpiano #guitarlesson #shred #musictheory #practicetips #beginnerpiano #fretkey
+
+**Pin this comment**
+
+How many notes in the opening run? 🤔 Comment your number, the answer is at the end 👇

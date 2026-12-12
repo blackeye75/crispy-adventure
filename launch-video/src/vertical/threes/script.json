@@ -1,0 +1,88 @@
+[
+ {
+  "id": "hook",
+  "say": [
+   "Sounds hard?",
+   "It's just groups of three.",
+   "How many notes was that? Comment your guess!"
+  ],
+  "hi": [
+   "three",
+   "how",
+   "many"
+  ],
+  "show": "Sounds hard? It's just *groups of three*. How many notes? Comment 👇"
+ },
+ {
+  "id": "teach",
+  "say": [
+   "One, two, three.",
+   "Two, three, four.",
+   "Three, four, five."
+  ],
+  "hi": [
+   "Two,",
+   "Three,"
+  ],
+  "show": "1 2 3, then *2 3 4*, then *3 4 5*…"
+ },
+ {
+  "id": "fast",
+  "say": "Now speed it up.",
+  "hi": [
+   "speed"
+  ],
+  "show": "Now *speed it up*."
+ },
+ {
+  "id": "guitar",
+  "say": [
+   "On guitar,",
+   "walk it up one string, three notes at a time."
+  ],
+  "hi": [
+   "one",
+   "string",
+   "three"
+  ],
+  "show": "On guitar: up *one string*, three notes at a time."
+ },
+ {
+  "id": "twist",
+  "say": [
+   "Now the twist:",
+   "same keys, but start on A,",
+   "and it turns dark."
+  ],
+  "hi": [
+   "A",
+   "dark"
+  ],
+  "show": "The twist: same keys, start on *A*, and it turns *dark*."
+ },
+ {
+  "id": "answer",
+  "say": [
+   "How many notes?",
+   "Forty-eight."
+  ],
+  "hi": [
+   "Forty-eight."
+  ],
+  "show": "How many notes? *48.*"
+ },
+ {
+  "id": "why",
+  "say": [
+   "Here's why it works.",
+   "Each group is the same tiny pattern, moved up one step.",
+   "Your ear loves a pattern it can follow."
+  ],
+  "hi": [
+   "same",
+   "pattern",
+   "follow."
+  ],
+  "show": "Each group is the *same pattern*, one step higher. Your ear loves a pattern it can *follow*."
+ }
+]

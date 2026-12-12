@@ -89,6 +89,9 @@ npx remotion render ReelSargam out/fretkey-reel-36-sa-re-ga-three-names-vertical
 # Reference-clip motion (hard cuts on the beat, slot rolls with motion blur, mono labels, circle wipes, blueprint callouts, karaoke caption, Follow → Following): shared pieces in src/vertical/motion.tsx
 npx remotion render ReelFeelings out/fretkey-reel-37-name-the-feeling-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Name the feeling #1 (editorial paper/ink/orange); bed: node scripts/make-arrangement-music.mjs src/vertical/feelings/arrangement.json public/vertical/feelings
 npx remotion render ReelArpeggio out/fretkey-reel-38-pretty-arpeggio-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Pattern #8, the pretty arpeggio 1 5 8 10 (bright pop); audio: node scripts/make-arrangement-music.mjs src/vertical/arpeggio/arrangement.json public/vertical/arpeggio
+# Pro kit (camera moves with motion blur, 3D piano with falling notes, slams with RGB split, shutters, glitch cuts, parallax shapes, sound-reactive EQ, sticker captions): src/vertical/pro.tsx. Loudness for audio-reactive visuals: node scripts/make-envelope.mjs public/vertical/<reel> src/vertical/<reel>/env.json
+npx remotion render ReelDuet out/fretkey-reel-39-two-singers-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Pattern #9, two singers (harmony in thirds, Ode to Joy); audio: node scripts/make-arrangement-music.mjs src/vertical/duet/arrangement.json public/vertical/duet
+npx remotion render ReelThrees out/fretkey-reel-40-groups-of-three-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Pattern #10, groups of three (sequence); audio: node scripts/make-arrangement-music.mjs src/vertical/threes/arrangement.json public/vertical/threes
 npx remotion render ReelFourChords out/fretkey-reel-6-four-chords-vertical.mp4 --codec=h264 --crf=18   # moderate
 ```
 
