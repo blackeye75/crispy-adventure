@@ -378,3 +378,27 @@ Drums keep the time, bass and chords set the mood, and the melody is what you re
 **Pin this comment**
 
 Which layer gave you chills? Comment its number (1–6) 👇
+
+---
+
+## Reel 36 v2 · One scale, three names (remake)
+
+**Caption**
+
+Sa Re Ga, Do Re Mi, or C D E? Which did you learn first? Comment 👇
+
+Same 8 notes, three names:
+🇮🇳 Sa Re Ga Ma Pa Dha Ni Sa
+🎵 Do Re Mi Fa Sol La Ti Do
+🎹 C D E F G A B C
+
+The twist: start on D. Sa and Do move with you (they name the steps). The letters change to D E F♯ G A B C♯ D (they name the keys).
+🔖 Save this, and follow @fret.key for more.
+
+**Hashtags**
+
+#sargam #sarega #doremi #musictheory #learnpiano #pianotutorial #indianclassicalmusic #beginnerpiano #pianolesson #fretkey
+
+**Pin this comment**
+
+Sa Re Ga, Do Re Mi or C D E: which did you learn first? 👇

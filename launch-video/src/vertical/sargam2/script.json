@@ -1,0 +1,9 @@
+[
+  {"id": "hook", "voice": "af_aoede", "say": ["One scale, three names.", "Which did you learn first? Comment!", "And stay for the twist."], "hi": ["three", "names", "first", "twist"]},
+  {"id": "sargam", "voice": "hf_alpha", "lang": "hi", "speed": 1.1, "items": ["सा।", "रे।", "गा।", "मा।", "पा।", "धा।", "नी।", "सा।"], "beat": 0.72, "caption": ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni", "Sa"]},
+  {"id": "solfege", "voice": "af_aoede", "speed": 0.95, "items": ["Doh.", "Ray.", "Mee.", "Fah.", "Sole.", "Lah.", "Tee.", "Doh."], "beat": 0.72, "caption": ["Do", "Re", "Mi", "Fa", "Sol", "La", "Ti", "Do"]},
+  {"id": "letters", "voice": "af_aoede", "speed": 0.95, "items": ["C.", "D.", "E.", "F.", "G.", "A.", "B.", "C."], "beat": 0.72, "caption": ["C", "D", "E", "F", "G", "A", "B", "C"]},
+  {"id": "twist", "voice": "af_aoede", "say": "Now, start on D.", "hi": ["D."]},
+  {"id": "move", "voice": "af_aoede", "say": ["Saa and Doh move with you.", "The letters change."], "hi": ["move", "change."]},
+  {"id": "why", "voice": "af_aoede", "say": ["Here's why it works.", "Saa Ray Gaa, and Doh Ray Mee, name the steps.", "C D E names the keys."], "hi": ["steps.", "keys."]}
+]

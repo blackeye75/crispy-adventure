@@ -9,6 +9,8 @@ A line's words go in one of three forms:
 - "say": ["One.", "Two, then"]  spoken part by part and joined with a pause that suits each part's last mark,
                                 so the timing of every part is known exactly.
 - "items": ["C.", "E."], "beat"  a list, one item per beat; the beat stretches if a word would run into the next.
+A line may also set "voice", "lang" and "speed" (for example Hindi sargam in Devanagari: "voice": "hf_alpha", "lang": "hi").
+Single syllables come out hissy from some voices (af_heart): measure, and prefer af_aoede or a native voice (REEL-VIRAL.md §8).
 """
 import json, sys, wave
 from pathlib import Path
@@ -29,8 +31,8 @@ def trim(samples, rate, keep=0.05):
     if not len(loud): return samples
     return samples[max(0, loud[0] - int(keep * rate)): min(len(samples), loud[-1] + int(keep * 2 * rate))]
 
-def speak(text):
-    samples, rate = kokoro.create(text, voice=VOICE, speed=SPEED, lang="en-us")
+def speak(text, voice=VOICE, lang="en-us", speed=SPEED):
+    samples, rate = kokoro.create(text, voice=voice, speed=speed, lang=lang)
     return trim(np.asarray(samples, dtype=np.float32), rate), rate
 
 def place(clips, starts, rate):
@@ -43,7 +45,7 @@ def place(clips, starts, rate):
 timing = []
 for n, line in enumerate(lines, 1):
     parts = line["items"] if "items" in line else line["say"] if isinstance(line["say"], list) else [line["say"]]
-    spoken = [speak(p) for p in parts]
+    spoken = [speak(p, line.get("voice", VOICE), line.get("lang", "en-us"), line.get("speed", SPEED)) for p in parts]
     rate = spoken[0][1]
     clips = [c for c, _ in spoken]
     if "items" in line:

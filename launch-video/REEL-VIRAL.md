@@ -44,6 +44,8 @@ The rule above all others: **the first 3 seconds decide reach.** If people skip 
    - **a much stronger hook**: sound, editing and motion, plus saying what the video is about and what the viewer
      gains by watching to the end
 6. Reel 41 is reel 40 remade with every rule in this file. Use it as the reference build.
+7. Reel 36: the Sa Re Ga voice sounded fizzy and the single notes were unclear. Remade as reel 36 v2 with a Hindi
+   voice for sargam and `af_aoede` for the rest (see §8).
 
 ---
 
@@ -462,8 +464,15 @@ polish (easing, motion blur, sound effects) → review → render.
 - If a render comes out quiet, measure it, then add the difference as plain gain, without re-encoding the video:
   `ffmpeg -i in.mp4 -c:v copy -af "volume=<dB>dB,alimiter=limit=0.89:level=disabled" -c:a aac -b:a 320k out.mp4`.
   Don't use one-pass `loudnorm`: on reel 42 it moved −13.6 LUFS to −14.7. Measure again afterwards.
-- Voice: Kokoro `af_heart` (`scripts/make-reel-voice.py`). Split lines into parts so each part's onset is known and
-  the picture can land on the words.
+- Voice: Kokoro via `scripts/make-reel-voice.py`. Split lines into parts so each part's onset is known and the
+  picture can land on the words. Each line in `script.json` may set its own `voice`, `lang` and `speed`.
+  - **Single syllables sound fizzy in `af_heart`** (reel 36: "Saa." "Ray." had about 10 dB more hiss than the other
+    voices). Use `af_aoede` for English narration and for Do Re Mi / C D E.
+  - **Sargam in a native voice:** `hf_alpha`, `lang: "hi"`, Devanagari text (सा। रे। गा। …), speed 1.1 so the beat
+    matches the English rows (about 0.75 s a note).
+  - Hiss check: in vowel frames (over 70% of energy below 1 kHz), energy above 6 kHz relative to energy below 1 kHz.
+    Aim for −33 dB or lower; `af_heart` syllables measured −23 to −25 dB.
+  - Kokoro runs a comma-separated list of syllables together; give each syllable its own item instead.
 - Music: original arrangements (`scripts/make-arrangement-music.mjs`) and public-domain tunes only.
 
 ---
@@ -556,4 +565,5 @@ npx remotion still Cover<Id> ../brand/<cover>.png
 | 40 | Pattern #10, groups of three | Pop + pro kit | Background changed every scene; cropped tracking keyboard; random shapes |
 | Sync #1 | Ode to Joy, drop by drop | Pop + beat-sync kit | One ball lands on every note; ×2 tempo halfway; a 3-ball chord as the payoff. No voice. |
 | 42 · Sync #2 | Six layers, one song | Pop + beat-sync kit + hits file | Full mix first, strip-down to zero, one layer per bar, each layer mapped to its pro movement (kick → punch, snare → shape turn, hi-hat → ticks, bass → size, chords → blob morph, melody → height); drum-machine grid shows the beat markers; drop resolves the phrase. |
+| 36 v2 | Sa Re Ga = Do Re Mi = C D E, remade | Pop + pro kit + this playbook | Clear voices per row (Hindi `hf_alpha` for sargam, `af_aoede` for the rest); one 3-row name table over one piano; twist: Sa slides to D and the letters flip to D E F♯ G A B C♯ D. Original reel 36 kept. |
 | 41 | Pattern #10 remade | Pop + pro kit + this playbook | Poster frame 0; "play it in 30 s" promise; roadmap → chapter bar; one anchored keyboard; strict grid; 2 backgrounds + 1 flood. **Reference build.** |

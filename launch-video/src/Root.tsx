@@ -48,6 +48,7 @@ import { NAME_MELODY_FRAMES, NameMelodyCover, NameMelodyReel } from "./vertical/
 import { HIGHER_LOWER_FRAMES, HigherLowerCover, HigherLowerReel } from "./vertical/higher-lower/HigherLowerReel";
 import { THREE_CHORDS_FRAMES, ThreeChordsCover, ThreeChordsReel } from "./vertical/three-chords/ThreeChordsReel";
 import { SARGAM_FRAMES, SargamCover, SargamReel } from "./vertical/sargam/SargamReel";
+import { SARGAM2_FRAMES, Sargam2Cover, Sargam2Reel } from "./vertical/sargam2/Sargam2Reel";
 import { FEELINGS_FRAMES, FeelingsCover, FeelingsReel } from "./vertical/feelings/FeelingsReel";
 import { ARPEGGIO_FRAMES, ArpeggioCover, ArpeggioReel } from "./vertical/arpeggio/ArpeggioReel";
 import { DUET_FRAMES, DuetCover, DuetReel } from "./vertical/duet/DuetReel";
@@ -106,6 +107,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ReelHigherLower" component={HigherLowerReel} durationInFrames={HIGHER_LOWER_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelThreeChords" component={ThreeChordsReel} durationInFrames={THREE_CHORDS_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelSargam" component={SargamReel} durationInFrames={SARGAM_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelSargam2" component={Sargam2Reel} durationInFrames={SARGAM2_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelFeelings" component={FeelingsReel} durationInFrames={FEELINGS_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelArpeggio" component={ArpeggioReel} durationInFrames={ARPEGGIO_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelDuet" component={DuetReel} durationInFrames={DUET_FRAMES} width={1080} height={1920} fps={FPS} />
@@ -149,6 +151,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CoverHigherLower" component={HigherLowerCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverThreeChords" component={ThreeChordsCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverSargam" component={SargamCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverSargam2" component={Sargam2Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverFeelings" component={FeelingsCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverArpeggio" component={ArpeggioCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverDuet" component={DuetCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
