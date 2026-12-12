@@ -53,6 +53,7 @@ import { ARPEGGIO_FRAMES, ArpeggioCover, ArpeggioReel } from "./vertical/arpeggi
 import { DUET_FRAMES, DuetCover, DuetReel } from "./vertical/duet/DuetReel";
 import { THREES_FRAMES, ThreesCover, ThreesReel } from "./vertical/threes/ThreesReel";
 import { THREES41_FRAMES, Threes41Cover, Threes41Reel } from "./vertical/threes41/Threes41Reel";
+import { SYNC1_FRAMES, Sync1Cover, Sync1Reel } from "./vertical/sync1/Sync1Reel";
 import { PROMO2_FRAMES, Promo2Cover, PromoReel as Promo2Reel } from "./vertical/promo2/PromoReel";
 import { CoverBarre, CoverBittersweet, CoverChordQuiz, CoverEarTest, CoverPentatonic, CoverSus, CoverFourChords, CoverHomeChord, CoverMajorMinor, CoverPowerChord, CoverTwelve } from "./vertical/Covers";
 import { FPS } from "./theme";
@@ -109,6 +110,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ReelDuet" component={DuetReel} durationInFrames={DUET_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelThrees" component={ThreesReel} durationInFrames={THREES_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelThrees41" component={Threes41Reel} durationInFrames={THREES41_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelSync1" component={Sync1Reel} durationInFrames={SYNC1_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelMajorMinor" component={MajorMinorReel} durationInFrames={MAJOR_MINOR_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelFourChords" component={FourChordsReel} durationInFrames={FOUR_CHORDS_FRAMES} width={1080} height={1920} fps={FPS} />
     {/* Covers for the 9:16 lesson reels. */}
@@ -150,6 +152,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CoverDuet" component={DuetCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverThrees" component={ThreesCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverThrees41" component={Threes41Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverSync1" component={Sync1Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverFourChords" component={CoverFourChords} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     {/* Story posters: stills, 1080 × 1920. */}
     <Composition id="PosterUsp" component={PosterUsp} durationInFrames={1} width={1080} height={1920} fps={FPS} />

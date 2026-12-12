@@ -299,6 +299,66 @@ The canvas is 1080×1920, with 80 px gutters on each side, so content is **920 p
 
 ---
 
+## 7b. Beat sync: motion driven by the music (`src/vertical/sync.tsx`)
+
+This is how top motion designers make a video feel *locked* to its music, and how we do the same in code.
+
+**The pro method**
+
+1. The music comes first.
+2. Mark every beat.
+3. Give each sound one kind of movement:
+
+   | Sound | Movement |
+   |---|---|
+   | Kick | Drop, impact |
+   | Snare | Cut, flash |
+   | Hi-hat | Ticks |
+   | Bass | Size pulse |
+   | Melody | Height |
+   | Tempo | Speed |
+
+4. Start each movement before the beat so it lands exactly on it.
+5. Shape it with squash, stretch and overshoot.
+6. Phrase it like the music: repeat each bar, change every 4–8 bars, and make the biggest change on the drop.
+
+**Our advantage: the notes are data**
+
+Our music comes from `arrangement.json`, so every note's exact frame is known. Pros mark beats by hand or drive
+motion from MIDI; we get perfect sync for free.
+
+**Kit pieces**
+
+| Piece | What it does |
+|---|---|
+| `hitsOf(parts, names)` | Every note of a segment as `{ at (frame), m, d, v }` |
+| `bounce(hits, t, x, floor)` | A ball that lands on every hit (see below) |
+| `arc(gap)` | Arc height under constant gravity, `g·gap²/8`, capped at 360 px |
+| `Ball` | The ball, with a highlight and a fading trail |
+| `Sparks` | Sparks on impact, sized by how hard the note is played |
+| `BeatRings` | A ring on every bar downbeat |
+| `pulse(f, hits)` | A 0–1 value on every hit, for zoom punches and glows |
+
+How `bounce` works:
+
+- The arc height comes from the gap to the next note, so faster music means faster, lower bounces.
+- It squashes on contact (harder for louder notes) and stretches while falling.
+- It falls in before the first note and settles after the last.
+
+**Check the sync:** the ball must be on the floor on every hit frame, and in the air between hits. Sync #1 was checked
+this way: 45 of 45 notes landed on their frames.
+
+**Format that works:** a "satisfying" piece where the first frame is already an impact, with a "Name the tune?" comment
+question. Show a tempo change halfway (×2), then land the payoff chord.
+
+**Ideas for Sync #2 and later**
+
+- Several balls, one per hand.
+- Chords as stacked drops.
+- The guitar neck as the floor.
+- Note heights mapped to pitch.
+- A drum-driven background: kick → zoom punch, snare → colour cut.
+
 ## 8. Sound
 
 - Sound on frame 0: the show-off take plus impact and sub.
@@ -403,4 +463,5 @@ npx remotion still Cover<Id> ../brand/<cover>.png
 | 38 | Pattern #8, the pretty arpeggio | Pop | |
 | 39 | Pattern #9, two singers | Pop + pro kit | 3D piano, camera, slams, shutter |
 | 40 | Pattern #10, groups of three | Pop + pro kit | Background changed every scene; cropped tracking keyboard; random shapes |
+| Sync #1 | Ode to Joy, drop by drop | Pop + beat-sync kit | One ball lands on every note; ×2 tempo halfway; a 3-ball chord as the payoff. No voice. |
 | 41 | Pattern #10 remade | Pop + pro kit + this playbook | Poster frame 0; "play it in 30 s" promise; roadmap → chapter bar; one anchored keyboard; strict grid; 2 backgrounds + 1 flood. **Reference build.** |

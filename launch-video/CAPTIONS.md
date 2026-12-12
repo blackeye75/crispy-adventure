@@ -335,3 +335,22 @@ The secret is groups of 3: 1 2 3, then 2 3 4, then 3 4 5… up the C major scale
 **Pin this comment**
 
 How many notes in the opening run? 🤔 Comment your number before the answer at the end 👇
+
+## Sync #1 · Ode to Joy, drop by drop
+
+**Caption**
+
+Every ball lands on a note 🎹 Name the tune before the end 👇
+
+One bounce per note: the ball's arc is set by the time to the next note, so when the tempo doubles, the bounces get faster and lower on their own.
+The tune is Ode to Joy (Beethoven, 1824). All white keys: C D E F G. Try it slowly first.
+
+🔖 Save this, and follow @fret.key for Sync #2.
+
+**Hashtags**
+
+#oddlysatisfying #pianotutorial #odetojoy #easypiano #learnpiano #motiongraphics #musicvisualization #beethoven #pianolesson #fretkey
+
+**Pin this comment**
+
+Did you name it before the end? 🎶 Comment the tune, then tell me: slow or ×2? 👇

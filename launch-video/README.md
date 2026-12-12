@@ -93,6 +93,8 @@ npx remotion render ReelArpeggio out/fretkey-reel-38-pretty-arpeggio-vertical.mp
 npx remotion render ReelDuet out/fretkey-reel-39-two-singers-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Pattern #9, two singers (harmony in thirds, Ode to Joy); audio: node scripts/make-arrangement-music.mjs src/vertical/duet/arrangement.json public/vertical/duet
 npx remotion render ReelThrees out/fretkey-reel-40-groups-of-three-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Pattern #10, groups of three (sequence); audio: node scripts/make-arrangement-music.mjs src/vertical/threes/arrangement.json public/vertical/threes
 npx remotion render ReelThrees41 out/fretkey-reel-41-groups-of-three-v2-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Pattern #10 remade with REEL-VIRAL.md (poster frame 0, 30 s promise, roadmap into the chapter bar, strict grid); reuses reel 40's music; voice: python3 scripts/make-reel-voice.py src/vertical/threes41 public/vertical/threes41 <kokoro dir>
+# Beat sync (motion from the arrangement's notes: bouncing ball, sparks, beat rings): src/vertical/sync.tsx
+npx remotion render ReelSync1 out/fretkey-sync-1-ode-to-joy-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Sync #1, Ode to Joy drop by drop (no voice); music: node scripts/make-arrangement-music.mjs src/vertical/sync1/arrangement.json public/vertical/sync1
 npx remotion render ReelFourChords out/fretkey-reel-6-four-chords-vertical.mp4 --codec=h264 --crf=18   # moderate
 ```
 
