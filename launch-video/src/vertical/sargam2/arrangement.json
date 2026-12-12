@@ -1,0 +1,16 @@
+{
+ "note": "Reel 36 v2 bed: 4/4 at 100 bpm (a beat is exactly 18 frames), bar lines on beats 1, 5, 9... Hook in C; each sung pass is two bars, C (Sa Re Ga Ma) then G (Pa Dha Ni Sa); the twist moves to D and A for the run in D; the why stays in D. Original.",
+ "bpm": 100, "beatsPerBar": 4, "downbeat": 1,
+ "chords": {"C": [36, 55, 60, 64], "G": [43, 55, 59, 62], "D": [38, 54, 57, 62], "A": [45, 57, 61, 64]},
+ "parts": {
+  "all": {"len": 68, "notes": [], "chords": [
+   [0, "C"], [5, "G"],
+   [9, "C"], [13, "G"], [17, "C"], [21, "G"], [25, "C"], [29, "G"],
+   [33, "D"], [37, "D"], [41, "A"],
+   [45, "D"], [49, "A"],
+   [53, "D"], [57, "G"], [61, "A"], [65, "D"]
+  ]}
+ },
+ "segments": {"song": ["all"]},
+ "beds": {}
+}

@@ -392,7 +392,7 @@ Same 8 notes, three names:
 🎵 Do Re Mi Fa Sol La Ti Do
 🎹 C D E F G A B C
 
-The twist: start on D. Sa and Do move with you (they name the steps). The letters change to D E F♯ G A B C♯ D (they name the keys).
+The twist: start on D and sing it again. Sa and Do move with you (they name the steps). The letters change to D E F♯ G A B C♯ D (they name the keys).
 🔖 Save this, and follow @fret.key for more.
 
 **Hashtags**

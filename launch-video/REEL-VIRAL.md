@@ -44,8 +44,9 @@ The rule above all others: **the first 3 seconds decide reach.** If people skip 
    - **a much stronger hook**: sound, editing and motion, plus saying what the video is about and what the viewer
      gains by watching to the end
 6. Reel 41 is reel 40 remade with every rule in this file. Use it as the reference build.
-7. Reel 36: the Sa Re Ga voice sounded fizzy and the single notes were unclear. Remade as reel 36 v2 with a Hindi
-   voice for sargam and `af_aoede` for the rest (see §8).
+7. Reel 36: the Sa Re Ga voice sounded fizzy and the single notes were unclear. A cleaner voice was not enough: the
+   owner said the names still sounded weird and out of sync with the music. Fixed by singing every name on its
+   piano note, on a 100 bpm beat grid, over a bed that changes key with the twist (see §8).
 
 ---
 
@@ -468,8 +469,15 @@ polish (easing, motion blur, sound effects) → review → render.
   picture can land on the words. Each line in `script.json` may set its own `voice`, `lang` and `speed`.
   - **Single syllables sound fizzy in `af_heart`** (reel 36: "Saa." "Ray." had about 10 dB more hiss than the other
     voices). Use `af_aoede` for English narration and for Do Re Mi / C D E.
-  - **Sargam in a native voice:** `hf_alpha`, `lang: "hi"`, Devanagari text (सा। रे। गा। …), speed 1.1 so the beat
-    matches the English rows (about 0.75 s a note).
+  - **Sargam in a native voice:** `hf_alpha`, `lang: "hi"`, Devanagari text (सा। रे। गा। …).
+  - **Sing note names, never speak them over the piano.** A flat spoken "Re" over a piano D sounds wrong, and names at
+    speech rhythm fight the beat. Give the line `"sing": [midi…]` and a fixed `"beat"`: each syllable is re-pitched to
+    its note (TD-PSOLA, built in, self-checked to ±0.3 semitone) and its vowel lands exactly on the beat.
+  - **Pick a tempo whose beat is a whole number of frames** (100 bpm = 18 frames, 90 = 20, 120 = 15) and put every
+    note, sung vowel and scene cut on that grid. Render the bed from an arrangement that follows the key (C for the
+    passes, D for a twist in D), never a looped bed in another key.
+  - Voices whose speaking pitch sits near the sung range shift best: `hf_alpha` ≈ 260 Hz (C4), `af_aoede` ≈ 230 Hz.
+    Shifting up an octave is fine; shifting down sounds hollow.
   - Hiss check: in vowel frames (over 70% of energy below 1 kHz), energy above 6 kHz relative to energy below 1 kHz.
     Aim for −33 dB or lower; `af_heart` syllables measured −23 to −25 dB.
   - Kokoro runs a comma-separated list of syllables together; give each syllable its own item instead.
@@ -565,5 +573,5 @@ npx remotion still Cover<Id> ../brand/<cover>.png
 | 40 | Pattern #10, groups of three | Pop + pro kit | Background changed every scene; cropped tracking keyboard; random shapes |
 | Sync #1 | Ode to Joy, drop by drop | Pop + beat-sync kit | One ball lands on every note; ×2 tempo halfway; a 3-ball chord as the payoff. No voice. |
 | 42 · Sync #2 | Six layers, one song | Pop + beat-sync kit + hits file | Full mix first, strip-down to zero, one layer per bar, each layer mapped to its pro movement (kick → punch, snare → shape turn, hi-hat → ticks, bass → size, chords → blob morph, melody → height); drum-machine grid shows the beat markers; drop resolves the phrase. |
-| 36 v2 | Sa Re Ga = Do Re Mi = C D E, remade | Pop + pro kit + this playbook | Clear voices per row (Hindi `hf_alpha` for sargam, `af_aoede` for the rest); one 3-row name table over one piano; twist: Sa slides to D and the letters flip to D E F♯ G A B C♯ D. Original reel 36 kept. |
+| 36 v2 | Sa Re Ga = Do Re Mi = C D E, remade | Pop + pro kit + this playbook | Names sung on pitch and on the beat (Hindi `hf_alpha` for sargam, `af_aoede` for the rest), 100 bpm grid, bed C → D; one 3-row name table over one piano; twist: Sa slides to D, sargam is sung again from D while the letters flip to D E F♯ G A B C♯ D. Original reel 36 kept. |
 | 41 | Pattern #10 remade | Pop + pro kit + this playbook | Poster frame 0; "play it in 30 s" promise; roadmap → chapter bar; one anchored keyboard; strict grid; 2 backgrounds + 1 flood. **Reference build.** |

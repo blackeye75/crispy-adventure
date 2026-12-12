@@ -13,14 +13,17 @@ import timing from "./timing.json";
 // Indian audience. Sargam (shuddha swaras) and movable-do solfège name the steps of the scale; letters name the keys.
 // The twist proves it: start on D and Sa and Do still name steps 1 to 8, while the letters become D E F♯ G A B C♯ D.
 // Voice: the original's English voice said the sargam syllables one at a time and they came out hissy. Now a native
-// Hindi voice (hf_alpha) says सा रे गा मा पा धा नी सा, and the narrator is af_aoede, measured 6–11 dB cleaner.
+// Hindi voice (hf_alpha) sings सा रे गा मा पा धा नी सा and af_aoede sings Do Re Mi and C D E, each syllable re-pitched to
+// its piano note (make-reel-voice.py "sing"). Everything sits on one beat grid: 100 bpm, a beat is exactly 18 frames,
+// every sung vowel and piano note lands on a beat, and the bed (arrangement.json) moves from C to D with the twist.
 
 const sec = (i: number) => Math.ceil(timing[i].seconds * 30);
-const HOOK = 0, SARGAM = 160, SOLFEGE = SARGAM + 6 + sec(1) + 12, LETTERS = SOLFEGE + 6 + sec(2) + 12, TWIST = LETTERS + 6 + sec(3) + 14;
-const RUN_AT = TWIST + 54, MOVE = RUN_AT + 8 * 9 + 18, WHY = MOVE + 6 + sec(5) + 14;
+const B = 18; // frames per beat; bar lines on beats 1, 5, 9...
+const HOOK = 0, SARGAM = 9 * B, SOLFEGE = 17 * B, LETTERS = 25 * B, TWIST = 33 * B, RUN_AT = 37 * B, MOVE = 45 * B, WHY = 53 * B;
+const PRE = -6; // sung lines start 0.2 s early so each consonant leads and the vowel lands on the beat
 export const SARGAM2_FRAMES = WHY + 8 + sec(6) + 70;
 const SCENES = [
-  { id: "hook", start: HOOK, lead: 2 }, { id: "sargam", start: SARGAM, lead: 6 }, { id: "solfege", start: SOLFEGE, lead: 6 }, { id: "letters", start: LETTERS, lead: 6 },
+  { id: "hook", start: HOOK, lead: 2 }, { id: "sargam", start: SARGAM, lead: PRE }, { id: "solfege", start: SOLFEGE, lead: PRE }, { id: "letters", start: LETTERS, lead: PRE },
   { id: "twist", start: TWIST, lead: 4 }, { id: "move", start: MOVE, lead: 6 }, { id: "why", start: WHY, lead: 8 },
 ];
 const CHAPTER_OF = [0, 0, 1, 2, 3, 3, 4], CHAPTERS = ["Sa Re Ga", "Do Re Mi", "C D E", "Twist", "Why"];
@@ -37,7 +40,7 @@ const cue = (si: number, k: number) => SCENES[si].start + SCENES[si].lead + Math
 const NOTES: [number, number, number, number][] = [
   ...[0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 0].map((s, k): [number, number, number, number] => [k * 6, s, C_MAJOR[s], -1]),
   ...[1, 2, 3].flatMap((si) => C_MAJOR.map((m, s): [number, number, number, number] => [cue(si, s), s, m, si - 1])),
-  ...D_MAJOR.map((m, s): [number, number, number, number] => [RUN_AT + s * 9, s, m, -1]),
+  ...D_MAJOR.map((m, s): [number, number, number, number] => [RUN_AT + s * B, s, m, -1]),
 ];
 
 // ---- the grid ----
@@ -79,7 +82,7 @@ export const Sargam2Reel = () => {
           <div key={ri} style={{ position: "absolute", left: GX, width: CW, top, height: TABLE.rowH, display: "flex", opacity: focus ? 1 : done ? 0.55 : 0.3 }}>
             {ring1 && <div style={{ position: "absolute", inset: "-8px -4px", borderRadius: 28, border: `5px solid ${ri < 2 ? P.mint : P.coral}`, scale: String(tween(f, cue(5, ri < 2 ? 0 : 1), cue(5, ri < 2 ? 0 : 1) + 8, 1.1, 1, BACK_OUT)) }} />}
             {r.names.map((n, s) => {
-              const flipAt = RUN_AT + s * 9, name = ri === 2 && f >= flipAt ? D_LETTERS[s] : n;
+              const flipAt = RUN_AT + s * B, name = ri === 2 && f >= flipAt ? D_LETTERS[s] : n;
               const flipY = ri === 2 && f >= flipAt - 4 && f < flipAt + 6 ? (f < flipAt ? tween(f, flipAt - 4, flipAt, 1, 0.05) : tween(f, flipAt, flipAt + 6, 0.05, 1, BACK_OUT)) : 1; // a card flip as the letter changes
               const now = step === s && (row === -1 || row === ri), c = ri === 2 && onD ? P.mint : r.c;
               const pop = now ? tween(f, sounding![0], sounding![0] + 6, 1.25, 1.1, BACK_OUT) : 1;
@@ -181,14 +184,17 @@ export const Sargam2Reel = () => {
       <Shutter f={f} at={WHY - 11} colors={[P.navy, P.coral, P.navy, P.bg, P.navy, P.coral]} />
       <ProHeader tag="ONE SCALE · 3 NAMES" level="EASY" promise={si < 4 ? "twist at the end 👀" : "the twist ↓"} chapters={CHAPTERS} chapter={CHAPTER_OF[si]}
         f={f - SCENES[[0, 2, 3, 4, 6][CHAPTER_OF[si]]].start} len={[SOLFEGE, LETTERS - SOLFEGE, TWIST - LETTERS, WHY - TWIST, SARGAM2_FRAMES - WHY][CHAPTER_OF[si]]} fg={ink} level01={0.4 + 0.6 * ring(f, hits, 5)} />
-      <ProCaption line={captionLine(si)} timing={timing[si]} f={t + (si === 0 ? 4 : 0)} lead={S.lead} len={len} stick={P.coral} />
+      {si === 4 && f >= RUN_AT + PRE
+        ? <ProCaption line={captionLine(7)} timing={timing[7]} f={f - RUN_AT} lead={PRE} len={MOVE - RUN_AT} stick={P.mint} />
+        : <ProCaption line={captionLine(si)} timing={timing[si]} f={t + (si === 0 ? 4 : 0)} lead={S.lead} len={si === 4 ? RUN_AT + PRE - TWIST : len} stick={P.coral} />}
 
-      <Audio src={staticFile("vertical/sargam/bed-main.wav")} loop volume={(v) => 0.17 * Math.min(1, (SARGAM2_FRAMES - v) / 25) * (v >= RUN_AT - 6 && v < RUN_AT + 80 ? 0.5 : 1)} />
+      <Audio src={staticFile("vertical/sargam2/seg-song.wav")} volume={(v) => 0.2 * Math.min(1, (SARGAM2_FRAMES - v) / 25)} />
       {SCENES.map((s, i) => <Sequence key={s.id} from={s.start + s.lead} layout="none"><Audio src={staticFile(`vertical/sargam2/vo-${i + 1}.wav`)} volume={0.95} /></Sequence>)}
-      {NOTES.map(([at, , m], k) => <Hit key={k} at={at} midis={[m]} volume={at < SARGAM ? 0.4 : 0.45} />)}
+      <Sequence from={RUN_AT + PRE} layout="none"><Audio src={staticFile("vertical/sargam2/vo-8.wav")} volume={0.95} /></Sequence>
+      {NOTES.map(([at, , m], k) => <Hit key={k} at={at} midis={[m]} volume={at < SARGAM ? 0.4 : 0.3} />)}
       <Fx at={0} name="sub" volume={0.3} />
       <Fx at={ask - 2} name="impact" volume={0.18} />
-      {[SARGAM, SOLFEGE, LETTERS].map((a) => <Fx key={a} at={a - 4} name="whoosh" volume={0.28} />)}
+      <Fx at={SARGAM - 4} name="whoosh" volume={0.22} />
       <Fx at={TWIST} name="sub" volume={0.4} />
       <Fx at={TWIST} name="impact" volume={0.25} />
       <Fx at={TWIST + 36} name="swish" volume={0.35} />
