@@ -95,6 +95,7 @@ npx remotion render ReelThrees out/fretkey-reel-40-groups-of-three-vertical.mp4 
 npx remotion render ReelThrees41 out/fretkey-reel-41-groups-of-three-v2-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Pattern #10 remade with REEL-VIRAL.md (poster frame 0, 30 s promise, roadmap into the chapter bar, strict grid); reuses reel 40's music; voice: python3 scripts/make-reel-voice.py src/vertical/threes41 public/vertical/threes41 <kokoro dir>
 # Beat sync (motion from the arrangement's notes: bouncing ball, sparks, beat rings): src/vertical/sync.tsx
 npx remotion render ReelSync1 out/fretkey-sync-1-ode-to-joy-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Sync #1, Ode to Joy drop by drop (no voice); music: node scripts/make-arrangement-music.mjs src/vertical/sync1/arrangement.json public/vertical/sync1
+npx remotion render ReelSync2 out/fretkey-reel-42-sync-2-six-layers-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Reel 42, Sync #2: six layers built one a bar (Twinkle Twinkle); music + hits-song.json: node scripts/make-arrangement-music.mjs src/vertical/sync2/arrangement.json public/vertical/sync2; then, if the measured loudness is off, add the difference as gain: ffmpeg -i in.mp4 -c:v copy -af "volume=<dB>dB,alimiter=limit=0.89:level=disabled" -c:a aac -b:a 320k out.mp4
 npx remotion render ReelFourChords out/fretkey-reel-6-four-chords-vertical.mp4 --codec=h264 --crf=18   # moderate
 ```
 

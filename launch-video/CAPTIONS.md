@@ -354,3 +354,27 @@ The tune is Ode to Joy (Beethoven, 1824). All white keys: C D E F G. Try it slow
 **Pin this comment**
 
 Did you name it before the end? 🎶 Comment the tune, then tell me: slow or ×2? 👇
+
+## Reel 42 · Sync #2: 6 layers, 1 song
+
+**Caption**
+
+Every song is just 6 layers 🎧 Which one gave you chills? Comment 1 to 6 👇
+
+1. Kick: the heartbeat
+2. Snare: the clap on 2 and 4
+3. Hi-hat: the ticking in between
+4. Bass: the low notes under the chords
+5. Chords: the mood
+6. Melody: the part you sing (here, Twinkle Twinkle Little Star)
+
+Drums keep the time, bass and chords set the mood, and the melody is what you remember.
+🔖 Save this, and follow @fret.key for Sync #3.
+
+**Hashtags**
+
+#musicproduction #howmusicworks #musictheory #beatmaking #learnpiano #pianotutorial #motiongraphics #oddlysatisfying #songwriting #fretkey
+
+**Pin this comment**
+
+Which layer gave you chills? Comment its number (1–6) 👇

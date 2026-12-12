@@ -1,6 +1,9 @@
 // Renders a reel's audio from its arrangement.json: <out>/seg-<segment>.wav (piano samples for tune and riffs over
 // drums, bass and pads) and <out>/bed-<name>.wav (seamless loops for under the voice). "beatsPerBar" (default 3) and
 // "downbeat" (beat of the first bar line, default 1, for a pickup) set the groove; "drums": false leaves out the kit.
+// A part may "mute" layers (["kick", "snare", "hat", "bass", "pad"]) to build a song up layer by layer, and "hits": true
+// writes hits-<segment>.json next to the arrangement: the beat of every kick, snare, hi-hat, bass note, chord and
+// melody note, so the picture can sync to exactly what is heard.
 // Run: node scripts/make-arrangement-music.mjs src/vertical/birthday/arrangement.json public/vertical/birthday
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -25,18 +28,21 @@ function sample(m) {
 
 /** Flatten a segment's parts into notes and chord changes on one beat line. */
 export function flatten(names) {
-  const notes = [], chords = [];
+  const notes = [], chords = [], spans = [];
   let at = 0;
   for (const name of names) {
     const p = A.parts[name];
+    if (p.mute) spans.push({ from: at, to: at + p.len, mute: p.mute });
     p.notes.forEach(([b, m, d, v = 1]) => notes.push({ b: at + b, m, d, v, kind: p.kind })); // v: optional loudness, 0 to 1
     p.chords.forEach(([b, c]) => chords.push({ b: at + b, c }));
     at += p.len;
   }
-  return { notes, chords, len: at };
+  return { notes, chords, spans, len: at };
 }
 
-function render({ notes, chords, len }, { wrap = false, tail = 2 } = {}) {
+function render({ notes, chords, len, spans = [] }, { wrap = false, tail = 2, hits } = {}) {
+  const on = (layer, b) => !spans.some((s) => b >= s.from && b < s.to && s.mute.includes(layer));
+  const log = (layer, ev) => hits?.[layer].push(ev);
   const length = Math.round((len * BEAT + (wrap ? 0 : tail)) * RATE);
   const out = new Float32Array(length);
   let seed = 11;
@@ -50,8 +56,8 @@ function render({ notes, chords, len }, { wrap = false, tail = 2 } = {}) {
   // backing: each chord holds until the next change; bass on every downbeat and on beat 3
   chords.forEach(({ b, c }, i) => {
     const end = i + 1 < chords.length ? chords[i + 1].b : len, [bass, ...pad] = A.chords[c];
-    pad.forEach((m) => tone(b * BEAT, m, 0.045, (end - b) * BEAT, 0.08, [1, 0.35, 0.12]));
-    for (let x = b; x < end; x++) if (pos(x) === 0 || pos(x) === 2 || x === b) tone(x * BEAT, bass, 0.3, BEAT * 0.9, 0.01, [1, 0.3]);
+    if (on("pad", b)) { pad.forEach((m) => tone(b * BEAT, m, 0.045, (end - b) * BEAT, 0.08, [1, 0.35, 0.12])); log("chords", [b, c]); }
+    for (let x = b; x < end; x++) if ((pos(x) === 0 || pos(x) === 2 || x === b) && on("bass", x)) { tone(x * BEAT, bass, 0.3, BEAT * 0.9, 0.01, [1, 0.3]); log("bass", [x, bass]); }
   });
   const first = chords.length ? chords[0].b : 0;
   const drums = A.drums !== false; // "drums": false for a quiet, eerie piece
@@ -61,13 +67,13 @@ function render({ notes, chords, len }, { wrap = false, tail = 2 } = {}) {
       if (pos(x) === 2) snare(x * BEAT, 0.3);
       if (pos(x) === 1) kick((x + 0.5) * BEAT, 0.4);
     } else {
-      if (pos(x) % 2 === 0) kick(x * BEAT, 0.85); // four-beat pop: kick on 1 and 3, snare on 2 and 4
-      if (pos(x) % 2 === 1) snare(x * BEAT, 0.34);
-      if (pos(x) === 1) kick((x + 0.5) * BEAT, 0.4);
+      if (pos(x) % 2 === 0 && on("kick", x)) { kick(x * BEAT, 0.85); log("kick", [x, 1]); } // four-beat pop: kick on 1 and 3, snare on 2 and 4
+      if (pos(x) % 2 === 1 && on("snare", x)) { snare(x * BEAT, 0.34); log("snare", [x, 1]); }
+      if (pos(x) === 1 && on("kick", x)) { kick((x + 0.5) * BEAT, 0.4); log("kick", [x + 0.5, 0.5]); }
     }
   }
-  for (let e = 0; drums && e < len * 2; e++) hat(e * BEAT / 2, e % 2 ? 0.06 : 0.1);
-  notes.forEach(({ b, m, v, kind }) => { const s = sample(m), g = (kind === "melody" ? 0.6 : 0.5) * v; for (let k = 0; k < s.length; k++) add(b * BEAT, k, s[k] * g); });
+  for (let e = 0; drums && e < len * 2; e++) if (on("hat", e / 2)) { hat(e * BEAT / 2, e % 2 ? 0.06 : 0.1); log("hat", [e / 2, e % 2 ? 0.6 : 1]); }
+  notes.forEach(({ b, m, d, v, kind }) => { const s = sample(m), g = (kind === "melody" ? 0.6 : 0.5) * v; for (let k = 0; k < s.length; k++) add(b * BEAT, k, s[k] * g); log("notes", [b, m, d, v]); });
 
   const peak = out.reduce((p, v) => Math.max(p, Math.abs(v)), 0);
   const pcm = Buffer.alloc(44 + length * 2);
@@ -80,6 +86,10 @@ function render({ notes, chords, len }, { wrap = false, tail = 2 } = {}) {
 
 const dir = new URL(`${outDir.replace(/\/$/, "")}/`, root);
 mkdirSync(dir, { recursive: true });
-for (const [name, parts] of Object.entries(A.segments)) writeFileSync(new URL(`seg-${name}.wav`, dir), render(flatten(parts)));
+for (const [name, parts] of Object.entries(A.segments)) {
+  const hits = A.hits ? { kick: [], snare: [], hat: [], bass: [], chords: [], notes: [] } : undefined;
+  writeFileSync(new URL(`seg-${name}.wav`, dir), render(flatten(parts), { hits }));
+  if (hits) writeFileSync(new URL(`hits-${name}.json`, new URL(jsonPath, root)), JSON.stringify(hits));
+}
 for (const [name, chords] of Object.entries(A.beds)) writeFileSync(new URL(`bed-${name}.wav`, dir), render({ notes: [], chords: chords.map(([b, c]) => ({ b, c })), len: A.bedBeats ?? 12 }, { wrap: true }));
 console.log(outDir + ":", Object.keys(A.segments).map((s) => `${s} ${flatten(A.segments[s]).len} beats`).join(", "));

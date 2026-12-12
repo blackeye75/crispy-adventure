@@ -359,6 +359,94 @@ question. Show a tempo change halfway (×2), then land the payoff chord.
 - Note heights mapped to pitch.
 - A drum-driven background: kick → zoom punch, snare → colour cut.
 
+## 7c. Pro motion design: how the best editors build music-synced videos
+
+Videos where every shape moves with the music (a circle dropping on the beat, changing speed and size with the tempo)
+are called **music-synced motion design**, also "beat sync" or "kinetic motion". These are the owner's reference
+notes (December 2026), taken from general knowledge of the field rather than a survey of current trends.
+
+### How top motion designers build it
+
+1. **They pick the music first.** The track decides the timing, so it is chosen before anything is designed.
+2. **They mark every beat.** In After Effects or Premiere, they put a marker on each kick, snare and hi-hat, then make
+   every movement land on a marker.
+3. **Each sound gets one kind of movement:**
+
+   | Sound | Movement |
+   |---|---|
+   | Kick drum | A drop, an impact or a scale punch |
+   | Snare | A cut, a flash or a shape change |
+   | Hi-hat | Small ticks and blinks |
+   | Bass | Size pulses |
+   | Melody | Position: higher notes sit higher on screen |
+   | Tempo | When the music speeds up, the motion speeds up too |
+
+4. **Movement starts before the beat and lands exactly on it.**
+   - A dropping circle speeds up as it falls, like gravity.
+   - It squashes when it hits on the beat, then bounces back.
+   - The bounce height and timing equal the gap to the next beat.
+5. **Easing is about 80% of the "pro feel".** Pros shape every speed curve by hand in the graph editor; nothing moves at
+   a constant speed.
+6. **They use the classic animation principles:** squash and stretch, anticipation, overshoot and follow-through.
+7. **They phrase the motion like the music.**
+   - A movement repeats each bar and changes every 4 or 8 bars.
+   - The biggest visual change happens on the music's drop.
+8. **Sound effects get their own layer:** whooshes, risers and hits matched to each movement.
+9. **Loudness drives effects.**
+   - The music's volume controls size, glow or blur.
+   - Pros use After Effects' "Convert Audio to Keyframes" or the Sound Keys plugin.
+   - We do this with `scripts/make-envelope.mjs`.
+10. **The "satisfying" videos are driven by MIDI.**
+    - Every note in the music file triggers a bounce or a hit automatically, so the sync is perfect.
+    - Bouncing balls landing on piano keys are made this way.
+
+### Their workflow
+
+Brief → reference moodboard → style frames (still designs) → animatic (rough timing on the music) → full animation →
+polish (easing, motion blur, sound effects) → review → render.
+
+### Effects in fashion now
+
+- Kinetic typography
+- Shape morphs and mask reveals
+- Line drawing (trim paths)
+- 3D camera moves with motion blur
+- Speed ramps
+- Liquid or blob morphs
+- Glitch and RGB split
+- Particles
+- Glow and light leaks
+- Halftone and grain textures
+- 2.5D parallax
+- Interface elements that morph into each other
+- "Satisfying" physics loops
+
+### Their tools, and ours
+
+- **Their tools:** After Effects (with the Flow, Motion Tools, Sound Keys and Deep Glow plugins), Cavalry, Blender and Rive.
+- **Ours:** Remotion. It is code, the same idea as After Effects expressions, but every movement can be computed from
+  the music data.
+
+### How we work on this together
+
+- **We already have the best ingredient:** our music is generated from note data, so we know every note's exact frame.
+  Pros have to mark beats by hand; we get perfect sync for free.
+- **Step 1, a beat-sync kit** (done, `src/vertical/sync.tsx`):
+  - A beat map from our arrangements: `"hits": true` in an `arrangement.json` makes `make-arrangement-music.mjs`
+    write `hits-<segment>.json`, with every kick, snare, hi-hat, bass note, chord change and melody note.
+  - Beat detection for an outside track is still to do.
+  - Ready-made pieces that land on the beat: a drop that falls, squashes and bounces; a pulse; a morph; a cut on the
+    downbeat.
+- **Step 2, a 15–20 s test reel** (done, Sync #1, Ode to Joy):
+  - Circles drop onto piano keys and land exactly on each note.
+  - A circle's size follows how hard the note is played; its speed follows the tempo.
+  - Halfway through, the tempo doubles and the motion speeds up with it.
+- **Step 3, use it everywhere:**
+  - Sync #2 / reel 42 maps every instrument layer to its own movement (the table above).
+  - Next: Pattern reels, Fretkey brand promos and lessons.
+
+**Owner feedback:** Sync #1 "looks cool". The owner asked for more of this style, with a fresh idea each time.
+
 ## 8. Sound
 
 - Sound on frame 0: the show-off take plus impact and sub.
@@ -371,6 +459,9 @@ question. Show a tempo change halfway (×2), then land the payoff chord.
   - The show-off run at about 0.6–0.85.
   - Sound effects at 0.15–0.45.
 - Loudness target: **−14 to −13 LUFS** integrated. Measure it with `ffmpeg -af ebur128`.
+- If a render comes out quiet, measure it, then add the difference as plain gain, without re-encoding the video:
+  `ffmpeg -i in.mp4 -c:v copy -af "volume=<dB>dB,alimiter=limit=0.89:level=disabled" -c:a aac -b:a 320k out.mp4`.
+  Don't use one-pass `loudnorm`: on reel 42 it moved −13.6 LUFS to −14.7. Measure again afterwards.
 - Voice: Kokoro `af_heart` (`scripts/make-reel-voice.py`). Split lines into parts so each part's onset is known and
   the picture can land on the words.
 - Music: original arrangements (`scripts/make-arrangement-music.mjs`) and public-domain tunes only.
@@ -464,4 +555,5 @@ npx remotion still Cover<Id> ../brand/<cover>.png
 | 39 | Pattern #9, two singers | Pop + pro kit | 3D piano, camera, slams, shutter |
 | 40 | Pattern #10, groups of three | Pop + pro kit | Background changed every scene; cropped tracking keyboard; random shapes |
 | Sync #1 | Ode to Joy, drop by drop | Pop + beat-sync kit | One ball lands on every note; ×2 tempo halfway; a 3-ball chord as the payoff. No voice. |
+| 42 · Sync #2 | Six layers, one song | Pop + beat-sync kit + hits file | Full mix first, strip-down to zero, one layer per bar, each layer mapped to its pro movement (kick → punch, snare → shape turn, hi-hat → ticks, bass → size, chords → blob morph, melody → height); drum-machine grid shows the beat markers; drop resolves the phrase. |
 | 41 | Pattern #10 remade | Pop + pro kit + this playbook | Poster frame 0; "play it in 30 s" promise; roadmap → chapter bar; one anchored keyboard; strict grid; 2 backgrounds + 1 flood. **Reference build.** |

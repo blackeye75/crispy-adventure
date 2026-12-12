@@ -1,0 +1,10 @@
+[
+  {"id": "hook", "say": ["Every song is just six layers.", "Which one gives you chills? Comment one to six!"], "hi": ["six", "layers", "chills"]},
+  {"id": "kick", "say": "Kick.", "hi": ["Kick."]},
+  {"id": "snare", "say": "Snare.", "hi": ["Snare."]},
+  {"id": "hats", "say": "Hi-hat.", "hi": ["Hi-hat."]},
+  {"id": "bass", "say": "Bass.", "hi": ["Bass."]},
+  {"id": "chords", "say": "Chords.", "hi": ["Chords."]},
+  {"id": "melody", "say": "And the melody!", "hi": ["melody!"]},
+  {"id": "why", "say": ["Here's why it works.", "Drums keep the time.", "Bass and chords set the mood.", "The melody is the part you sing."], "hi": ["time.", "mood.", "sing."]}
+]
