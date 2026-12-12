@@ -75,7 +75,7 @@ const Countdown = ({ f, p }: { f: number; p: Plan }) => {
   const n = 3 - p.ticks.filter((t) => f >= t).length + 1, since = f - p.ticks[3 - n];
   const left = 1 - (f - p.ticks[0]) / (p.reveal - p.ticks[0]);
   return (
-    <div style={{ position: "absolute", left: 540 - 70, top: 590, width: 140, height: 140 }}>
+    <div style={{ position: "relative", width: 140, height: 140 }}>
       <svg width={140} height={140} style={{ position: "absolute", inset: 0, rotate: "-90deg" }}>
         <circle cx={70} cy={70} r={60} stroke="rgba(255,255,255,0.15)" strokeWidth={10} fill="none" />
         <circle cx={70} cy={70} r={60} stroke={A.cyan} strokeWidth={10} fill="none" strokeLinecap="round" strokeDasharray={377} strokeDashoffset={377 * (1 - left)} style={{ filter: `drop-shadow(0 0 10px ${A.cyan})` }} />
@@ -131,7 +131,7 @@ export const HigherLowerReel = () => {
       <>
         <div style={{ position: "absolute", left: 80, right: 80, top: 620, display: "flex", flexDirection: "column", gap: 28 }}>
           {LEVELS.map(({ a, b }, i) => {
-            const at = WHY_CUES[1] + i * 7, s = pop(f, at), gap = Math.abs(b - a);
+            const at = 6 + i * 7, s = pop(f, at), gap = Math.abs(b - a);
             return (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 24, opacity: Math.min(1, s * 1.4), translate: `${(1 - s) * -80}px 0px` }}>
                 <div style={{ width: 190, fontSize: 40, fontWeight: 800, color: A.muted }}>Level {i + 1}</div>
@@ -177,7 +177,7 @@ export const HigherLowerReel = () => {
       ))}
       <Sfx at={WHY - 2} name="whoosh" volume={0.35} />
       <Sequence from={WHY + WHY_VOICE} layout="none"><Audio src={staticFile(`vertical/higher-lower/vo-${vo("why")}.wav`)} volume={0.9} /></Sequence>
-      {LEVELS.map((_, i) => <Sfx key={i} at={WHY + WHY_CUES[1] + i * 7} name="pop" volume={0.25} />)}
+      {LEVELS.map((_, i) => <Sfx key={i} at={WHY + 6 + i * 7} name="pop" volume={0.25} />)}
     </AbsoluteFill>
   );
 };
