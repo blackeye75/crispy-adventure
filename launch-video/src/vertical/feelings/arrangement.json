@@ -1,0 +1,7 @@
+{
+ "note": "Name the feeling #1: a drum and bass bed on C only, so it sits under all five chords (each starts on C). The chords themselves are piano samples struck in the reel. 4/4, 120 bpm, original.",
+ "bpm": 120, "beatsPerBar": 4, "downbeat": 0, "bedBeats": 16,
+ "chords": { "C": [36] },
+ "parts": {}, "segments": {},
+ "beds": { "main": [[0, "C"]] }
+}

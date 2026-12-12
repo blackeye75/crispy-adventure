@@ -1,0 +1,7 @@
+[
+  {"id": "hook", "say": ["Four notes.", "Pretty on any chord.", "One of them makes it pretty. Which one? Comment before the answer."], "show": "*4 notes.* Pretty on any chord. Which note makes it pretty? Comment 👇"},
+  {"id": "piano", "say": ["Root,", "fifth,", "octave,", "and the third, up high."], "show": "*1* root, *5* fifth, *8* octave, *10* the 3rd, up high."},
+  {"id": "guitar", "say": ["On guitar, one note per string.", "Slide it up for any chord."], "show": "On guitar: *one note per string*. Slide it for any chord."},
+  {"id": "twist", "say": ["Now the twist.", "Lower the top note one key,", "and it turns sad."], "show": "The twist: lower the *top note* one key and it turns *sad*."},
+  {"id": "why", "say": ["Here's why it works.", "The third decides happy or sad.", "Up on top, it's the note your ear hears first."], "show": "The *3rd* decides happy or sad. On top, your ear hears it *first*."}
+]

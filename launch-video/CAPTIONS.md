@@ -222,3 +222,48 @@ The twist: start on D. Sa and Do move with you, the letters don't.
 **Pin this comment**
 
 Sa Re Ga or Do Re Mi? 🤔 Comment which one you learned first, and where you learned it 👇
+
+## Reel 37 · Name the feeling #1
+
+**Caption**
+
+5 chords, 5 feelings 🎹 What did each one make YOU feel? Comment 1 to 5 👇
+
+All five start on the same C:
+1. C major (C E G)
+2. C minor (C E♭ G): one note down
+3. C sus4 (C F G): one note up
+4. C dim (C E♭ G♭): two notes down
+5. C maj7 (C E G B): one note added
+
+Change one or two notes, and the whole feeling changes. There are no wrong answers.
+🔖 Save this, and follow @fret.key for Name the feeling #2.
+
+**Hashtags**
+
+#pianochords #musictheory #learnpiano #pianotutorial #beginnerpiano #chords #eartraining #songwriting #musicproducer #fretkey
+
+**Pin this comment**
+
+Which chord gave you chills? Comment its number (1–5) and the feeling you heard 👇
+
+## Reel 38 · Pattern #8: the pretty arpeggio (1 5 8 10)
+
+**Caption**
+
+4 notes that sound pretty on ANY chord 🎹🎸 Which note makes it pretty? Comment before you watch the end 👇
+
+1 = root, 5 = fifth, 8 = octave, 10 = the 3rd, an octave up.
+Play them 1 5 8 10 8 5 8 10 over C, G, Am and F.
+On guitar: one note per string, then slide the shape for any chord.
+Twist: lower the top note one key and C turns into C minor.
+
+🔖 Save this for practice, and follow @fret.key for Pattern #9.
+
+**Hashtags**
+
+#pianotutorial #easypiano #arpeggio #learnpiano #guitarlesson #fingerstyle #pianochords #musictheory #songwriting #fretkey
+
+**Pin this comment**
+
+Which note makes it pretty: the 1, 5, 8 or 10? 🤔 Answer at the end of the reel. Comment your guess first 👇

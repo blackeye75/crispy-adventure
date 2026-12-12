@@ -86,6 +86,9 @@ npx remotion render ReelNameMelody out/fretkey-reel-33-your-name-played-1-vertic
 npx remotion render ReelHigherLower out/fretkey-reel-34-ear-game-1-higher-lower-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Ear game #1, higher or lower, five levels; bed: node scripts/make-arrangement-music.mjs src/vertical/higher-lower/arrangement.json public/vertical/higher-lower
 npx remotion render ReelThreeChords out/fretkey-reel-35-three-chords-four-songs-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # 3 chords, 4 songs (public-domain tunes); audio: node scripts/make-arrangement-music.mjs src/vertical/three-chords/arrangement.json public/vertical/three-chords
 npx remotion render ReelSargam out/fretkey-reel-36-sa-re-ga-three-names-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Sa Re Ga = Do Re Mi = C D E; bed: node scripts/make-arrangement-music.mjs src/vertical/sargam/arrangement.json public/vertical/sargam
+# Reference-clip motion (hard cuts on the beat, slot rolls with motion blur, mono labels, circle wipes, blueprint callouts, karaoke caption, Follow → Following): shared pieces in src/vertical/motion.tsx
+npx remotion render ReelFeelings out/fretkey-reel-37-name-the-feeling-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Name the feeling #1 (editorial paper/ink/orange); bed: node scripts/make-arrangement-music.mjs src/vertical/feelings/arrangement.json public/vertical/feelings
+npx remotion render ReelArpeggio out/fretkey-reel-38-pretty-arpeggio-vertical.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k  # Pattern #8, the pretty arpeggio 1 5 8 10 (bright pop); audio: node scripts/make-arrangement-music.mjs src/vertical/arpeggio/arrangement.json public/vertical/arpeggio
 npx remotion render ReelFourChords out/fretkey-reel-6-four-chords-vertical.mp4 --codec=h264 --crf=18   # moderate
 ```
 

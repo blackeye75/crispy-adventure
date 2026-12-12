@@ -1,0 +1,9 @@
+[
+  {"id": "hook", "say": ["Every chord has a feeling.", "Name all five in the comments, before I tell you."], "show": "Every chord has a *feeling*. Name all 5 in the comments 👇"},
+  {"id": "r1", "say": "Happy.", "show": "Chord 1: *happy*. C, E, G."},
+  {"id": "r2", "say": "Sad.", "show": "Chord 2: *sad*. Only the E moved down."},
+  {"id": "r3", "say": "Floating.", "show": "Chord 3: *floating*. The E moved up to F."},
+  {"id": "r4", "say": "Scary.", "show": "Chord 4: *scary*. Two notes moved down."},
+  {"id": "r5", "say": "Dreamy.", "show": "Chord 5: *dreamy*. One note added: B."},
+  {"id": "why", "say": ["Here's why it works.", "All five start on the same C.", "Change one or two notes, and the whole feeling changes."], "show": "All five start on the *same C*. Change *one or two notes* and the feeling changes."}
+]
