@@ -1,0 +1,9 @@
+[
+  {"id": "hook", "say": ["One scale. Three names.", "Which did you learn first? Comment!"], "show": "One scale, *three names*. Which did you learn first? *Comment!*"},
+  {"id": "sargam", "items": ["Saa.", "Ray.", "Gaa.", "Maa.", "Paa.", "Dah.", "Nee.", "Saa."], "beat": 0.42, "show": "India: *Sa Re Ga Ma Pa Dha Ni Sa*"},
+  {"id": "solfege", "items": ["Doh.", "Ray.", "Mee.", "Fah.", "Sole.", "Lah.", "Tee.", "Doh."], "beat": 0.42, "show": "Do Re Mi: *Do Re Mi Fa Sol La Ti Do*"},
+  {"id": "letters", "items": ["C.", "D.", "E.", "F.", "G.", "A.", "B.", "C."], "beat": 0.42, "show": "Letters: *C D E F G A B C*"},
+  {"id": "twist", "say": "Now start on D.", "show": "Now start on *D*…"},
+  {"id": "move", "say": ["Saa and Doh move with you.", "The letters don't."], "show": "*Sa* and *Do* move with you. The letters *don't*."},
+  {"id": "why", "say": ["Here's why it works.", "Saa Ray Gaa, and Doh Ray Mee, name the steps of the scale.", "C D E names the keys."], "show": "*Sa Re Ga* and *Do Re Mi* name the *steps*. *C D E* names the *keys*."}
+]

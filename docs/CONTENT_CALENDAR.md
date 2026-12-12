@@ -36,7 +36,7 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 1. [ ] **Happy or sad? Part 2:** five chords, 3 seconds each, then the answer reveal. Make parts 3 and 4 harder by adding sus and 7th chords. *Reel 15 was part 1.*
 2. [ ] **Name the feeling:** play major, minor, sus, diminished and major 7th chords, and viewers comment the emotion each one gives them.
 3. [ ] **Which chord comes next?** Play C, F, G… then stop. The answer is C, because your ear wants to go home. *Close to reel 9 (G7 pulls home); give it a new payoff before making it.*
-4. [ ] **Higher or lower?** Two notes play; guess which is higher, getting harder each round.
+4. [x] **Higher or lower?** Two notes play; guess which is higher, getting harder each round. *Reel 34, Ear game #1 (Aurora): five levels, 12 → 7 → 3 → 2 → 1 keys apart; comment question: what level did you reach? Next: Ear game #2 (levels 6–10, e.g. two notes played together, or the same note on different instruments).*
 5. [x] **Same song, but sad:** Twinkle Twinkle in major, then in minor, in 30 seconds. *Reel 28, "Same song, but sad #1" (black and gold); comment question: how many notes changed? Next: another public-domain tune.*
 6. [x] **The horror-movie chord:** one diminished chord, and why it sounds tense. *Reel 31, "Movie sounds #1" (Bdim7, B D F A♭, escaping to C); comment question: guess its name. Next: superhero, sad scene or chase.*
 
@@ -53,8 +53,8 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 12. [x] **Find C on any piano in 1 second:** it's the white key just left of each pair of black keys. *Reel 24, Find it fast #1; bonus: F is left of the three.*
 13. [ ] **Remember your guitar strings:** E A D G B E, with a funny mnemonic.
 14. [ ] **Tune by ear with the 5th-fret rule:** fret 5 on one string matches the next open string, except the G string, where you use fret 4 to match B.
-15. [ ] **3 chords, 5 songs:** C, F and G play Happy Birthday, Twinkle Twinkle, Jingle Bells, Old MacDonald and Mary Had a Little Lamb (all public domain). *Check every chord chart before making it.*
-16. [ ] **Sa Re Ga = Do Re Mi = C D E:** one scale in three naming systems, for the Indian audience.
+15. [x] **3 chords, 5 songs:** C, F and G play Happy Birthday, Twinkle Twinkle, Jingle Bells, Old MacDonald and Mary Had a Little Lamb (all public domain). *Reel 35 (Aurora), as 3 chords, 4 songs: Twinkle, Mary, Old MacDonald, then the hidden song 4, Jingle Bells (chorus, bars 1–4, all on C). Happy Birthday was left out because it is in 3/4. Part 2 can use songs from the comments, if they are public domain.*
+16. [x] **Sa Re Ga = Do Re Mi = C D E:** one scale in three naming systems, for the Indian audience. *Reel 36 (Aurora); twist: start on D, and Sa and Do move while the letters change; comment question: which did you learn first?*
 17. [ ] **The capo trick:** the same easy shapes in any key.
 
 ## Original series
@@ -66,4 +66,5 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 - **Bright pop** (yellow, coral, blue, navy): the Pattern series and shape tricks.
 - **Notebook doodle** (cream paper, marker ink, hand-drawn circles): super-beginner basics ("Find it fast").
 - **Arcade game** (pixel score, levels, lives): ear quizzes. *Not made yet.*
-- **Black and gold:** full lesson videos, and short reels when the owner asks (reels 26–28, shared frame in `launch-video/src/vertical/gold.tsx`).
+- **Black and gold:** full lesson videos, and short reels when the owner asks (reels 26–33, shared frame in `launch-video/src/vertical/gold.tsx`).
+- **Aurora** (night blue with moving cyan, violet and pink light, glass cards, heavy Inter type, notes falling onto a glowing piano with sparks): short reels from reel 34, made after reels 29–33 lost viewers in the first 3 seconds. Shared kit in `launch-video/src/vertical/aurora.tsx`. Every hook starts mid-action: sound and a moving note on frame 0, the question on screen from frame 0, and something new every second.

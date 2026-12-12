@@ -161,3 +161,64 @@ Try yours on any piano or keyboard app.
 **Pin this comment**
 
 Drop your name below 👇 I'll play the most-liked names in Your name, played #2. (First names only, please.)
+
+## Reel 34 · Ear game #1: Higher or lower?
+
+**Caption**
+
+Higher or lower? 🎧 Answer out loud before the reveal. What level did you reach? Comment it 👇
+
+5 levels. Each time, the two notes get closer: 12 keys apart, then 7, 3, 2… and 1.
+Level 5 is a half step, the smallest step in Western music.
+
+🔖 Save this and try it with a friend. Follow @fret.key for Ear game #2.
+
+**Hashtags**
+
+#eartraining #musicchallenge #musictheory #pianotutorial #learnpiano #perfectpitch #musicquiz #piano #musician #fretkey
+
+**Pin this comment**
+
+What level did you reach? 1, 2, 3, 4 or 5? 👂 Be honest 😅
+
+## Reel 35 · 3 chords, 4 songs
+
+**Caption**
+
+3 chords. 4 songs you already know 🎹 Did you guess song 4 before it played? Comment 👇
+
+🎹 Piano: C (C E G), F (F A C), G (G B D). Play the tune with your right hand, hold the chord with your left.
+🎸 Guitar: the open C, F (or small F) and G chords.
+
+Songs: Twinkle Twinkle, Mary Had a Little Lamb, Old MacDonald, and… watch for song 4.
+🔖 Save this, and follow @fret.key for part 2.
+
+**Hashtags**
+
+#easypiano #pianotutorial #learnpiano #pianochords #beginnerpiano #guitarchords #learnguitar #musictheory #jinglebells #fretkey
+
+**Pin this comment**
+
+Which song should I play with these 3 chords next? 🎵 (Old tunes everyone knows work best.)
+
+## Reel 36 · One scale, 3 names: Sa Re Ga = Do Re Mi = C D E
+
+**Caption**
+
+Sa Re Ga or Do Re Mi? 🇮🇳🎶 Which did you learn first? Comment 👇
+
+Same scale, three names:
+Sa Re Ga Ma Pa Dha Ni Sa
+Do Re Mi Fa Sol La Ti Do
+C D E F G A B C (when Sa is C)
+
+The twist: start on D. Sa and Do move with you, the letters don't.
+🔖 Save this, and follow @fret.key for more.
+
+**Hashtags**
+
+#sargam #saregama #indianclassicalmusic #harmonium #pianotutorial #learnpiano #musictheory #doremi #hindustanimusic #fretkey
+
+**Pin this comment**
+
+Sa Re Ga or Do Re Mi? 🤔 Comment which one you learned first, and where you learned it 👇

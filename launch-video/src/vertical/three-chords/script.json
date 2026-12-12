@@ -1,0 +1,4 @@
+[
+  {"id": "hook", "say": ["Three chords. Four songs you know.", "Guess song four before it plays."], "show": "*3 chords*. *4 songs* you know. Guess song 4 before it plays 👇"},
+  {"id": "why", "say": ["Here's why it works.", "C, F and G are chords one, four and five in C major.", "Together, they hold every note of the scale."], "show": "C, F and G are chords *I, IV and V* of C major. Together they hold *every note* of the scale."}
+]

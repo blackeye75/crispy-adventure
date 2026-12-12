@@ -29,7 +29,7 @@ export function flatten(names) {
   let at = 0;
   for (const name of names) {
     const p = A.parts[name];
-    p.notes.forEach(([b, m, d]) => notes.push({ b: at + b, m, d, kind: p.kind }));
+    p.notes.forEach(([b, m, d, v = 1]) => notes.push({ b: at + b, m, d, v, kind: p.kind })); // v: optional loudness, 0 to 1
     p.chords.forEach(([b, c]) => chords.push({ b: at + b, c }));
     at += p.len;
   }
@@ -67,7 +67,7 @@ function render({ notes, chords, len }, { wrap = false, tail = 2 } = {}) {
     }
   }
   for (let e = 0; drums && e < len * 2; e++) hat(e * BEAT / 2, e % 2 ? 0.06 : 0.1);
-  notes.forEach(({ b, m, kind }) => { const s = sample(m), g = kind === "melody" ? 0.6 : 0.5; for (let k = 0; k < s.length; k++) add(b * BEAT, k, s[k] * g); });
+  notes.forEach(({ b, m, v, kind }) => { const s = sample(m), g = (kind === "melody" ? 0.6 : 0.5) * v; for (let k = 0; k < s.length; k++) add(b * BEAT, k, s[k] * g); });
 
   const peak = out.reduce((p, v) => Math.max(p, Math.abs(v)), 0);
   const pcm = Buffer.alloc(44 + length * 2);

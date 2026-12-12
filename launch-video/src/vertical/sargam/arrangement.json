@@ -1,0 +1,7 @@
+{
+ "note": "Sa Re Ga bed: C Am F G, one bar each, 4/4 at 120 bpm with drums. Original.",
+ "bpm": 120, "beatsPerBar": 4, "downbeat": 0, "bedBeats": 16,
+ "chords": {"C": [36, 55, 60, 64], "Am": [45, 57, 60, 64], "F": [41, 57, 60, 65], "G": [43, 55, 59, 62]},
+ "parts": {}, "segments": {},
+ "beds": {"main": [[0, "C"], [4, "Am"], [8, "F"], [12, "G"]]}
+}

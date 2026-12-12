@@ -1,0 +1,53 @@
+[
+  {
+    "seconds": 2.9,
+    "onsets": [
+      0.0,
+      1.449
+    ]
+  },
+  {
+    "seconds": 0.6,
+    "onsets": [
+      0.0
+    ]
+  },
+  {
+    "seconds": 0.61,
+    "onsets": [
+      0.0
+    ]
+  },
+  {
+    "seconds": 0.6,
+    "onsets": [
+      0.0
+    ]
+  },
+  {
+    "seconds": 0.61,
+    "onsets": [
+      0.0
+    ]
+  },
+  {
+    "seconds": 2.25,
+    "onsets": [
+      0.0
+    ]
+  },
+  {
+    "seconds": 0.6,
+    "onsets": [
+      0.0
+    ]
+  },
+  {
+    "seconds": 7.99,
+    "onsets": [
+      0.0,
+      1.48,
+      3.917
+    ]
+  }
+]

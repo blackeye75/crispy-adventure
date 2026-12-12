@@ -1,0 +1,10 @@
+[
+  {"id": "q", "say": ["Higher, or lower?", "Comment the level you reach."], "show": "Is note 2 *higher* or *lower*? Comment the *level* you reach."},
+  {"id": "a1", "say": "Higher!", "show": "*Higher!* Twelve keys apart."},
+  {"id": "a2", "say": "Lower!", "show": "*Lower!* Seven keys apart."},
+  {"id": "a3", "say": "Higher!", "show": "*Higher!* Three keys apart."},
+  {"id": "a4", "say": "Lower!", "show": "*Lower!* Two keys apart."},
+  {"id": "last", "say": "Last level. Only one key apart.", "show": "Last level. Only *one key* apart."},
+  {"id": "a5", "say": "Higher!", "show": "*Higher!* Did you get it?"},
+  {"id": "why", "say": ["Here's why it works.", "Every level, the two notes get closer.", "One key apart is a half step: the smallest step in Western music."], "show": "Every level the notes get *closer*. One key apart is a *half step*, the smallest step there is."}
+]

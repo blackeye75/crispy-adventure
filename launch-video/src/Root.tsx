@@ -45,6 +45,9 @@ import { BOOGIE_FRAMES, BoogieCover, BoogieReel } from "./vertical/boogie/Boogie
 import { HORROR_FRAMES, HorrorCover, HorrorReel } from "./vertical/horror/HorrorReel";
 import { COUNT_CHORD_FRAMES, CountChordCover, CountChordReel } from "./vertical/count-chord/CountChordReel";
 import { NAME_MELODY_FRAMES, NameMelodyCover, NameMelodyReel } from "./vertical/name-melody/NameMelodyReel";
+import { HIGHER_LOWER_FRAMES, HigherLowerCover, HigherLowerReel } from "./vertical/higher-lower/HigherLowerReel";
+import { THREE_CHORDS_FRAMES, ThreeChordsCover, ThreeChordsReel } from "./vertical/three-chords/ThreeChordsReel";
+import { SARGAM_FRAMES, SargamCover, SargamReel } from "./vertical/sargam/SargamReel";
 import { PROMO2_FRAMES, Promo2Cover, PromoReel as Promo2Reel } from "./vertical/promo2/PromoReel";
 import { CoverBarre, CoverBittersweet, CoverChordQuiz, CoverEarTest, CoverPentatonic, CoverSus, CoverFourChords, CoverHomeChord, CoverMajorMinor, CoverPowerChord, CoverTwelve } from "./vertical/Covers";
 import { FPS } from "./theme";
@@ -93,6 +96,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ReelHorror" component={HorrorReel} durationInFrames={HORROR_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelCountChord" component={CountChordReel} durationInFrames={COUNT_CHORD_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelNameMelody" component={NameMelodyReel} durationInFrames={NAME_MELODY_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelHigherLower" component={HigherLowerReel} durationInFrames={HIGHER_LOWER_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelThreeChords" component={ThreeChordsReel} durationInFrames={THREE_CHORDS_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelSargam" component={SargamReel} durationInFrames={SARGAM_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelMajorMinor" component={MajorMinorReel} durationInFrames={MAJOR_MINOR_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelFourChords" component={FourChordsReel} durationInFrames={FOUR_CHORDS_FRAMES} width={1080} height={1920} fps={FPS} />
     {/* Covers for the 9:16 lesson reels. */}
@@ -126,6 +132,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CoverHorror" component={HorrorCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverCountChord" component={CountChordCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverNameMelody" component={NameMelodyCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverHigherLower" component={HigherLowerCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverThreeChords" component={ThreeChordsCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverSargam" component={SargamCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverFourChords" component={CoverFourChords} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     {/* Story posters: stills, 1080 × 1920. */}
     <Composition id="PosterUsp" component={PosterUsp} durationInFrames={1} width={1080} height={1920} fps={FPS} />
