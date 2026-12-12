@@ -129,6 +129,8 @@ src/
 
 ## Marketing videos and lesson reels (`launch-video/`)
 
+**Read `launch-video/REEL-VIRAL.md` before making any reel.** It holds the hook, layout, colour, motion and sound rules learned from the owner's feedback and the insights. Add every new lesson to it.
+
 Every **lesson video** must have, in this order:
 
 1. **Hook (first 3 seconds):** sound in the first second, and a promise of the payoff saved for the end (the song, the improvisation), so people stay.

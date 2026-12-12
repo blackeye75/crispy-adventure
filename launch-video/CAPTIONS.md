@@ -310,3 +310,28 @@ Why it works: each group is the same tiny pattern moved up one step. That's call
 **Pin this comment**
 
 How many notes in the opening run? 🤔 Comment your number, the answer is at the end 👇
+
+## Reel 41 · Pattern #10 (remake): groups of three
+
+Post this instead of reel 40, not as well as it: both are Pattern #10.
+
+**Caption**
+
+This run sounds pro. You'll play it in 30 seconds 🎹🎸 How many notes was it? Guess before the answer 👇
+
+The secret is groups of 3: 1 2 3, then 2 3 4, then 3 4 5… up the C major scale and back down.
+1. Slow: count it out loud.
+2. Fast: same groups, full speed.
+3. Guitar: walk it up one string, three notes at a time.
+4. Dark: same white keys, start on A (A minor).
+5. The answer, and why your ear loves it: the same tiny pattern moved up one step (a sequence).
+
+🔖 Save this for practice, and follow @fret.key for Pattern #11.
+
+**Hashtags**
+
+#pianotutorial #pianoexercise #scales #learnpiano #guitarlesson #shred #musictheory #practicetips #beginnerpiano #fretkey
+
+**Pin this comment**
+
+How many notes in the opening run? 🤔 Comment your number before the answer at the end 👇

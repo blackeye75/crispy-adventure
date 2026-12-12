@@ -1,0 +1,9 @@
+[
+  {"id": "hook", "say": ["This run sounds pro.", "In thirty seconds, you'll play it too.", "Guess how many notes, and comment!", "The secret? Groups of three."], "hi": ["pro", "thirty", "seconds", "how", "many", "three"]},
+  {"id": "teach", "say": ["One, two, three.", "Two, three, four.", "Three, four, five."], "hi": ["Two,", "Three,"]},
+  {"id": "fast", "say": "Now speed it up.", "hi": ["speed"]},
+  {"id": "guitar", "say": ["On guitar,", "walk it up one string, three notes at a time."], "hi": ["one", "string", "three"]},
+  {"id": "twist", "say": ["Now the twist:", "same keys, but start on A,", "and it turns dark."], "hi": ["A", "dark"]},
+  {"id": "answer", "say": ["How many notes?", "Forty-eight."], "hi": ["Forty-eight."]},
+  {"id": "why", "say": ["Here's why it works.", "Each group is the same tiny pattern, moved up one step.", "Your ear loves a pattern it can follow."], "hi": ["same", "pattern", "follow."]}
+]

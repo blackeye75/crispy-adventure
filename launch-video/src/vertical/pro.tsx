@@ -295,7 +295,7 @@ export const Piano3D = ({ from, to, width, h, lane = 0, speed = 8, f, lit = {}, 
 /** A guitar neck (high e on top) tilted back in 3D, `fw` px per fret, frets 1 to `frets`. */
 export type NeckDot = { s: number; fret: number; c: string; label?: ReactNode; o?: number };
 export const neckX = (fret: number, fw: number) => 70 + (fret - 0.5) * fw;
-export const Neck3D = ({ frets, fw, sy = 58, dots, tilt = 16, hiString, style, overlay }: { frets: number; fw: number; sy?: number; dots: NeckDot[]; tilt?: number; hiString?: number; style?: CSSProperties; overlay?: ReactNode }) => {
+export const Neck3D = ({ frets, fw, sy = 58, dots, tilt = 16, hiString, style, overlay, r = 24 }: { frets: number; fw: number; sy?: number; dots: NeckDot[]; tilt?: number; hiString?: number; style?: CSSProperties; overlay?: ReactNode; r?: number }) => {
   const W = 70 + frets * fw + 30, H = sy * 5 + 120, y0 = 60;
   return (
     <div style={{ position: "absolute", perspective: 1600, ...style }}>
@@ -311,8 +311,8 @@ export const Neck3D = ({ frets, fw, sy = 58, dots, tilt = 16, hiString, style, o
           {overlay}
           {dots.map((d, i) => (
             <g key={i} opacity={d.o ?? 1}>
-              <circle cx={neckX(d.fret, fw)} cy={y0 + d.s * sy} r={24} fill={d.c} stroke={P.white} strokeWidth={4} />
-              {d.label && <text x={neckX(d.fret, fw)} y={y0 + d.s * sy + 9} textAnchor="middle" fontFamily={sans} fontWeight={900} fontSize={24} fill={P.white}>{d.label}</text>}
+              <circle cx={neckX(d.fret, fw)} cy={y0 + d.s * sy} r={r} fill={d.c} stroke={P.white} strokeWidth={4} />
+              {d.label && <text x={neckX(d.fret, fw)} y={y0 + d.s * sy + r * 0.375} textAnchor="middle" fontFamily={sans} fontWeight={900} fontSize={r} fill={P.white}>{d.label}</text>}
             </g>
           ))}
         </svg>
@@ -323,7 +323,7 @@ export const Neck3D = ({ frets, fw, sy = 58, dots, tilt = 16, hiString, style, o
 
 // ---- HUD ------------------------------------------------------------------------------------------------------------------
 /** Header: series tag, difficulty, a live equaliser, the open loop and chapter progress. */
-export const ProHeader = ({ tag, level, promise, chapters, chapter, f, len, fg, level01 }: { tag: string; level: string; promise: string; chapters: string[]; chapter: number; f: number; len: number; fg: string; level01: number }) => {
+export const ProHeader = ({ tag, level, promise, chapters, chapter, f, len, fg, level01, chaptersIn = 1 }: { tag: string; level: string; promise: string; chapters: string[]; chapter: number; f: number; len: number; fg: string; level01: number; chaptersIn?: number }) => {
   const inv = fg === P.navy ? P.white : P.navy;
   return (
     <>
@@ -339,7 +339,7 @@ export const ProHeader = ({ tag, level, promise, chapters, chapter, f, len, fg, 
           <Mono c={fg} size={20}>{promise}</Mono>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 80, right: 80, top: 216, display: "flex", gap: 8 }}>
+      <div style={{ position: "absolute", left: 80, right: 80, top: 216, display: "flex", gap: 8, opacity: chaptersIn }}>
         {chapters.map((name, k) => (
           <div key={name} style={{ flex: 1 }}>
             <div style={{ height: 7, borderRadius: 4, backgroundColor: fg === P.navy ? "rgba(27,31,59,0.18)" : "rgba(255,255,255,0.24)", overflow: "hidden" }}>
@@ -370,7 +370,7 @@ export const wordsOf = (line: Said, t: { seconds: number; onsets: number[] }) =>
  * Short-form captions: two or three words at a time, each popping in as it is spoken, the word being said on a
  * coral sticker. `lead` is the frame the voice starts at inside the scene.
  */
-export const ProCaption = ({ line, timing, f, lead, len }: { line: Said; timing: { seconds: number; onsets: number[] }; f: number; lead: number; len: number }) => {
+export const ProCaption = ({ line, timing, f, lead, len, stick = P.coral }: { line: Said; timing: { seconds: number; onsets: number[] }; f: number; lead: number; len: number; stick?: string }) => {
   const words = wordsOf(line, timing).map((w) => ({ ...w, f: lead + w.at * 30, fe: lead + w.end * 30 }));
   const chunks: (typeof words)[] = [[]];
   words.forEach((w) => { chunks[chunks.length - 1].push(w); if (chunks[chunks.length - 1].length === 3 || w.last || /[,.!?:]$/.test(w.w)) chunks.push([]); });
@@ -384,7 +384,7 @@ export const ProCaption = ({ line, timing, f, lead, len }: { line: Said; timing:
         const s = tween(f, w.f - 2, w.f + 5, 0.4, 1, BACK_OUT), now = f >= w.f - 1 && f <= w.fe + 3;
         return f < w.f - 2 ? null : (
           <span key={i} style={{ display: "inline-block", fontFamily: sans, fontSize: 66, fontWeight: 900, letterSpacing: -1.5, lineHeight: 1, scale: String(s), rotate: now ? "-3deg" : "0deg",
-            padding: "8px 16px", borderRadius: 18, backgroundColor: now ? P.coral : "transparent", border: now ? `4px solid ${P.navy}` : "4px solid transparent", boxShadow: now ? `5px 6px 0 ${P.navy}` : undefined,
+            padding: "8px 16px", borderRadius: 18, backgroundColor: now ? stick : "transparent", border: now ? `4px solid ${P.navy}` : "4px solid transparent", boxShadow: now ? `5px 6px 0 ${P.navy}` : undefined,
             color: w.hi && !now ? P.bg : P.white, WebkitTextStroke: now ? undefined : `12px ${P.navy}`, paintOrder: "stroke fill", textShadow: now ? undefined : `4px 6px 0 ${P.navy}` }}>
             {w.w.replace(/[,.!?:]$/, "")}
           </span>
