@@ -472,3 +472,73 @@ The 3rd decides: 4 keys up from the root sounds happy (major), 3 keys up sounds 
 
 What did you score out of 5? Most people miss #5 👇
 
+
+---
+
+## Reel 46 · Name the feeling #2
+
+**Caption**
+
+5 new chords, 5 new feelings 🎧 Name all 5 in the comments before the answer 👇
+
+1. C7: bluesy
+2. Cadd9: hopeful
+3. Caug: suspense
+4. Cm7: chill
+5. Cm(maj7): spy movie
+
+All five start on the same C. Add a note or move one, and your ear hears a new feeling.
+🔖 Save this, and follow @fret.key for Name the feeling #3.
+
+**Hashtags**
+
+#musictheory #pianochords #chords #learnpiano #eartraining #pianotutorial #songwriting #musicproducer #musician #fretkey
+
+**Pin this comment**
+
+What did chord 5 feel like to you? Name all 5 before you watch the answer 👇
+
+---
+
+## Reel 47 · Movie sounds #2
+
+**Caption**
+
+Every movie uses these 3 sounds 🎬 Which scene is each one? Comment before the answer 👇
+
+1. Dream: the whole-tone scale (C D E F♯ G♯ A♯). Every step is 2 keys, so no note feels like home.
+2. Wonder: D major over C. The F♯ is the magic note.
+3. Sad scene: A minor to F. Two notes stay, E moves up to F.
+
+🔖 Save this, and follow @fret.key for Movie sounds #3.
+
+**Hashtags**
+
+#filmmusic #musictheory #filmscore #pianotutorial #learnpiano #composer #chords #soundtrack #musician #fretkey
+
+**Pin this comment**
+
+Which movie scene did sound 1 make you think of? 👇
+
+---
+
+## Reel 48 · Same song, but sad #2
+
+**Caption**
+
+You know this song. But not like this 🎂 How many notes did I change? Comment a number 👇
+
+Happy Birthday (public domain), first two lines:
+Happy: G G A G C B · G G A G D C
+Sad: G G A♭ G C B · G G A♭ G D C
+
+Just one note name changes: every A drops to A♭. Under the tune, C major turns into C minor (E → E♭).
+🔖 Save this, and follow @fret.key for Same song, but sad #3.
+
+**Hashtags**
+
+#happybirthday #pianotutorial #learnpiano #musictheory #majorvsminor #easypiano #pianocover #sadpiano #musician #fretkey
+
+**Pin this comment**
+
+How many notes did I change? Guess first, the answer is at the end 👇

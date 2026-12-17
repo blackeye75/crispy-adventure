@@ -34,11 +34,11 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 ### Ear training and listening
 
 1. [x] **Happy or sad? Part 2:** five chords, 3 seconds each, then the answer reveal. Make parts 3 and 4 harder by adding sus and 7th chords. *Reel 15 was part 1. Reel 45 is part 2: F, Dm, Cmaj7, Am7, Gsus4 (neither); comment question: your score out of 5. Next: part 3 with dim, aug and add9.*
-2. [x] **Name the feeling:** play major, minor, sus, diminished and major 7th chords, and viewers comment the emotion each one gives them. *Reel 37, Name the feeling #1 (editorial paper, ink and orange): C, Cm, Csus4, Cdim, Cmaj7; slot roll lands on happy, sad, floating, scary, dreamy. Next: #2 with 7th, add9 and augmented chords.*
+2. [x] **Name the feeling:** play major, minor, sus, diminished and major 7th chords, and viewers comment the emotion each one gives them. *Reel 37, Name the feeling #1 (editorial paper, ink and orange): C, Cm, Csus4, Cdim, Cmaj7; slot roll lands on happy, sad, floating, scary, dreamy. Reel 46 is #2 (editorial): C7, Cadd9, Caug, Cm7, Cm(maj7); bluesy, hopeful, suspense, chill, spy movie. Next: #3.*
 3. [ ] **Which chord comes next?** Play C, F, G… then stop. The answer is C, because your ear wants to go home. *Close to reel 9 (G7 pulls home); give it a new payoff before making it.*
 4. [x] **Higher or lower?** Two notes play; guess which is higher, getting harder each round. *Reel 34, Ear game #1 (Aurora): five levels, 12 → 7 → 3 → 2 → 1 keys apart; comment question: what level did you reach? Next: Ear game #2 (levels 6–10, e.g. two notes played together, or the same note on different instruments).*
-5. [x] **Same song, but sad:** Twinkle Twinkle in major, then in minor, in 30 seconds. *Reel 28, "Same song, but sad #1" (black and gold); comment question: how many notes changed? Next: another public-domain tune.*
-6. [x] **The horror-movie chord:** one diminished chord, and why it sounds tense. *Reel 31, "Movie sounds #1" (Bdim7, B D F A♭, escaping to C); comment question: guess its name. Next: superhero, sad scene or chase.*
+5. [x] **Same song, but sad:** Twinkle Twinkle in major, then in minor, in 30 seconds. *Reel 28, "Same song, but sad #1" (black and gold); comment question: how many notes changed? Reel 48 is #2 (editorial): Happy Birthday, lines 1–2; only A changes (to A♭), the chords go C → Cm. Next: #3 with another public-domain tune.*
+6. [x] **The horror-movie chord:** one diminished chord, and why it sounds tense. *Reel 31, "Movie sounds #1" (Bdim7, B D F A♭, escaping to C); comment question: guess its name. Reel 47 is #2 (editorial): dream (whole-tone scale), wonder (D/C, Lydian F♯), sad scene (Am → F). Next: #3, e.g. chase or superhero (the victory ending is Pattern #3).*
 
 ### "One shape" tricks
 

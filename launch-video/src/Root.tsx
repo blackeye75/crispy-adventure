@@ -57,6 +57,9 @@ import { THREES41_FRAMES, Threes41Cover, Threes41Reel } from "./vertical/threes4
 import { WALKUP_FRAMES, WalkupCover, WalkupReel } from "./vertical/walkup/WalkupReel";
 import { SLIDEIN_FRAMES, SlideinCover, SlideinReel } from "./vertical/slidein/SlideinReel";
 import { MOODS2_FRAMES, Moods2Cover, Moods2Reel } from "./vertical/moods2/Moods2Reel";
+import { MOVIE2_FRAMES, Movie2Cover, Movie2Reel } from "./vertical/movie2/Movie2Reel";
+import { SAD_BIRTHDAY_FRAMES, SadBirthdayCover, SadBirthdayReel } from "./vertical/sad-birthday/SadBirthdayReel";
+import { FEELINGS2_FRAMES, Feelings2Cover, Feelings2Reel } from "./vertical/feelings2/Feelings2Reel";
 import { SYNC1_FRAMES, Sync1Cover, Sync1Reel } from "./vertical/sync1/Sync1Reel";
 import { SYNC2_FRAMES, Sync2Cover, Sync2Reel } from "./vertical/sync2/Sync2Reel";
 import { PROMO2_FRAMES, Promo2Cover, PromoReel as Promo2Reel } from "./vertical/promo2/PromoReel";
@@ -119,6 +122,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ReelWalkup" component={WalkupReel} durationInFrames={WALKUP_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelSlidein" component={SlideinReel} durationInFrames={SLIDEIN_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelMoods2" component={Moods2Reel} durationInFrames={MOODS2_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelMovie2" component={Movie2Reel} durationInFrames={MOVIE2_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelSadBirthday" component={SadBirthdayReel} durationInFrames={SAD_BIRTHDAY_FRAMES} width={1080} height={1920} fps={FPS} />
+    <Composition id="ReelFeelings2" component={Feelings2Reel} durationInFrames={FEELINGS2_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelSync1" component={Sync1Reel} durationInFrames={SYNC1_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelSync2" component={Sync2Reel} durationInFrames={SYNC2_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelMajorMinor" component={MajorMinorReel} durationInFrames={MAJOR_MINOR_FRAMES} width={1080} height={1920} fps={FPS} />
@@ -166,6 +172,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CoverWalkup" component={WalkupCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverSlidein" component={SlideinCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverMoods2" component={Moods2Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverMovie2" component={Movie2Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverSadBirthday" component={SadBirthdayCover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverFeelings2" component={Feelings2Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverSync1" component={Sync1Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverSync2" component={Sync2Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverFourChords" component={CoverFourChords} durationInFrames={1} width={1080} height={1920} fps={FPS} />

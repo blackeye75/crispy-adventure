@@ -47,6 +47,11 @@ The rule above all others: **the first 3 seconds decide reach.** If people skip 
 7. Reel 36: the Sa Re Ga voice sounded fizzy and the single notes were unclear. A cleaner voice was not enough: the
    owner said the names still sounded weird and out of sync with the music. Fixed by singing every name on its
    piano note, on a 100 bpm beat grid, over a bed that changes key with the twist (see §8).
+8. Reels 43–45 (pop): fine. Two notes for the next ones:
+   - Reel 37's editorial look (paper, ink, orange) is the owner's favourite for palette, motion, editing, text and
+     scene transitions, and it performed well. Reels 46–48 use it through `src/vertical/editorial.tsx`.
+   - The sung "G A B C" over the walk-up in reel 43 sounded weird. Fixed by dropping the voice there: the piano plays the
+     walk alone and the names show on screen. Sing note names only where the naming system is the lesson (sargam).
 
 ---
 
@@ -192,7 +197,7 @@ The canvas is 1080×1920, with 80 px gutters on each side, so content is **920 p
 |---|---|---|
 | Bright pop | Yellow #FFD84D, navy #1B1F3B, coral #FF5E5B, mint #22C99A, white, blue #2E6BFF | Pattern reels, 38–41 |
 | Aurora | See `src/vertical/aurora.tsx` | 34–36 |
-| Editorial | Paper, ink and orange | 37 |
+| Editorial | Paper #EFE9DD, ink #121214, orange #FF4A1C, green #1F9D55 (Easy dot only); kit in `src/vertical/editorial.tsx` | 37, 46–48. **The owner's favourite.** |
 | Black and gold | See `src/theme.tsx` | Lesson videos, unless the owner asks for another |
 
 **60-30-10**
@@ -481,6 +486,8 @@ polish (easing, motion blur, sound effects) → review → render.
   - Hiss check: in vowel frames (over 70% of energy below 1 kHz), energy above 6 kHz relative to energy below 1 kHz.
     Aim for −33 dB or lower; `af_heart` syllables measured −23 to −25 dB.
   - Kokoro runs a comma-separated list of syllables together; give each syllable its own item instead.
+  - **Don't sing note names as an illustration** (reel 43: the owner found a sung "G A B C" over the piano walk weird).
+    When the notes themselves teach the point, let the piano play them alone and show the names on screen.
 - Music: original arrangements (`scripts/make-arrangement-music.mjs`) and public-domain tunes only.
 
 ---
@@ -583,3 +590,6 @@ npx remotion still Cover<Id> ../brand/<cover>.png
 | 44 | Pattern #12, the slide-in | Pop + pro kit + `viral.tsx` | Mary Had a Little Lamb kept secret as the comment question; an arc hops from the key below into the note; a live tune line with mint hooks on slid notes; Plain/Jazzy switch; twist: the lean inside a chord (bluesy). |
 | 45 | Happy or sad? #2 | Pop + pro kit + `viral.tsx` | Ear game: five bar-locked rounds (chord, 3-2-1 countdown on the beat, reveal); five result chips fill in; navy floods in on sad, mint on the trick (Gsus4); why counts the keys to the 3rd. |
 | 41 | Pattern #10 remade | Pop + pro kit + this playbook | Poster frame 0; "play it in 30 s" promise; roadmap → chapter bar; one anchored keyboard; strict grid; 2 backgrounds + 1 flood. **Reference build.** |
+| 46 | Name the feeling #2 | Editorial + `editorial.tsx` | Reel 37's format on a 120 bpm song: C7, Cadd9, Caug, Cm7, Cm(maj7); hook flashes all five on the beat while the ground cuts; slot roll per round; callouts on added or moved notes; why stacks five mini keyboards on one C. |
+| 47 | Movie sounds #2 | Editorial + `editorial.tsx` | Three scenes, 4 bars each: dream (whole-tone run, a "2" hop over every step), wonder (D/C, F → F♯), sad scene (Am → F, E → F); why rows name the one change in each. |
+| 48 | Same song, but sad #2 | Editorial + `editorial.tsx` | Happy Birthday lines 1–2 as a 100 bpm waltz: sad version in the hook, then happy and sad with two rows of note chips; circle wipes turn the pages (ink, paper, orange); slot roll counts down to "1." (every A → A♭); why: chord C → Cm and tune A → A♭. |

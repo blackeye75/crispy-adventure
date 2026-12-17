@@ -246,7 +246,8 @@ export const WalkupReel = () => {
       <ProCaption line={lineOf(S.line)} timing={timing[S.line]} f={si === 0 ? t + 4 : t} lead={S.lead} len={len} stick={S.bg === P.coral ? P.navy : P.coral} />
 
       <Audio src={staticFile("vertical/walkup/seg-song.wav")} volume={(v) => (v < PLAIN ? 0.7 : v >= WHY ? 0.4 : 0.6) * Math.min(1, (WALKUP_FRAMES - v) / 25)} />
-      {SCENES.map((s, i) => <Sequence key={i} from={s.start + s.lead} layout="none"><Audio src={staticFile(`vertical/walkup/vo-${s.line + 1}.wav`)} volume={0.95} /></Sequence>)}
+      {/* no voice on the walk: the piano plays G A B C alone and the names show on screen (sung names sounded odd) */}
+      {SCENES.map((s, i) => s.line !== 2 && <Sequence key={i} from={s.start + s.lead} layout="none"><Audio src={staticFile(`vertical/walkup/vo-${s.line + 1}.wav`)} volume={0.95} /></Sequence>)}
       <Fx at={0} name="impact" volume={0.3} />
       <Fx at={0} name="sub" volume={0.35} />
       {ROADMAP.map((_, k) => <Fx key={k} at={H.play + 14 + k * 4} name="pop" volume={0.18} />)}
