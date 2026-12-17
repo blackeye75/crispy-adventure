@@ -1,0 +1,9 @@
+[
+  {"id": "hook", "voice": "af_aoede", "speed": 1.07, "say": ["This tune sounds jazzy.", "One trick. You'll get it in thirty seconds.", "Name the tune? Comment before the answer!", "The trick: start one key below."], "hi": ["jazzy.", "thirty", "seconds.", "Name", "tune?", "below."]},
+  {"id": "plain", "voice": "af_aoede", "say": ["Here it is, plain.", "Now add the key below."], "hi": ["plain.", "below."]},
+  {"id": "slow", "voice": "af_aoede", "say": ["Tap the key just below,", "then the real note, fast."], "hi": ["below,", "fast."]},
+  {"id": "guitar", "voice": "af_aoede", "say": "On guitar, start one fret low, and slide up.", "hi": ["fret", "slide"]},
+  {"id": "twist", "voice": "af_aoede", "say": ["Now do it inside a chord,", "and it turns bluesy."], "hi": ["chord,", "bluesy."]},
+  {"id": "answer", "voice": "af_aoede", "say": ["The tune?", "Mary Had a Little Lamb."], "hi": ["Mary"]},
+  {"id": "why", "voice": "af_aoede", "say": ["Here's why it works.", "The key below leans into the real note.", "That little lean is the sound of jazz."], "hi": ["leans", "jazz."]}
+]

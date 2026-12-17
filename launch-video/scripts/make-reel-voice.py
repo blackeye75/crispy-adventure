@@ -12,6 +12,7 @@ A line's words go in one of three forms:
 - "items" + "sing": [60, 62, ...]  each item is sung on that MIDI note, its vowel exactly on the beat ("beat" seconds,
                                 fixed), held "hold" seconds. The clip starts "pre" (0.2 s) before the first vowel, so
                                 the consonant leads like a singer's; timing gets "pre" and the vowel onsets.
+                                "at": [seconds…] places the vowels at uneven times instead of one per beat.
 A line may also set "voice", "lang" and "speed" (for example Hindi sargam in Devanagari: "voice": "hf_alpha", "lang": "hi").
 Single syllables come out hissy from some voices (af_heart): measure, and prefer af_aoede or a native voice (REEL-VIRAL.md §8).
 """
@@ -108,7 +109,7 @@ for n, line in enumerate(lines, 1):
     if "sing" in line:
         pre = line.get("pre", 0.2)
         clips = [sing(c, rate, 440 * 2 ** ((m - 69) / 12), line.get("hold", 0.44), pre) for c, m in zip(clips, line["sing"])]
-        starts = [round(k * line["beat"], 3) for k in range(len(clips))]
+        starts = line.get("at") or [round(k * line["beat"], 3) for k in range(len(clips))]  # "at": uneven times, seconds
     elif "items" in line:
         # never let one word run into the next: the beat is at least the longest word plus a breath
         beat = max(line["beat"], max(len(c) for c in clips) / rate + 0.08)

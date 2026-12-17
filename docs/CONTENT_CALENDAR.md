@@ -20,20 +20,20 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 8. [ ] **Anchor fingers (guitar):** G → Cadd9 → Em7 → Dsus4, keeping the 3rd fret on the top two strings the whole time. It sounds pro and is easy to play. *Guitar-only, so it needs the owner's real clip for the hook.*
 9. [x] **The boogie bass line:** notes 1–3–5–6–♭7–6–5–3 over any chord give instant blues. Twist: use it in the minor version. *Reel 30, Pattern #7 (black and gold); comment question: guess the style (boogie-woogie).*
 10. [ ] **Sus to the real chord:** Dsus4 → D, Asus2 → A. One move makes any strum sound "produced". *Reel 14 covered sus chords; needs a new payoff.*
-11. [ ] **The walk-up:** G, then A, then B, then C. Step through the notes between two chords and the change sounds smooth.
+11. [x] **The walk-up:** G, then A, then B, then C. Step through the notes between two chords and the change sounds smooth. *Reel 43, Pattern #11; twist: walk down (C B A G F), emotional; comment question: how many notes make it pro? (two).*
 
 ### Melody and lead patterns
 
 12. [x] **Groups of three:** play the scale as 1-2-3, 2-3-4, 3-4-5… and it sounds like a shred lick. *(Reel 40, Pattern #10)*
 13. [x] **Add a second voice:** play a melody, then add the scale note a third above each note. It sounds like two singers. *(Reel 39, Pattern #9)*
-14. [ ] **The jazz slide-in:** hit the note one fret below the target first, then slide up into it.
+14. [x] **The jazz slide-in:** hit the note one fret below the target first, then slide up into it. *Reel 44, Pattern #12, piano first (the key a half step below) on Mary Had a Little Lamb; twist: inside a chord, bluesy; comment question: name the tune.*
 15. [x] **The pretty arpeggio:** play notes 1–5–8–10 of any chord, i.e. root, fifth, octave and the 3rd an octave up. It's beautiful on any chord. Twist: lower the 10th by a half step for the minor version. *Reel 38, Pattern #8 (bright pop with the reference-clip motion); comment question: which note makes it pretty? (the 10th).*
 
 ## Beginner reels (40–60 s ideas; now made at 30–40 s)
 
 ### Ear training and listening
 
-1. [ ] **Happy or sad? Part 2:** five chords, 3 seconds each, then the answer reveal. Make parts 3 and 4 harder by adding sus and 7th chords. *Reel 15 was part 1.*
+1. [x] **Happy or sad? Part 2:** five chords, 3 seconds each, then the answer reveal. Make parts 3 and 4 harder by adding sus and 7th chords. *Reel 15 was part 1. Reel 45 is part 2: F, Dm, Cmaj7, Am7, Gsus4 (neither); comment question: your score out of 5. Next: part 3 with dim, aug and add9.*
 2. [x] **Name the feeling:** play major, minor, sus, diminished and major 7th chords, and viewers comment the emotion each one gives them. *Reel 37, Name the feeling #1 (editorial paper, ink and orange): C, Cm, Csus4, Cdim, Cmaj7; slot roll lands on happy, sad, floating, scary, dreamy. Next: #2 with 7th, add9 and augmented chords.*
 3. [ ] **Which chord comes next?** Play C, F, G… then stop. The answer is C, because your ear wants to go home. *Close to reel 9 (G7 pulls home); give it a new payoff before making it.*
 4. [x] **Higher or lower?** Two notes play; guess which is higher, getting harder each round. *Reel 34, Ear game #1 (Aurora): five levels, 12 → 7 → 3 → 2 → 1 keys apart; comment question: what level did you reach? Next: Ear game #2 (levels 6–10, e.g. two notes played together, or the same note on different instruments).*

@@ -402,3 +402,73 @@ The twist: start on D and sing it again. Sa and Do move with you (they name the 
 **Pin this comment**
 
 Sa Re Ga, Do Re Mi or C D E: which did you learn first? 👇
+
+---
+
+## Reel 43 · Pattern #11: the walk-up
+
+**Caption**
+
+Plain chords → pro in one move 🎹 How many notes make the difference? Comment your guess 👇
+
+Walk the bass up to the next chord, one step at a time:
+• C to F: walk C, D, E, then land on F
+• G to C: walk G, A, B, then land on C
+Walk it down instead (C, B, A, G, F) and it turns emotional.
+🔖 Save this, and follow @fret.key for Pattern #12.
+
+**Hashtags**
+
+#pianotutorial #pianochords #walkingbass #musictheory #learnpiano #guitarlesson #chordprogression #easypiano #songwriting #fretkey
+
+**Pin this comment**
+
+How many notes make it pro? Comment your guess (the answer is at the end) 👇
+
+---
+
+## Reel 44 · Pattern #12: the slide-in
+
+**Caption**
+
+One key makes any tune sound jazzy 🎹 Name the tune? Comment before the answer 👇
+
+• Tap the key just below a long note (D♯ before E, F♯ before G)
+• Then play the real note, fast
+• On guitar: one fret low, then slide up
+Twist: do it inside a chord (E♭ into E over C) and it turns bluesy.
+🔖 Save this, and follow @fret.key for Pattern #13.
+
+**Hashtags**
+
+#jazzpiano #pianotutorial #pianotricks #musictheory #learnpiano #bluespiano #easypiano #guitarlesson #improvisation #fretkey
+
+**Pin this comment**
+
+Name the tune! Comment before you watch the answer 👇
+
+---
+
+## Reel 45 · Happy or sad? #2
+
+**Caption**
+
+Happy or sad? 5 chords, and most people miss #5 🎧 Comment your score out of 5 👇
+
+1. F
+2. Dm
+3. Cmaj7
+4. Am7
+5. Gsus4 (the trick)
+
+The 3rd decides: 4 keys up from the root sounds happy (major), 3 keys up sounds sad (minor). No 3rd at all? It just waits.
+🔖 Save this, and follow @fret.key for Happy or sad? #3.
+
+**Hashtags**
+
+#eartraining #musictheory #pianotutorial #learnpiano #majorvsminor #musicquiz #chords #pianochords #musician #fretkey
+
+**Pin this comment**
+
+What did you score out of 5? Most people miss #5 👇
+

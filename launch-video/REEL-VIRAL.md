@@ -518,6 +518,11 @@ npx remotion render <Id> out/<name>.mp4 --codec=h264 --crf=16 --audio-codec=aac 
 npx remotion still Cover<Id> ../brand/<cover>.png
 ```
 
+- Shared pieces for new reels (grid constants, dot grid, highlighter, the roadmap that morphs into the chapter bar,
+  chips, arrangement notes as frames) live in `src/vertical/viral.tsx`.
+- Render the whole reel's music as **one continuous song segment** in `arrangement.json`, one part per scene, so
+  every scene starts on a bar line and the picture reads its notes from the same file (reels 43–45).
+
 ---
 
 ## 12. Checklist before delivering a reel
@@ -574,4 +579,7 @@ npx remotion still Cover<Id> ../brand/<cover>.png
 | Sync #1 | Ode to Joy, drop by drop | Pop + beat-sync kit | One ball lands on every note; ×2 tempo halfway; a 3-ball chord as the payoff. No voice. |
 | 42 · Sync #2 | Six layers, one song | Pop + beat-sync kit + hits file | Full mix first, strip-down to zero, one layer per bar, each layer mapped to its pro movement (kick → punch, snare → shape turn, hi-hat → ticks, bass → size, chords → blob morph, melody → height); drum-machine grid shows the beat markers; drop resolves the phrase. |
 | 36 v2 | Sa Re Ga = Do Re Mi = C D E, remade | Pop + pro kit + this playbook | Names sung on pitch and on the beat (Hindi `hf_alpha` for sargam, `af_aoede` for the rest), 100 bpm grid, bed C → D; one 3-row name table over one piano; twist: Sa slides to D, sargam is sung again from D while the letters flip to D E F♯ G A B C♯ D. Original reel 36 kept. |
+| 43 | Pattern #11, the walk-up | Pop + pro kit + `viral.tsx` | One continuous 120 bpm song, every scene on a bar line; numbered stairs rise over the keys as the bass walks; chord chips light per change; twist walks down on navy; answer "2" on a coral flood. |
+| 44 | Pattern #12, the slide-in | Pop + pro kit + `viral.tsx` | Mary Had a Little Lamb kept secret as the comment question; an arc hops from the key below into the note; a live tune line with mint hooks on slid notes; Plain/Jazzy switch; twist: the lean inside a chord (bluesy). |
+| 45 | Happy or sad? #2 | Pop + pro kit + `viral.tsx` | Ear game: five bar-locked rounds (chord, 3-2-1 countdown on the beat, reveal); five result chips fill in; navy floods in on sad, mint on the trick (Gsus4); why counts the keys to the 3rd. |
 | 41 | Pattern #10 remade | Pop + pro kit + this playbook | Poster frame 0; "play it in 30 s" promise; roadmap → chapter bar; one anchored keyboard; strict grid; 2 backgrounds + 1 flood. **Reference build.** |

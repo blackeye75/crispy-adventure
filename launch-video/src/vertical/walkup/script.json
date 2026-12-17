@@ -1,0 +1,9 @@
+[
+  {"id": "hook", "voice": "af_aoede", "say": ["These chords sound pro.", "You'll play them in thirty seconds.", "How many notes make it pro? Comment your guess!", "The secret: walk the bass."], "hi": ["pro.", "thirty", "seconds.", "How", "many", "walk"]},
+  {"id": "plain", "voice": "af_aoede", "say": ["Plain chords sound like this.", "Now, walk up."], "hi": ["Plain", "walk"]},
+  {"id": "walk", "voice": "af_aoede", "items": ["G.", "A.", "B.", "C."], "sing": [67, 69, 71, 72], "at": [0, 1.0, 1.5, 2.0], "beat": 0.5, "caption": ["G", "A", "B", "C"]},
+  {"id": "guitar", "voice": "af_aoede", "say": "On guitar, it's the two low strings.", "hi": ["low"]},
+  {"id": "twist", "voice": "af_aoede", "say": ["Now walk down,", "and it turns emotional."], "hi": ["down,", "emotional."]},
+  {"id": "answer", "voice": "af_aoede", "say": ["How many notes make it pro?", "Just two."], "hi": ["two."]},
+  {"id": "why", "voice": "af_aoede", "say": ["Here's why it works.", "The bass moves one step at a time,", "so your ear can follow it into the next chord."], "hi": ["step", "follow"]}
+]

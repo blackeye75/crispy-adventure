@@ -1,0 +1,9 @@
+[
+  {"id": "hook", "voice": "af_aoede", "speed": 1.12, "say": ["Happy or sad?", "Five chords. Most people miss number five.", "Comment your score!"], "hi": ["Happy", "sad?", "five.", "score!"]},
+  {"id": "r1", "voice": "af_aoede", "say": "Happy.", "hi": ["Happy."]},
+  {"id": "r2", "voice": "af_aoede", "say": "Sad.", "hi": ["Sad."]},
+  {"id": "r3", "voice": "af_aoede", "say": "Still happy.", "hi": ["happy."]},
+  {"id": "r4", "voice": "af_aoede", "say": "Still sad.", "hi": ["sad."]},
+  {"id": "r5", "voice": "af_aoede", "say": ["Neither!", "It's waiting for this."], "hi": ["Neither!", "this."]},
+  {"id": "why", "voice": "af_aoede", "say": ["Here's why it works.", "One note decides: the third.", "Four keys up sounds happy. Three, sad.", "No third? It just waits."], "hi": ["third.", "happy.", "sad.", "waits."]}
+]
