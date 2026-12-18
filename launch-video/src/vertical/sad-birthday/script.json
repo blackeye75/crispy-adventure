@@ -2,6 +2,6 @@
   {"id": "hook", "voice": "af_aoede", "say": ["You know this song. But not like this.", "How many notes did I change? Comment a number."], "show": "You know this song. *Not like this.* How many notes changed? *Comment a number* 👇"},
   {"id": "happy", "voice": "af_aoede", "say": "Here's the happy one.", "show": "The *happy* version, in C major."},
   {"id": "sad", "voice": "af_aoede", "say": "Now the sad one.", "show": "The *sad* version, in C minor. Spot the change?"},
-  {"id": "answer", "voice": "af_aoede", "say": ["Just one.", "Every A drops to A flat."], "show": "*Just one:* every A drops to *A♭*."},
+  {"id": "answer", "voice": "af_aoede", "say": ["Just one note changed.", "Every A drops to A flat."], "show": "*Just one:* every A drops to *A♭*."},
   {"id": "why", "voice": "af_aoede", "say": ["Here's why it works.", "Under the tune, C major turns into C minor. Its E drops to E flat.", "With the A lowered too, the whole song sounds sad."], "show": "The chord goes *C major → C minor* (E → E♭), and the tune's *A → A♭*. That's sad."}
 ]

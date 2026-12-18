@@ -1,9 +1,9 @@
 [
   {"id": "hook", "voice": "af_aoede", "say": ["Five new chords. Five new feelings.", "Name all five in the comments, before I tell you."], "show": "5 new chords, 5 new *feelings*. Name all 5 in the comments 👇"},
-  {"id": "r1", "voice": "af_aoede", "say": "Bluesy.", "show": "Chord 1: *bluesy*. C major, plus B♭."},
-  {"id": "r2", "voice": "af_aoede", "say": "Hopeful.", "show": "Chord 2: *hopeful*. C major, plus a D on top."},
-  {"id": "r3", "voice": "af_aoede", "say": "Suspense.", "show": "Chord 3: *suspense*. The G moved up to G♯."},
-  {"id": "r4", "voice": "af_aoede", "say": "Chill.", "show": "Chord 4: *chill*. E down to E♭, plus B♭."},
-  {"id": "r5", "voice": "af_aoede", "say": "Spy movie.", "show": "Chord 5: *spy movie*. E down to E♭, plus B."},
+  {"id": "r1", "voice": "af_aoede", "say": "This one sounds bluesy.", "show": "Chord 1: *bluesy*. C major, plus B♭."},
+  {"id": "r2", "voice": "af_aoede", "say": "This one sounds hopeful.", "show": "Chord 2: *hopeful*. C major, plus a D on top."},
+  {"id": "r3", "voice": "af_aoede", "say": "This one sounds like suspense.", "show": "Chord 3: *suspense*. The G moved up to G♯."},
+  {"id": "r4", "voice": "af_aoede", "say": "This one sounds chill.", "show": "Chord 4: *chill*. E down to E♭, plus B♭."},
+  {"id": "r5", "voice": "af_aoede", "say": "This one sounds like a spy movie.", "show": "Chord 5: *spy movie*. E down to E♭, plus B."},
   {"id": "why", "voice": "af_aoede", "say": ["Here's why it works.", "All five start on the same C.", "Add a note, or move one, and your ear hears a new feeling."], "show": "All five start on the *same C*. *Add a note or move one*, and the feeling changes."}
 ]

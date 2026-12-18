@@ -486,6 +486,9 @@ polish (easing, motion blur, sound effects) → review → render.
   - Hiss check: in vowel frames (over 70% of energy below 1 kHz), energy above 6 kHz relative to energy below 1 kHz.
     Aim for −33 dB or lower; `af_heart` syllables measured −23 to −25 dB.
   - Kokoro runs a comma-separated list of syllables together; give each syllable its own item instead.
+  - **Never voice a one-word line** (reels 46–48: the owner found the reveals "Bluesy." "Dream." "Just one." off and
+    weird, while full sentences sounded fine). Say the reveal as a short sentence: "This one sounds bluesy.",
+    "That's the dream sound.", "Just one note changed." The big on-screen word still lands on the impact.
   - **Don't sing note names as an illustration** (reel 43: the owner found a sung "G A B C" over the piano walk weird).
     When the notes themselves teach the point, let the piano play them alone and show the names on screen.
 - Music: original arrangements (`scripts/make-arrangement-music.mjs`) and public-domain tunes only.
