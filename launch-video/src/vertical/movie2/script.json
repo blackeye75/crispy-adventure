@@ -1,7 +1,7 @@
 [
-  {"id": "hook", "voice": "af_aoede", "say": ["Three sounds every movie uses.", "Which scene is each one? Comment before I tell you."], "show": "3 sounds every *movie* uses. Which scene is each? *Comment* 👇"},
-  {"id": "dream", "voice": "af_aoede", "say": ["That's the dream sound.", "Every step is two keys apart, so no note feels like home."], "show": "*Dream.* Every step is *2 keys*, so no note feels like home."},
-  {"id": "wonder", "voice": "af_aoede", "say": ["That's the wonder sound.", "Play D major over a C. That F sharp is the magic note."], "show": "*Wonder.* D major over C. The *F♯* is the magic note."},
-  {"id": "sad", "voice": "af_aoede", "say": ["That's the sad scene sound.", "A minor to F. Two notes stay, one moves up a single key."], "show": "*Sad scene.* A minor to F: two notes stay, *E moves up to F*."},
-  {"id": "why", "voice": "af_aoede", "speed": 1.1, "say": ["Here's why it works.", "Each sound changes one thing about normal major.", "Equal steps float, a sharp fourth shines, and minor sounds sad."], "show": "Each sound changes *one thing* about major: equal steps *float*, a sharp 4th *shines*, minor is *sad*."}
+  {"id": "hook", "voice": "am_puck", "say": ["Three sounds every movie uses.", "Which scene is each one? Comment before I tell you."], "show": "3 sounds every *movie* uses. Which scene is each? *Comment* 👇"},
+  {"id": "dream", "voice": "am_puck", "say": ["That's the dream sound.", "Every step is two keys apart, so no note feels like home."], "show": "*Dream.* Every step is *2 keys*, so no note feels like home."},
+  {"id": "wonder", "voice": "am_puck", "say": ["That's the wonder sound.", "Play D major over a C. That F sharp is the magic note."], "show": "*Wonder.* D major over C. The *F♯* is the magic note."},
+  {"id": "sad", "voice": "am_puck", "say": ["That's the sad scene sound.", "A minor to F. Two notes stay, one moves up a single key."], "show": "*Sad scene.* A minor to F: two notes stay, *E moves up to F*."},
+  {"id": "why", "voice": "am_puck", "speed": 1.1, "say": ["Here's why it works.", "Each sound changes one thing about normal major.", "Equal steps float, a sharp fourth shines, and minor sounds sad."], "show": "Each sound changes *one thing* about major: equal steps *float*, a sharp 4th *shines*, minor is *sad*."}
 ]

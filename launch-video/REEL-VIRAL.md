@@ -473,7 +473,9 @@ polish (easing, motion blur, sound effects) → review → render.
 - Voice: Kokoro via `scripts/make-reel-voice.py`. Split lines into parts so each part's onset is known and the
   picture can land on the words. Each line in `script.json` may set its own `voice`, `lang` and `speed`.
   - **Single syllables sound fizzy in `af_heart`** (reel 36: "Saa." "Ray." had about 10 dB more hiss than the other
-    voices). Use `af_aoede` for English narration and for Do Re Mi / C D E.
+    voices).
+  - **Narration voices (owner's choice, December 2026):** female `af_bella`; male `am_michael` or `am_puck`. Use only
+    these for narration (reels 46 Bella, 47 Puck, 48 Michael). `af_aoede` is retired for narration.
   - **Sargam in a native voice:** `hf_alpha`, `lang: "hi"`, Devanagari text (सा। रे। गा। …).
   - **Sing note names, never speak them over the piano.** A flat spoken "Re" over a piano D sounds wrong, and names at
     speech rhythm fight the beat. Give the line `"sing": [midi…]` and a fixed `"beat"`: each syllable is re-pitched to
