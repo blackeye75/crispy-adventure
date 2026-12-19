@@ -1,0 +1,8 @@
+[
+  {"id": "hook", "voice": "am_michael", "speed": 1.08, "say": ["One shape, and every note sounds good.", "How many notes are in it? Comment a number."], "show": "One shape, and *every note* sounds good. How many notes are in it? *Comment a number* 👇"},
+  {"id": "find", "voice": "am_michael", "speed": 1.08, "say": ["Find A on the low E string, at fret five.", "The box starts there."], "show": "Find *A* on the low E string, at *fret 5*. The box starts there."},
+  {"id": "shape", "voice": "am_michael", "speed": 1.08, "say": ["Two notes on every string, frets five to eight.", "The middle three strings stop at seven."], "show": "*Two notes* on every string, frets 5 to 8. The *middle three* stop at 7."},
+  {"id": "roots", "voice": "am_michael", "speed": 1.08, "say": ["The orange dots are all A.", "Start and end your licks on them."], "show": "The orange dots are all *A*. Start and end your licks on them."},
+  {"id": "updown", "voice": "am_michael", "speed": 1.08, "say": ["Play it up and down, one note per click.", "Twelve dots, but only five notes."], "show": "Play it *up and down*, one note per click. 12 dots, but only *5 notes*."},
+  {"id": "why", "voice": "am_michael", "speed": 1.08, "say": ["Here's why it works.", "This is A minor pentatonic: five notes, with no half steps between them.", "So nothing clashes over A minor."], "show": "*A minor pentatonic*: five notes, *no half steps* between them. Nothing clashes over A minor."}
+]

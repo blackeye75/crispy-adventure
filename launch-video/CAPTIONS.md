@@ -588,3 +588,26 @@ Practice: play one note, say its name out loud, two minutes a day.
 **Pin this comment**
 
 What note is the "?" on the neck? Comment it before the answer 👇 Then try the 3 in the "Your turn" part.
+
+## Reel 51 · Fretboard decoded #3
+
+**Caption**
+
+One shape on the guitar, and every note in it sounds good 🎸 How many notes are in the box? Comment a number 👇
+
+• Find A on the low E string at fret 5. The box starts there.
+• Two notes on every string, frets 5 to 8. The middle three strings stop at 7.
+• The orange dots are all A, your home note. Start and end your licks on them.
+• 12 dots, but only 5 notes: A C D E G. That's A minor pentatonic.
+
+Practice: play it up and down, one note per click, slowly. Then make up a lick that ends on an A.
+
+🔖 Save this, and follow @fret.key for Fretboard decoded #4: improvising in this box.
+
+**Hashtags**
+
+#guitarlessons #pentatonic #guitarscales #fretboard #learnguitar #guitarsolo #guitartips #musictheory #guitarpractice #fretkey
+
+**Pin this comment**
+
+How many notes are in the box? Count the dots, then watch to the end. The answer is a twist 👇
