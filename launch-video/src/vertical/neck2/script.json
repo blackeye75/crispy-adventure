@@ -1,0 +1,8 @@
+[
+  {"id": "hook", "voice": "am_michael", "speed": 1.08, "say": ["Name any note on the guitar in two seconds.", "What note is this? Comment it before the answer."], "show": "Name *any note* in 2 seconds. What note is this? *Comment it* 👇"},
+  {"id": "dots", "voice": "am_michael", "speed": 1.08, "say": ["Start with the dots.", "On the low E string, frets three, five and seven are G, A, B.", "On the A string, the same dots are C, D, E."], "show": "Start with the *dots*. Low E string: *G A B*. A string: *C D E*."},
+  {"id": "fill", "voice": "am_michael", "speed": 1.08, "say": ["B to C and E to F are one fret apart.", "Every other step is two frets."], "show": "*B to C* and *E to F* are one fret apart. Every other step is *two*."},
+  {"id": "copy", "voice": "am_michael", "speed": 1.08, "say": ["The high E string copies the low E.", "So the mystery note is C."], "show": "The *high E* copies the *low E*. So the mystery note is *C*."},
+  {"id": "test", "voice": "am_michael", "speed": 1.08, "say": "Your turn. Say each note out loud before it shows.", "show": "Your turn. Say each note *out loud* before it shows."},
+  {"id": "why", "voice": "am_michael", "speed": 1.08, "say": ["Here's why it works.", "The dots sit on the same frets on every string.", "Learn the notes at the dots, and every other note is one or two frets away."], "show": "The dots sit on the *same frets* on every string. Every other note is *one or two frets* away."}
+]

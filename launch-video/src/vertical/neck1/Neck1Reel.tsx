@@ -16,8 +16,8 @@ import timing from "./timing.json";
 
 const B = 15;
 const NAME = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
-const noteName = (m: number) => NAME[m % 12];
-const natural = (m: number) => !noteName(m).includes("♯");
+export const noteName = (m: number) => NAME[m % 12];
+export const natural = (m: number) => !noteName(m).includes("♯");
 const sec = (i: number) => Math.ceil(timing[i].seconds * 30);
 const on = (i: number, part: number) => Math.round(timing[i].onsets[part] * 30);
 
@@ -34,11 +34,11 @@ const GS: [number, number][] = [[6, 3], [5, 10], [4, 5], [3, 0], [3, 12], [2, 8]
 const NECK = { top: 716, height: 380 };
 const G = { from: 0, to: 12, width: 920, height: 380 };
 
-const paperDot = (s: number, fret: number, k = 1): FretDot => {
+export const paperDot = (s: number, fret: number, k = 1): FretDot => {
   const m = midiAt(s, fret), nat = natural(m);
   return { s, fret, c: nat ? E.paper : "#55555C", ink: nat ? E.ink : E.paper, label: noteName(m), scale: k * (nat ? 1 : 0.82) };
 };
-const hot = (s: number, fret: number, k = 1, label?: ReactNode): FretDot => ({ s, fret, c: E.accent, ink: E.paper, label: label ?? noteName(midiAt(s, fret)), scale: k, ring: true });
+export const hot = (s: number, fret: number, k = 1, label?: ReactNode): FretDot => ({ s, fret, c: E.accent, ink: E.paper, label: label ?? noteName(midiAt(s, fret)), scale: k, ring: true });
 
 /** Reel 49: Fretboard decoded #1. 9:16, 37 s. */
 export const Neck1Reel = () => {

@@ -565,3 +565,26 @@ The whole guitar neck in 30 seconds 🎸 How many different notes are on it? Com
 **Pin this comment**
 
 How many different notes are on a guitar? Guess first, the answer is in the video 👇
+
+## Reel 50 · Fretboard decoded #2
+
+**Caption**
+
+Name any note on the guitar in 2 seconds 🎸 What's the mystery note at fret 8 on the high E string? Comment it before the answer 👇
+
+• Start with the dots: on the low E string, frets 3, 5, 7 are G A B.
+• On the A string, the same dots are C D E.
+• B to C and E to F are one fret apart. Every other step is two frets.
+• The high E string has the same notes as the low E.
+
+Practice: play one note, say its name out loud, two minutes a day.
+
+🔖 Save this, and follow @fret.key for Fretboard decoded #3: finding a scale.
+
+**Hashtags**
+
+#guitarlessons #fretboard #guitarnotes #learnguitar #guitartips #musictheory #guitarist #guitarpractice #beginnerguitar #fretkey
+
+**Pin this comment**
+
+What note is the "?" on the neck? Comment it before the answer 👇 Then try the 3 in the "Your turn" part.
