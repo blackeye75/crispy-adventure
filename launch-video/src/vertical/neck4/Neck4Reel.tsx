@@ -33,15 +33,16 @@ const HOOK = 11 * B, ANS = HOOK, RULE = ANS + 7 * B, PRAC = RULE + 9 * B, TURN =
 export const NECK4_FRAMES = END * 2;
 const HOOK_VOICE = at(2.5) + 6, ASK = HOOK_VOICE + on(0, 1), V = 2, WHY_VOICE = 8;
 const CUE = timing[5].onsets.map((s) => WHY_VOICE + Math.round(s * 30));
-const FLY = 8, NT = 930, NH = 330, OY = NH / 2, BOX_X = (fretX({ from: 0, to: 12, width: 920, height: NH }, 4) + fretX({ from: 0, to: 12, width: 920, height: NH }, 8)) / 2;
+// stage grid: bubbles 584–780, neck centred at y 1086 between them and the caption (1370), 48+ px clear each side at max zoom 1.6
+const FLY = 8, NH = 290, OY = NH / 2, NT = 1086 - OY, BOX_X = (fretX({ from: 0, to: 12, width: 920, height: NH }, 4) + fretX({ from: 0, to: 12, width: 920, height: NH }, 8)) / 2;
 const G = { from: 0, to: 12, width: 920, height: NH };
-const YQ = 596, YA = 712, PILL = 54, GAP = 8;
+const YQ = 584, YA = 690, PILL = 54, GAP = 8;
 
 /** Camera keys over absolute time: zoom about the box, turn and tilt in degrees; eased between keys, plus sway. */
 const KEYS: [number, number, number, number][] = [
   // t, zoom, turn, tilt
-  [0, 1.55, -6, 18], [60, 1.6, 3, 16], [HOOK, 1.62, 2, 15], [HOOK + 12, 1.46, -1, 15], [ANS + at(4.5), 1.72, -3, 13],
-  [RULE + 14, 1.28, 0, 5], [PRAC, 1.36, 1, 6], [PRAC + 20, 1.42, 5, 12], [TURN, 1.48, 4, 12], [TURN + 20, 1.52, -5, 14],
+  [0, 1.5, -6, 18], [60, 1.54, 3, 16], [HOOK, 1.56, 2, 15], [HOOK + 12, 1.42, -1, 15], [ANS + at(4.5), 1.6, -3, 13],
+  [RULE + 14, 1.3, 0, 5], [PRAC, 1.36, 1, 6], [PRAC + 20, 1.42, 5, 12], [TURN, 1.46, 4, 12], [TURN + 20, 1.5, -5, 14],
   [WHY, 1.4, -2, 12], [WHY + 24, 1, 0, 8], [END, 1, 0, 8],
 ];
 const camera = (t: number) => {
@@ -246,7 +247,7 @@ export const Neck4Reel = () => {
         <div style={{ fontSize: 112, fontWeight: 900, letterSpacing: -4, lineHeight: 1, textAlign: "center" }}><Words f={f} at={12} step={3} words={["Here’s", <span key="w" style={{ color: E.accent }}>why.</span>]} /></div>
       </div>
     );
-    below = <FollowCard f={f} at={CUE[2] + 40} next="Fretboard decoded #5" ink={E.ink} paper={KEY_WHITE} accent={E.accent} top={1176} />;
+    below = <FollowCard f={f} at={CUE[2] + 40} next="Fretboard decoded #5" ink={E.ink} paper={KEY_WHITE} accent={E.accent} top={1128} />; // title, neck, card and caption spaced evenly (about 140 px gaps)
   }
 
   const cap = { text: script[scene].show, f, len, voice: sec(scene) + (scene === 0 ? HOOK_VOICE : why ? WHY_VOICE : V) };
