@@ -3,6 +3,6 @@
   {"id": "twelve", "voice": "am_michael", "speed": 1.08, "say": "There are only twelve, and every string climbs them one fret at a time.", "show": "Only *12 notes*. Every string climbs them *one fret* at a time."},
   {"id": "gaps", "voice": "am_michael", "speed": 1.08, "say": ["E and F sit side by side, and so do B and C.", "Every other pair has a sharp between."], "show": "*E F* and *B C* sit side by side. Every other pair has a *sharp* between."},
   {"id": "repeat", "voice": "am_michael", "speed": 1.08, "say": "At fret twelve, it all starts again, one octave up.", "show": "At *fret 12* it all starts again, *one octave up*."},
-  {"id": "octave", "voice": "am_michael", "speed": 1.08, "say": ["From the low E string, skip two strings and go two frets up.", "Now find every G."], "show": "Same note: skip *2 strings*, go *2 frets* up. Now find *every G*."},
+  {"id": "octave", "voice": "am_michael", "speed": 1.08, "say": ["From the low E string, skip one string and go two frets up.", "Now find every G."], "show": "Same note: skip *1 string*, go *2 frets* up. Now find *every G*."},
   {"id": "why", "voice": "am_michael", "speed": 1.08, "say": ["Here's why it works.", "Each fret is one half step, and there are only twelve notes.", "Learn one string, and octaves copy it across the neck."], "show": "Each fret is *one half step*, and there are only *12 notes*. Learn one string; *octaves* copy it."}
 ]

@@ -143,7 +143,7 @@ export const Neck1Reel = () => {
     );
     below = !every && f >= at(1) + 6 && (
       <div style={{ position: "absolute", left: 0, right: 0, top: 1200, display: "flex", justifyContent: "center", scale: String(k(at(1) + 6)) }}>
-        <div style={{ padding: "14px 32px", borderRadius: 999, backgroundColor: E.accent, color: E.paper, fontSize: 40, fontWeight: 900 }}>skip 2 strings · 2 frets up</div>
+        <div style={{ padding: "14px 32px", borderRadius: 999, backgroundColor: E.accent, color: E.paper, fontSize: 40, fontWeight: 900 }}>skip 1 string · 2 frets up</div>
       </div>
     );
   } else {

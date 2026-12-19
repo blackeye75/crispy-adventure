@@ -554,7 +554,7 @@ The whole guitar neck in 30 seconds 🎸 How many different notes are on it? Com
 • Only 12 notes. Every string climbs them one fret at a time.
 • E–F and B–C sit side by side. Every other pair has a sharp between.
 • Fret 12 = the open string, one octave up (that's the double dots).
-• Octave shape: from the low E string, skip 2 strings and go 2 frets up. Same note.
+• Octave shape: from the low E string, skip 1 string and go 2 frets up. Same note.
 
 🔖 Save this, and follow @fret.key for Fretboard decoded #2: remembering every note.
 
