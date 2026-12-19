@@ -458,6 +458,64 @@ polish (easing, motion blur, sound effects) → review → render.
 
 **Owner feedback:** Sync #1 "looks cool". The owner asked for more of this style, with a fresh idea each time.
 
+## 7d. The director's method (owner's rule, December 2026)
+
+Every new reel, and every remake, is planned like a short film by an animation director. Reel 52 was the first one made this way.
+
+**Step 1: the director's brief comes first, with no code.** Show it to the owner and wait for a yes. It holds:
+
+- the one feeling the viewer should be left with;
+- a beat-by-beat shot list with timestamps: what moves, where the camera is, what is lit and what is heard;
+- the format: 1080×1920 at 60 fps, as an MP4 made in Remotion, 30–40 s long. Instagram can't post an HTML or Canvas file, and our reach rules beat the template's 10 s;
+- the sound plan for each beat;
+- 3 ideas to make it even more cinematic.
+
+Then build exactly what the brief says.
+
+**Step 2: movement.** Nothing moves at one steady speed.
+
+- Ease every move: ease in to start, ease out to stop, with cubic or expo curves or springs. Use linear only for things that are meant to look mechanical.
+- Anticipation: before every big action, a small pull back the other way.
+- Follow-through and overlap: when the main body stops, its loose parts (trails, tags, tails, bubbles) keep moving and settle a moment later.
+- Move along arcs, not straight lines. Use a little squash and stretch for weight. Fast means light; slow means heavy.
+- Secondary motion everywhere (breathing dots, drifting dust, floating particles): the frame is never fully still.
+
+**Step 3: light.** It guides the eye.
+
+- One key light. The subject is the brightest thing on screen, and everything else falls off into shadow.
+- A glow on the subject, a rim light to lift it off the background, and a soft vignette.
+- A limited palette. The background is darker and less saturated than the subject.
+- Depth: soft contact shadows, and haze or dust visible in the light.
+
+**Step 4: camera.** It is never locked off.
+
+- Plan the camera moves in the shot list: a slow push in on key moments, a change of angle between beats, and gentle drift or handheld sway in between.
+- Parallax: the foreground, the subject and the background move at different speeds.
+- Blur the far layers for depth of field. Frame with intent (rule of thirds), with the subject always in the light.
+
+**Step 5: sound.** It is half the experience.
+
+- A sound plan for every beat: a whoosh on fast moves, a soft impact on landings, an ambient bed, and a music mood with a BPM.
+- Every hit lands on the exact frame of its action.
+
+**Step 6: finish.**
+
+- Animation runs on time, not frame counts. In Remotion at 60 fps, work in 30 fps units (`t = frame / 2`) so the motion kit keeps its speed and every move gets in-between frames.
+- Shots flow out of each other through matching motion, a morph or a camera move. No hard cuts unless they land on a beat.
+- End on a clean loop, or on a held final frame with a slow fade.
+- Before delivering, check the reel against movement, light, camera and sound, and fix anything that looks cheap, flat, stiff or static.
+- Check the spacing at the camera's closest zoom. Owner feedback on reel 52: the zoomed neck ran into the caption. Size the subject for its largest zoom, centre it in the space between its neighbours, and leave at least 48 px clear on every side.
+
+**The kit (from reel 52, `src/vertical/neck4/Neck4Reel.tsx`):**
+
+- eased camera keys with sway;
+- a key-light beam with dust in it;
+- parallax foreground bokeh and a vignette;
+- sparks on arcs with fading trails;
+- spring bubbles with squash and settle;
+- ripple rings on landings;
+- a warm flash on the payoff.
+
 ## 8. Sound
 
 - Sound on frame 0: the show-off take plus impact and sub.
@@ -548,6 +606,11 @@ npx remotion still Cover<Id> ../brand/<cover>.png
 ---
 
 ## 12. Checklist before delivering a reel
+
+**Director's method (§7d)**
+
+- [ ] The brief was shown to the owner first, and the build matches it.
+- [ ] Movement, light, camera and sound are checked. Nothing looks stiff, flat or static, and nothing crowds its neighbours at the closest zoom.
 
 **Hook**
 
