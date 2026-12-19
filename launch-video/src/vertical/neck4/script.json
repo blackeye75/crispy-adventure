@@ -1,0 +1,8 @@
+[
+  {"id": "hook", "voice": "am_michael", "speed": 1.08, "say": ["My guitar just asked a question.", "Did it sound finished? Comment yes or no."], "show": "My guitar just *asked a question.* Did it sound finished? *Comment yes or no* 👇"},
+  {"id": "answer", "voice": "am_michael", "speed": 1.08, "say": ["Now it answers.", "Same notes, but it ends on A."], "show": "Now it *answers.* Same notes, but it *ends on A.*"},
+  {"id": "rule", "voice": "am_michael", "speed": 1.08, "say": ["End on A, and it sounds finished.", "End anywhere else, and it sounds like a question."], "show": "End on *A*: it sounds *finished.* End anywhere else: it sounds like a *question.*"},
+  {"id": "practice", "voice": "am_michael", "speed": 1.08, "say": ["Ask with a few notes.", "Answer with the same rhythm, and land on A."], "show": "*Ask* with a few notes. *Answer* with the same rhythm, and *land on A.*"},
+  {"id": "turn", "voice": "am_michael", "speed": 1.08, "say": "Your turn. Answer it.", "show": "Your turn. *Answer it.*"},
+  {"id": "why", "voice": "am_michael", "speed": 1.08, "say": ["Here's why it works.", "A is home in A minor.", "Landing on it releases the tension, like a full stop at the end of a sentence."], "show": "*A is home* in A minor. Landing on it releases the tension, like a *full stop.*"}
+]

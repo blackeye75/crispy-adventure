@@ -74,5 +74,5 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 1. [x] **The whole neck:** only 12 notes, E–F and B–C with no gap, fret 12 = fret 0, the octave shape, every G. *Reel 49.*
 2. [x] **Remember the notes:** learn the natural notes on the low E and A strings (with landmarks at frets 3, 5, 7, 12), and the high E copies the low E. *Reel 50.* Still to do: the D, G and B strings by octave shapes.
 3. [x] **Find a scale:** the A minor pentatonic box at fret 5, where the roots sit, up and down. *Reel 51.*
-4. [ ] **Improvise in a scale:** a short lick in that box over a backing loop, with a bend and a slide shown on the neck and as tab (technique OWNER REVIEW).
+4. [x] **Improvise in a scale:** a short lick in that box over a backing loop, with a bend and a slide shown on the neck and as tab (technique OWNER REVIEW). *Reel 52 did call and response; the bend and slide move to a later reel with a real clip.*
 5. [ ] **Shapes and patterns:** connect the five pentatonic shapes, and how to play along with any song in that key.

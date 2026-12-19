@@ -611,3 +611,26 @@ Practice: play it up and down, one note per click, slowly. Then make up a lick t
 **Pin this comment**
 
 How many notes are in the box? Count the dots, then watch to the end. The answer is a twist 👇
+
+## Reel 52 · Fretboard decoded #4
+
+**Caption**
+
+My guitar just asked a question 🎸 Did the first lick sound finished? Comment YES or NO 👇
+
+Improvising is a conversation:
+• Ask: play a few notes from the box and end anywhere but A.
+• Answer: same rhythm, but land on A.
+• Ending on A sounds finished. Ending anywhere else sounds like a question.
+
+Practice: 90 bpm over an A minor backing. Ask for 2 bars, answer for 2 bars, and repeat.
+
+🔖 Save this, and follow @fret.key for Fretboard decoded #5.
+
+**Hashtags**
+
+#guitarlessons #improvisation #guitarsolo #pentatonic #learnguitar #guitarimprov #guitartips #musictheory #guitarpractice #fretkey
+
+**Pin this comment**
+
+Did the first lick sound finished? Comment YES or NO 👇 Then play your own answer and tell me the last note you landed on.
