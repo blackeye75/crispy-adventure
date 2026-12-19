@@ -4,7 +4,8 @@
 // A part may "mute" layers (["kick", "snare", "hat", "bass", "pad"]) to build a song up layer by layer, and "hits": true
 // writes hits-<segment>.json next to the arrangement: the beat of every kick, snare, hi-hat, bass note, chord and
 // melody note, so the picture can sync to exactly what is heard.
-// A part with "inst": "guitar" plays its notes on the real guitar samples in public/guitar (40 to 84) instead of piano.
+// A part with "inst": "guitar" plays its notes on the real guitar samples in public/guitar (40 to 84) instead of piano;
+// "inst": "bass" uses the real bass in public/bass (28 to 45), each note cut to its length.
 // Run: node scripts/make-arrangement-music.mjs src/vertical/birthday/arrangement.json public/vertical/birthday
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -75,7 +76,12 @@ function render({ notes, chords, len, spans = [] }, { wrap = false, tail = 2, hi
     }
   }
   for (let e = 0; drums && e < len * 2; e++) if (on("hat", e / 2)) { hat(e * BEAT / 2, e % 2 ? 0.06 : 0.1); log("hat", [e / 2, e % 2 ? 0.6 : 1]); }
-  notes.forEach(({ b, m, d, v, kind, inst }) => { const s = sample(m, inst), g = (kind === "melody" ? 0.6 : 0.5) * v; for (let k = 0; k < s.length; k++) add(b * BEAT, k, s[k] * g); log("notes", [b, m, d, v]); });
+  notes.forEach(({ b, m, d, v, kind, inst }) => {
+    const s = sample(m, inst), g = (kind === "melody" ? 0.6 : 0.5) * v;
+    const n = inst === "bass" ? Math.min(s.length, Math.round((d * BEAT + 0.06) * RATE)) : s.length, fade = 0.05 * RATE; // a bass note stops when the finger lifts
+    for (let k = 0; k < n; k++) add(b * BEAT, k, s[k] * g * Math.min(1, (n - k) / fade));
+    log("notes", [b, m, d, v]);
+  });
 
   const peak = out.reduce((p, v) => Math.max(p, Math.abs(v)), 0);
   const pcm = Buffer.alloc(44 + length * 2);

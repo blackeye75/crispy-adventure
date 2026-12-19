@@ -1,0 +1,8 @@
+[
+  {"id": "hook", "voice": "am_michael", "speed": 1.08, "say": ["A bass is a guitar with two strings missing.", "True or false? Comment before the answer."], "show": "A bass is a guitar with *two strings missing.* True or false? *Comment before the answer* 👇"},
+  {"id": "same", "voice": "am_michael", "speed": 1.08, "say": ["True, for the notes.", "Same four strings as the guitar's lowest four, one octave lower."], "show": "*True,* for the notes: the guitar's *lowest four strings,* one *octave lower.*"},
+  {"id": "twist", "voice": "am_michael", "speed": 1.08, "say": ["On bass, every string is five frets above the last.", "On guitar, the B string breaks it. Only four."], "show": "On bass, every string is *5 frets* above the last. On guitar, the *B string* breaks it: only *4.*"},
+  {"id": "shape", "voice": "am_michael", "speed": 1.08, "say": ["So on bass, one shape works on every string.", "Root, then one string up and two frets up. That's the fifth."], "show": "One shape, *every string:* root, then *1 string up, 2 frets up.* That's the *fifth.*"},
+  {"id": "turn", "voice": "am_michael", "speed": 1.08, "say": "Your turn. Root and fifth on E, A and D.", "show": "Your turn: *root and fifth* on E, A and D. Slow, 4 times each."},
+  {"id": "why", "voice": "am_michael", "speed": 1.08, "say": ["Here's why it works.", "Bass strings are all a fourth apart, five frets, so one shape fits everywhere.", "Guitar breaks that once, at the B string."], "show": "Every bass string is a *fourth* (5 frets) apart, so a shape works *everywhere.* Guitar breaks it once, at *B.*"}
+]

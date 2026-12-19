@@ -634,3 +634,26 @@ Practice: 90 bpm over an A minor backing. Ask for 2 bars, answer for 2 bars, and
 **Pin this comment**
 
 Did the first lick sound finished? Comment YES or NO 👇 Then play your own answer and tell me the last note you landed on.
+
+## Reel 53 · Fretboard decoded #5
+
+**Caption**
+
+A bass is a guitar with 2 strings missing 🎸 True or false? Comment before you watch the answer 👇
+
+Bass vs guitar, the one difference:
+• Bass tuning E A D G is the guitar's lowest four strings, one octave lower.
+• On bass, every string is 5 frets above the last.
+• On guitar, the G to B pair is only 4. That's why guitar shapes shift on the B string.
+
+Practice: root and fifth (1 string up, 2 frets up) on E, A and D. 70 bpm, 4 times each.
+
+🔖 Save this, and follow @fret.key for Fretboard decoded #6.
+
+**Hashtags**
+
+#basslessons #bassguitar #bassplayer #learnbass #guitarlessons #fretboard #musictheory #bassvsguitar #guitartips #fretkey
+
+**Pin this comment**
+
+A bass is a guitar with 2 strings missing: true or false? 👇 Then tell me: do you play guitar, bass or both?

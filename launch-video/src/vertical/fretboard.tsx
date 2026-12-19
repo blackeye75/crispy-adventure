@@ -21,23 +21,27 @@ export const fretX = ({ from, to, width }: Geo, n: number) => {
 };
 /** Where a finger goes: just behind the fret wire (fret 0: left of the nut). */
 export const dotX = (g: Geo, fret: number) => (fret === 0 ? OPEN / 2 : fretX(g, fret) - (fretX(g, fret) - fretX(g, fret - 1)) * 0.42);
-export const stringY = ({ height }: Geo, s: number) => 34 + ((s - 1) * (height - 68)) / 5;
+export const stringY = ({ height }: Geo, s: number, n = 6) => 34 + ((s - 1) * (height - 68)) / (n - 1);
+export const BASS_TUNING = [43, 38, 33, 28]; // strings 1 to 4: G2 D2 A1 E1
+export const BASS_GAUGE = [5.4, 6.4, 7.5, 8.7];
 
 const GAUGE = [1.7, 2.2, 2.9, 3.6, 4.5, 5.4];
 
 /**
  * The neck. `pluck` maps a string to frames since it was struck (it vibrates for about half a second); `dimStrings`
- * fades the strings not in use. `tilt` leans the top away like a camera looking down the neck.
+ * fades the strings not in use. `tilt` leans the top away like a camera looking down the neck. `gauge` sets the string
+ * count and widths (BASS_GAUGE for a bass); `ys` can place each string by hand (for a morph).
  */
-export const RealNeck = ({ from = 0, to = 12, width = 920, height = 330, left = 80, top, tilt = 16, turn = 0, zoom = 1, origin = "50% 50%", dots = [], pluck = {}, dimStrings = [], numbers = true, overlay }: {
+export const RealNeck = ({ from = 0, to = 12, width = 920, height = 330, left = 80, top, tilt = 16, turn = 0, zoom = 1, origin = "50% 50%", dots = [], pluck = {}, dimStrings = [], numbers = true, overlay, gauge = GAUGE, ys }: {
   from?: number; to?: number; width?: number; height?: number; left?: number; top: number; tilt?: number; turn?: number; zoom?: number; origin?: string;
-  dots?: FretDot[]; pluck?: Record<number, number>; dimStrings?: number[]; numbers?: boolean; overlay?: ReactNode;
+  dots?: FretDot[]; pluck?: Record<number, number>; dimStrings?: number[]; numbers?: boolean; overlay?: ReactNode; gauge?: number[]; ys?: number[];
 }) => {
   const g = { from, to, width, height }, x0 = from === 0 ? OPEN + 18 : 0, x1 = width - 6;
   const frets = Array.from({ length: to - from }, (_, i) => from + i + 1);
   const mid = (n: number) => (fretX(g, n) + fretX(g, n - 1)) / 2;
   const inlays = [3, 5, 7, 9, 15, 17, 19, 21].filter((n) => n > from && n <= to);
-  const r = Math.min(30, (height - 68) / 5 * 0.42);
+  const n = gauge.length, yAt = (s: number) => { const i = Math.min(n - 1, Math.max(1, Math.floor(s))); return ys ? ys[i - 1] + (s - i) * (ys[i] - ys[i - 1]) : stringY(g, s, n); }; // fractional s glides between strings
+  const r = Math.min(30, ((height - 68) / 5) * 0.42);
   return (
     <div style={{ position: "absolute", left, top, width, height: height + 60, perspective: 1900 }}>
       <div style={{ transform: `rotateX(${tilt}deg) rotateY(${turn}deg) scale(${zoom})`, transformOrigin: origin, transformStyle: "preserve-3d" }}>
@@ -67,7 +71,7 @@ export const RealNeck = ({ from = 0, to = 12, width = 920, height = 330, left = 
           {from === 0 && <rect x={x0 - 18} y={-2} width={18} height={height + 4} rx={3} fill="url(#bone)" />}
 
           {inlays.map((n) => <circle key={n} cx={mid(n)} cy={height / 2} r={12} fill="url(#pearl)" />)}
-          {[12, 24].filter((n) => n > from && n <= to).flatMap((n) => [stringY(g, 2.5), stringY(g, 4.5)].map((y) => <circle key={`${n}-${y}`} cx={mid(n)} cy={y} r={12} fill="url(#pearl)" />))}
+          {[12, 24].filter((k) => k > from && k <= to).flatMap((k) => [yAt((n + 1) / 2 - 1), yAt((n + 1) / 2 + 1)].map((y) => <circle key={`${k}-${y}`} cx={mid(k)} cy={y} r={12} fill="url(#pearl)" />))}
 
           {frets.map((n) => (
             <g key={n}>
@@ -78,8 +82,8 @@ export const RealNeck = ({ from = 0, to = 12, width = 920, height = 330, left = 
           <rect x={x0} y={0} width={x1 - x0} height={height} rx={6} fill="url(#sheen)" />
 
           {/* strings: a soft shadow on the wood, then the steel; wound strings get a winding texture */}
-          {GAUGE.map((w, i) => {
-            const s = i + 1, y = stringY(g, s), age = pluck[s], on = !dimStrings.includes(s);
+          {gauge.map((w, i) => {
+            const s = i + 1, y = yAt(s), age = pluck[s], on = !dimStrings.includes(s);
             const amp = age !== undefined && age >= 0 && age < 30 ? 5 * Math.exp(-age / 9) * Math.sin(age * 2.4) : 0;
             const sx = from === 0 ? x0 - 18 : 0, ex = width;
             const d = `M ${sx} ${y} Q ${(sx + ex) / 2} ${y + amp * 2} ${ex} ${y}`;
@@ -88,7 +92,7 @@ export const RealNeck = ({ from = 0, to = 12, width = 920, height = 330, left = 
                 <path d={d} transform="translate(0 6)" stroke="#000" strokeWidth={w + 1} opacity={0.45} fill="none" filter="url(#soft)" />
                 <path d={d} stroke="#B9BDC4" strokeWidth={w} fill="none" />
                 <path d={d} transform={`translate(0 ${-w * 0.22})`} stroke="#FFFFFF" strokeWidth={Math.max(0.8, w * 0.35)} opacity={0.75} fill="none" />
-                {s >= 4 && <path d={d} stroke="#5E5A52" strokeWidth={w} strokeDasharray="1.2 2.2" fill="none" opacity={0.55} />}
+                {w >= 3.5 && <path d={d} stroke="#5E5A52" strokeWidth={w} strokeDasharray="1.2 2.2" fill="none" opacity={0.55} />}
                 {Math.abs(amp) > 0.3 && <path d={`M ${sx} ${y} Q ${(sx + ex) / 2} ${y - amp * 2} ${ex} ${y}`} stroke="#fff" strokeWidth={w} opacity={0.35} fill="none" />}
               </g>
             );
@@ -100,7 +104,7 @@ export const RealNeck = ({ from = 0, to = 12, width = 920, height = 330, left = 
           {overlay}
 
           {dots.map((d, i) => {
-            const cx = dotX(g, d.fret), cy = stringY(g, d.s), k = d.scale ?? 1;
+            const cx = dotX(g, d.fret), cy = yAt(d.s), k = d.scale ?? 1;
             if (k <= 0) return null;
             return (
               <g key={i} transform={`translate(${cx} ${cy}) scale(${k})`}>
