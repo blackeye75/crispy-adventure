@@ -15,29 +15,29 @@ import timing from "./timing.json";
 // The feeling words are the usual descriptions, not facts (OWNER REVIEW): a viewer who hears something else is not wrong.
 // Music: one 120 bpm song (a beat is 15 frames); every hook flash, round, arpeggio note and landing sits on the grid.
 
-const CHORDS = [
+export const CHORDS = [
   { word: "Bluesy", name: "C7", tones: [60, 64, 67, 70], moved: { 70: "+ B♭" } as Record<number, string> },
   { word: "Hopeful", name: "C add9", tones: [60, 64, 67, 74], moved: { 74: "+ D" } as Record<number, string> },
   { word: "Suspense", name: "C aug", tones: [60, 64, 68], moved: { 68: "G → G♯" } as Record<number, string> },
   { word: "Chill", name: "C minor 7", tones: [60, 63, 67, 70], moved: { 63: "E → E♭", 70: "+ B♭" } as Record<number, string> },
   { word: "Spy", name: "C minor-major 7", tones: [60, 63, 67, 71], moved: { 63: "E → E♭", 71: "+ B" } as Record<number, string> },
 ];
-const NAMES: Record<number, string> = { 60: "C", 62: "D", 63: "E♭", 64: "E", 65: "F", 67: "G", 68: "G♯", 69: "A", 70: "B♭", 71: "B", 72: "C", 74: "D" };
+export const NAMES: Record<number, string> = { 60: "C", 62: "D", 63: "E♭", 64: "E", 65: "F", 67: "G", 68: "G♯", 69: "A", 70: "B♭", 71: "B", 72: "C", 74: "D" };
 const DECOYS = [["Calm", "Angry", "Proud", "Lonely", "Bright"], ["Tense", "Sleepy", "Sad", "Proud", "Lost"], ["Calm", "Sweet", "Happy", "Brave", "Silly"], ["Angry", "Tense", "Scary", "Bold", "Proud"], ["Happy", "Sleepy", "Brave", "Sweet", "Calm"]];
 
 const B = 15; // one beat at 120 bpm
 const sec = (i: number) => Math.ceil(timing[i].seconds * 30);
-const HOOK = 12 * B, ROUND = 8 * B, LAND = 3 * B, WHY = HOOK + 5 * ROUND;
-const FLASH = [0, 1, 2, 2.5, 3].map((b) => Math.round(b * B)); // the five chords in the hook, closer and closer
-const HOOK_VOICE = 6, ASK = HOOK_VOICE + Math.round(timing[0].onsets[1] * 30);
-const WHY_VOICE = 8, CUE = timing[6].onsets.map((s) => WHY_VOICE + Math.round(s * 30));
-const q = (x: number) => Math.round(Math.round(x / (B / 2)) * (B / 2)); // snap to the nearest half beat
+export const HOOK = 12 * B, ROUND = 8 * B, LAND = 3 * B, WHY = HOOK + 5 * ROUND;
+export const FLASH = [0, 1, 2, 2.5, 3].map((b) => Math.round(b * B)); // the five chords in the hook, closer and closer
+export const HOOK_VOICE = 6, ASK = HOOK_VOICE + Math.round(timing[0].onsets[1] * 30);
+export const WHY_VOICE = 8, CUE = timing[6].onsets.map((s) => WHY_VOICE + Math.round(s * 30));
+export const q = (x: number) => Math.round(Math.round(x / (B / 2)) * (B / 2)); // snap to the nearest half beat
 export const FEELINGS2_FRAMES = WHY + 18 * B;
-const ARP = [1, 1.5, 2, 2.5].map((b) => Math.round(b * B)); // the chord broken upwards in each round
+export const ARP = [1, 1.5, 2, 2.5].map((b) => Math.round(b * B)); // the chord broken upwards in each round
 
 const PIANO = { from: 60, to: 74, top: 700, h: 400 };
 const keyX = (m: number) => 80 + flatMid(60, 74, m);
-const arpOf = (t: number[]) => (t.length === 4 ? t : [...t, 72]);
+export const arpOf = (t: number[]) => (t.length === 4 ? t : [...t, 72]);
 
 /** Reel 46: Name the feeling #2. 9:16, 35 s. */
 export const Feelings2Reel = () => {

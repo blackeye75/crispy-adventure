@@ -14,32 +14,32 @@ import timing from "./timing.json";
 // The chords go C → Cm (E → E♭); the G chord keeps B natural (harmonic minor), so the tune's B stays. No lyrics shown.
 // One 100 bpm waltz (3/4, a beat is 18 frames); every note, ground cut and chip lands on the grid.
 
-const B = 18;
-const BEATS = [0, 0.75, 1, 2, 3, 4, 6, 6.75, 7, 8, 9, 10];
-const HAPPY = [67, 67, 69, 67, 72, 71, 67, 67, 69, 67, 74, 72];
-const SAD = HAPPY.map((m) => (m === 69 ? 68 : m));
-const NAMES: Record<number, string> = { 60: "C", 63: "E♭", 64: "E", 67: "G", 68: "A♭", 69: "A", 71: "B", 72: "C", 74: "D" };
-const CHORDS: Record<string, [number, string][]> = { // [beat, chord] for the label over the keys
+export const B = 18;
+export const BEATS = [0, 0.75, 1, 2, 3, 4, 6, 6.75, 7, 8, 9, 10];
+export const HAPPY = [67, 67, 69, 67, 72, 71, 67, 67, 69, 67, 74, 72];
+export const SAD = HAPPY.map((m) => (m === 69 ? 68 : m));
+export const NAMES: Record<number, string> = { 60: "C", 63: "E♭", 64: "E", 67: "G", 68: "A♭", 69: "A", 71: "B", 72: "C", 74: "D" };
+export const CHORDS: Record<string, [number, string][]> = { // [beat, chord] for the label over the keys
   hook: [[0, "Cm"], [4, "G"], [7, "Cm"]], happy: [[0, "C"], [4, "G"], [10, "C"]], sad: [[0, "Cm"], [4, "G"], [10, "Cm"]],
 };
 
 const sec = (i: number) => Math.ceil(timing[i].seconds * 30);
-const HOOK = 12 * B, PLAY = 12 * B, ANSWER = 9 * B;
-const HAPPY_AT = HOOK, SAD_AT = HOOK + PLAY, ANS_AT = SAD_AT + PLAY, WHY = ANS_AT + ANSWER;
+export const HOOK = 12 * B, PLAY = 12 * B, ANSWER = 9 * B;
+export const HAPPY_AT = HOOK, SAD_AT = HOOK + PLAY, ANS_AT = SAD_AT + PLAY, WHY = ANS_AT + ANSWER;
 export const SAD_BIRTHDAY_FRAMES = WHY + 18 * B;
-const LAND = 3 * B;
+export const LAND = 3 * B;
 const CUTS = [0, 1, 4].map((b) => b * B); // ground cuts on the hook's bar lines
-const ASKING = 6 * B;
-const HOOK_VOICE = 6, ASK = HOOK_VOICE + Math.round(timing[0].onsets[1] * 30);
-const WHY_VOICE = 8, CUE = timing[4].onsets.map((s) => WHY_VOICE + Math.round(s * 30));
-const NOTE_AT = BEATS.map((b) => Math.round(b * B));
+export const ASKING = 6 * B;
+export const HOOK_VOICE = 6, ASK = HOOK_VOICE + Math.round(timing[0].onsets[1] * 30);
+export const WHY_VOICE = 8, CUE = timing[4].onsets.map((s) => WHY_VOICE + Math.round(s * 30));
+export const NOTE_AT = BEATS.map((b) => Math.round(b * B));
 
 const PIANO = { from: 60, to: 76, top: 680, h: 360 };
 const keyX = (m: number) => 80 + flatMid(60, 76, m);
 
 /** The tune note sounding at f (index), and the chord under it. */
-const now = (f: number) => NOTE_AT.filter((a) => f >= a).length - 1;
-const chordAt = (part: string, f: number) => [...CHORDS[part]].reverse().find(([b]) => f >= b * B)?.[1] ?? "";
+export const now = (f: number) => NOTE_AT.filter((a) => f >= a).length - 1;
+export const chordAt = (part: string, f: number) => [...CHORDS[part]].reverse().find(([b]) => f >= b * B)?.[1] ?? "";
 
 /** One row of twelve note chips, popping in as each note plays (`f` frames into the version, or all if `full`). */
 const Row = ({ notes, f, full, top, dark, label, ring }: { notes: number[]; f: number; full?: boolean; top: number; dark: boolean; label: string; ring?: number }) => {

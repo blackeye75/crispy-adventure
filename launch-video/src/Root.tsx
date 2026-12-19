@@ -63,6 +63,8 @@ import { NECK1_FRAMES, Neck1Cover, Neck1Reel } from "./vertical/neck1/Neck1Reel"
 import { NECK2_FRAMES, Neck2Cover, Neck2Reel } from "./vertical/neck2/Neck2Reel";
 import { NECK3_FRAMES, Neck3Cover, Neck3Reel } from "./vertical/neck3/Neck3Reel";
 import { NECK4_FRAMES, Neck4Cover, Neck4Reel } from "./vertical/neck4/Neck4Reel";
+import { Feelings2Film } from "./vertical/feelings2/Feelings2Film";
+import { SadBirthdayFilm } from "./vertical/sad-birthday/SadBirthdayFilm";
 import { FEELINGS2_FRAMES, Feelings2Cover, Feelings2Reel } from "./vertical/feelings2/Feelings2Reel";
 import { SYNC1_FRAMES, Sync1Cover, Sync1Reel } from "./vertical/sync1/Sync1Reel";
 import { SYNC2_FRAMES, Sync2Cover, Sync2Reel } from "./vertical/sync2/Sync2Reel";
@@ -132,6 +134,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ReelNeck2" component={Neck2Reel} durationInFrames={NECK2_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelNeck3" component={Neck3Reel} durationInFrames={NECK3_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelNeck4" component={Neck4Reel} durationInFrames={NECK4_FRAMES} width={1080} height={1920} fps={60} />
+    <Composition id="ReelFeelings2Film" component={Feelings2Film} durationInFrames={FEELINGS2_FRAMES * 2} width={1080} height={1920} fps={60} />
+    <Composition id="ReelSadBirthdayFilm" component={SadBirthdayFilm} durationInFrames={SAD_BIRTHDAY_FRAMES * 2} width={1080} height={1920} fps={60} />
     <Composition id="ReelFeelings2" component={Feelings2Reel} durationInFrames={FEELINGS2_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelSync1" component={Sync1Reel} durationInFrames={SYNC1_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelSync2" component={Sync2Reel} durationInFrames={SYNC2_FRAMES} width={1080} height={1920} fps={FPS} />
