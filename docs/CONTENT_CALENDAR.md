@@ -44,7 +44,7 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 
 7. [x] **One shape, every major chord:** the E-shape barre slid up the neck, naming each chord as it moves. *Reel 12 (2,500 views).*
 8. [x] **The same for minor:** the Em-shape barre, moving the same way. *Reel 22 (487 views: a sequel with the same promise underperforms).*
-9. [ ] **Find any note in 10 seconds:** the octave shape is two frets up and two strings up. For example, the 3rd fret on the low E string is G, and so is the 5th fret on the D string.
+9. [x] **Find any note in 10 seconds:** the octave shape is two frets up and two strings up. For example, the 3rd fret on the low E string is G, and so is the 5th fret on the D string. *Covered in reel 49, Fretboard decoded #1 (with the 12 notes and fret 12 = fret 0).*
 10. [x] **Piano: any major chord with one counting rule.** From the root, count 4 keys up (black keys too), then 3 more. Minor is 3 then 4. *Reel 32, Find it fast #2.*
 
 ### Super-beginner basics
@@ -68,3 +68,11 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 - **Arcade game** (pixel score, levels, lives): ear quizzes. *Not made yet.*
 - **Black and gold:** full lesson videos, and short reels when the owner asks (reels 26–33, shared frame in `launch-video/src/vertical/gold.tsx`).
 - **Aurora** (night blue with moving cyan, violet and pink light, glass cards, heavy Inter type, notes falling onto a glowing piano with sparks): short reels from reel 34, made after reels 29–33 lost viewers in the first 3 seconds. Shared kit in `launch-video/src/vertical/aurora.tsx`. Every hook starts mid-action: sound and a moving note on frame 0, the question on screen from frame 0, and something new every second.
+
+## Fretboard decoded (real 3D neck, real guitar samples; the owner's idea, December 2026)
+
+1. [x] **The whole neck:** only 12 notes, E–F and B–C with no gap, fret 12 = fret 0, the octave shape, every G. *Reel 49.*
+2. [ ] **Remember the notes:** learn the natural notes on the low E and A strings (with landmarks at frets 3, 5, 7, 12), then octaves for the rest.
+3. [ ] **Find a scale:** the A minor pentatonic box at fret 5, where the roots sit, up and down.
+4. [ ] **Improvise in a scale:** a short lick in that box over a backing loop, with a bend and a slide shown on the neck and as tab (technique OWNER REVIEW).
+5. [ ] **Shapes and patterns:** connect the five pentatonic shapes, and how to play along with any song in that key.

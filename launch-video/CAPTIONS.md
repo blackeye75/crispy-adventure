@@ -542,3 +542,26 @@ Just one note name changes: every A drops to A♭. Under the tune, C major turns
 **Pin this comment**
 
 How many notes did I change? Guess first, the answer is at the end 👇
+
+---
+
+## Reel 49 · Fretboard decoded #1
+
+**Caption**
+
+The whole guitar neck in 30 seconds 🎸 How many different notes are on it? Comment a number 👇
+
+• Only 12 notes. Every string climbs them one fret at a time.
+• E–F and B–C sit side by side. Every other pair has a sharp between.
+• Fret 12 = the open string, one octave up (that's the double dots).
+• Octave shape: from the low E string, skip 2 strings and go 2 frets up. Same note.
+
+🔖 Save this, and follow @fret.key for Fretboard decoded #2: remembering every note.
+
+**Hashtags**
+
+#guitarlessons #fretboard #guitartheory #learnguitar #guitartips #musictheory #guitarist #guitarpractice #beginnerguitar #fretkey
+
+**Pin this comment**
+
+How many different notes are on a guitar? Guess first, the answer is in the video 👇

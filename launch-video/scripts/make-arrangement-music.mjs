@@ -4,6 +4,7 @@
 // A part may "mute" layers (["kick", "snare", "hat", "bass", "pad"]) to build a song up layer by layer, and "hits": true
 // writes hits-<segment>.json next to the arrangement: the beat of every kick, snare, hi-hat, bass note, chord and
 // melody note, so the picture can sync to exactly what is heard.
+// A part with "inst": "guitar" plays its notes on the real guitar samples in public/guitar (40 to 84) instead of piano.
 // Run: node scripts/make-arrangement-music.mjs src/vertical/birthday/arrangement.json public/vertical/birthday
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -16,14 +17,15 @@ const RATE = 44100, BEAT = 60 / A.bpm;
 const hz = (m) => 440 * 2 ** ((m - 69) / 12);
 
 const samples = {};
-function sample(m) {
-  if (samples[m]) return samples[m];
-  const buf = readFileSync(new URL(`public/notes/${m}.wav`, root));
+function sample(m, inst = "notes") {
+  const id = `${inst}/${m}`;
+  if (samples[id]) return samples[id];
+  const buf = readFileSync(new URL(`public/${inst}/${m}.wav`, root));
   let at = 12;
   while (buf.toString("ascii", at, at + 4) !== "data") at += 8 + buf.readUInt32LE(at + 4);
   const n = buf.readUInt32LE(at + 4) / 2, out = new Float32Array(n);
   for (let i = 0; i < n; i++) out[i] = buf.readInt16LE(at + 8 + i * 2) / 32768;
-  return (samples[m] = out);
+  return (samples[id] = out);
 }
 
 /** Flatten a segment's parts into notes and chord changes on one beat line. */
@@ -33,7 +35,7 @@ export function flatten(names) {
   for (const name of names) {
     const p = A.parts[name];
     if (p.mute) spans.push({ from: at, to: at + p.len, mute: p.mute });
-    p.notes.forEach(([b, m, d, v = 1]) => notes.push({ b: at + b, m, d, v, kind: p.kind })); // v: optional loudness, 0 to 1
+    p.notes.forEach(([b, m, d, v = 1]) => notes.push({ b: at + b, m, d, v, kind: p.kind, inst: p.inst })); // v: optional loudness, 0 to 1
     p.chords.forEach(([b, c]) => chords.push({ b: at + b, c }));
     at += p.len;
   }
@@ -73,7 +75,7 @@ function render({ notes, chords, len, spans = [] }, { wrap = false, tail = 2, hi
     }
   }
   for (let e = 0; drums && e < len * 2; e++) if (on("hat", e / 2)) { hat(e * BEAT / 2, e % 2 ? 0.06 : 0.1); log("hat", [e / 2, e % 2 ? 0.6 : 1]); }
-  notes.forEach(({ b, m, d, v, kind }) => { const s = sample(m), g = (kind === "melody" ? 0.6 : 0.5) * v; for (let k = 0; k < s.length; k++) add(b * BEAT, k, s[k] * g); log("notes", [b, m, d, v]); });
+  notes.forEach(({ b, m, d, v, kind, inst }) => { const s = sample(m, inst), g = (kind === "melody" ? 0.6 : 0.5) * v; for (let k = 0; k < s.length; k++) add(b * BEAT, k, s[k] * g); log("notes", [b, m, d, v]); });
 
   const peak = out.reduce((p, v) => Math.max(p, Math.abs(v)), 0);
   const pcm = Buffer.alloc(44 + length * 2);

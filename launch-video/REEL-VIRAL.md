@@ -47,6 +47,9 @@ The rule above all others: **the first 3 seconds decide reach.** If people skip 
 7. Reel 36: the Sa Re Ga voice sounded fizzy and the single notes were unclear. A cleaner voice was not enough: the
    owner said the names still sounded weird and out of sync with the music. Fixed by singing every name on its
    piano note, on a 100 bpm beat grid, over a bed that changes key with the twist (see §8).
+9. New series (reel 49 on): **Fretboard decoded**, lessons shown directly on a real-looking 3D guitar neck (the owner
+   saw reels that show tabs, bends and arrangements on a fretboard do well). Guitar-first by the owner's request: the
+   hook uses the real neck and real guitar samples, never synthesised guitar.
 8. Reels 43–45 (pop): fine. Two notes for the next ones:
    - Reel 37's editorial look (paper, ink, orange) is the owner's favourite for palette, motion, editing, text and
      scene transitions, and it performed well. Reels 46–48 use it through `src/vertical/editorial.tsx`.
@@ -494,6 +497,13 @@ polish (easing, motion blur, sound effects) → review → render.
   - **Don't sing note names as an illustration** (reel 43: the owner found a sung "G A B C" over the piano walk weird).
     When the notes themselves teach the point, let the piano play them alone and show the names on screen.
 - Music: original arrangements (`scripts/make-arrangement-music.mjs`) and public-domain tunes only.
+- **Real guitar:** `public/guitar/<midi>.wav` (E2 40 to C6 84), built by `scripts/make-guitar-notes.py` from the FreePats
+  "FSBS Electric Guitar Clean #1" bridge small set (a real Fender, CC0 1.0). Each note is the nearest real sample
+  re-pitched by at most about 2 semitones and pitch-checked to ±35 cents. In an arrangement, give a part
+  `"inst": "guitar"` to play its notes on guitar.
+- **The neck:** `src/vertical/fretboard.tsx` (`RealNeck`): rosewood with grain, bone nut, nickel frets at true fret
+  spacing, pearl inlays (double at 12), wound low strings, a string vibrates when plucked, finger dots with labels.
+  String 1 (high E) on top, as in tab. Keep its `height` near 380 so dots stay readable at frets 0 to 12.
 
 ---
 
@@ -598,3 +608,4 @@ npx remotion still Cover<Id> ../brand/<cover>.png
 | 46 | Name the feeling #2 | Editorial + `editorial.tsx` | Reel 37's format on a 120 bpm song: C7, Cadd9, Caug, Cm7, Cm(maj7); hook flashes all five on the beat while the ground cuts; slot roll per round; callouts on added or moved notes; why stacks five mini keyboards on one C. |
 | 47 | Movie sounds #2 | Editorial + `editorial.tsx` | Three scenes, 4 bars each: dream (whole-tone run, a "2" hop over every step), wonder (D/C, F → F♯), sad scene (Am → F, E → F); why rows name the one change in each. |
 | 48 | Same song, but sad #2 | Editorial + `editorial.tsx` | Happy Birthday lines 1–2 as a 100 bpm waltz: sad version in the hook, then happy and sad with two rows of note chips; circle wipes turn the pages (ink, paper, orange); slot roll counts down to "1." (every A → A♭); why: chord C → Cm and tune A → A♭. |
+| 49 | Fretboard decoded #1: the whole neck | Editorial dark + `fretboard.tsx` + real guitar | Real 3D neck as the hero; hook: Em arpeggio on real guitar samples, the natural notes fill the neck; slot roll lands on "12."; low E chromatic with a 13-chip note row ("no gap" at E F and B C); fret 12 = fret 0 with the double dots ringed; octave shape arrow, twist: every G; why maps the whole neck. Voice am_michael. |
