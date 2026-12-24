@@ -704,3 +704,25 @@ Practice: 70 bpm, two beats per chord, 4 times through. Then try the minor versi
 **Pin this comment**
 
 Where else have you heard these chords? 👇 Wedding, film, a song, a ringtone? (Answer: Pachelbel's Canon, 1680.)
+
+## Reel 56 · Fretboard decoded #6
+
+**Caption**
+
+No tuner? Your guitar tunes itself 🎸 Which fret tunes every string? Comment a number before the answer 👇
+
+How it works:
+• Tune the low E once, with a piano or an app.
+• Play fret 5 on the low E with the open A. Hear the wobble? Tune the A until it stops.
+• Do the same up the neck: fret 5, 5, 5, then fret 4 (G string to B), then 5.
+• Why 4 once? Every string pair is 5 frets apart, except G to B, which is only 4.
+
+🔖 Save this for the next time your tuner's battery dies, and follow @fret.key for Fretboard decoded #7.
+
+**Hashtags**
+
+#guitartuning #tuneyourguitar #guitarlessons #guitartips #beginnerguitar #learnguitar #fretboard #guitarhacks #musictheory #fretkey
+
+**Pin this comment**
+
+Which fret tunes every string? Comment a number 👇 Bonus: which string pair is the odd one?

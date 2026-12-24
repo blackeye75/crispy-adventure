@@ -53,7 +53,7 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 11. [x] **Only 12 notes in all of Western music:** the musical alphabet. *Reel 4.*
 12. [x] **Find C on any piano in 1 second:** it's the white key just left of each pair of black keys. *Reel 24, Find it fast #1; bonus: F is left of the three.*
 13. [ ] **Remember your guitar strings:** E A D G B E, with a funny mnemonic.
-14. [ ] **Tune by ear with the 5th-fret rule:** fret 5 on one string matches the next open string, except the G string, where you use fret 4 to match B.
+14. [x] **Tune by ear with the 5th-fret rule:** fret 5 on one string matches the next open string, except the G string, where you use fret 4 to match B. *Reel 56, Fretboard decoded #6.*
 15. [x] **3 chords, 5 songs:** C, F and G play Happy Birthday, Twinkle Twinkle, Jingle Bells, Old MacDonald and Mary Had a Little Lamb (all public domain). *Reel 35 (Aurora), as 3 chords, 4 songs: Twinkle, Mary, Old MacDonald, then the hidden song 4, Jingle Bells (chorus, bars 1–4, all on C). Happy Birthday was left out because it is in 3/4. Part 2 can use songs from the comments, if they are public domain.*
 16. [x] **Sa Re Ga = Do Re Mi = C D E:** one scale in three naming systems, for the Indian audience. *Reel 36 (Aurora); twist: start on D, and Sa and Do move while the letters change; comment question: which did you learn first?*
 17. [ ] **The capo trick:** the same easy shapes in any key.
@@ -77,4 +77,5 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 3. [x] **Find a scale:** the A minor pentatonic box at fret 5, where the roots sit, up and down. *Reel 51.*
 4. [x] **Improvise in a scale:** a short lick in that box over a backing loop, with a bend and a slide shown on the neck and as tab (technique OWNER REVIEW). *Reel 52 did call and response; the bend and slide move to a later reel with a real clip.*
 5. [x] **The bass:** how the bass fretboard works and how it differs from guitar: E A D G is the guitar's lowest four strings an octave lower; every bass string is 5 frets above the last, while guitar's G to B is 4; so the root-fifth shape fits every bass string. *Reel 53.* Next on bass: the octave shape and notes on the E and A strings.
-6. [ ] **Shapes and patterns:** connect the five pentatonic shapes, and how to play along with any song in that key.
+6. [x] **Tune by the 5th fret:** fret 5 matches the next open string, fret 4 on the G string for B; the wobble (beating) stops when two notes match. *Reel 56.*
+7. [ ] **Shapes and patterns:** connect the five pentatonic shapes, and how to play along with any song in that key.
