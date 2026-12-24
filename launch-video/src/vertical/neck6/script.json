@@ -1,7 +1,7 @@
 [
  {
   "id": "hook",
-  "voice": "am_michael",
+  "voice": "af_bella",
   "speed": 1.14,
   "say": [
    "No tuner? Your guitar tunes itself.",
@@ -11,7 +11,7 @@
  },
  {
   "id": "answer",
-  "voice": "am_michael",
+  "voice": "af_bella",
   "speed": 1.14,
   "say": [
    "Fret five.",
@@ -22,14 +22,14 @@
  },
  {
   "id": "ladder",
-  "voice": "am_michael",
+  "voice": "af_bella",
   "speed": 1.14,
   "say": "Same trick. Fret five on A tunes D, on D tunes G.",
   "show": "Same trick: *fret 5 on A* tunes D, *on D* tunes G."
  },
  {
   "id": "twist",
-  "voice": "am_michael",
+  "voice": "af_bella",
   "speed": 1.14,
   "say": [
    "But on G, fret five won't match B.",
@@ -40,7 +40,7 @@
  },
  {
   "id": "practice",
-  "voice": "am_michael",
+  "voice": "af_bella",
   "speed": 1.14,
   "say": [
    "Tune the low E once.",
@@ -50,7 +50,7 @@
  },
  {
   "id": "why",
-  "voice": "am_michael",
+  "voice": "af_bella",
   "speed": 1.14,
   "say": [
    "Here's why it works.",

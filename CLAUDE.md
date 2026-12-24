@@ -176,7 +176,7 @@ Pattern videos are 30–40 seconds long and use the bright pop style: sunny yell
 Other rules:
 
 - Lesson videos may run 1–2 minutes.
-- **Voice-over voices (owner's choice, Kokoro via `launch-video/scripts/make-reel-voice.py`):** female `af_bella`; male `am_michael` or `am_puck`. Use only these three for narration. Don't use `af_aoede` or `af_heart` any more. Sargam may still use the native Hindi voice `hf_alpha`.
+- **Voice-over voices (owner's choice, Kokoro via `launch-video/scripts/make-reel-voice.py`):** female `af_bella`; male `am_michael` or `am_puck`. Use only these three for narration. Don't use `af_aoede` or `af_heart` any more. Default to `af_bella`: the owner found the male voices heavy and wants the voice crystal clear and sharp (reels 54 and 56). Sargam may still use the native Hindi voice `hf_alpha`.
 - **Layout like a professional motion designer:** one 1080×1920 grid in every video.
   - Side gutters are 80 px.
   - Fixed zones: the header (difficulty and chapters) at y 150–250; the title at y 290–560; the main stage (instrument, cards) at y 600–1300; captions at y 1370–1500. Nothing important goes below y 1560, where Instagram's own buttons sit.

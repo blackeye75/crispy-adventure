@@ -35,6 +35,21 @@ def trim(samples, rate, keep=0.05):
     if not len(loud): return samples
     return samples[max(0, loud[0] - int(keep * rate)): min(len(samples), loud[-1] + int(keep * 2 * rate))]
 
+def clarity_db(f):
+    """The voice EQ in dB (owner, reels 54 and 56: Kokoro's male voices sounded heavy): cut rumble below 90 Hz and mud
+    at 280 Hz, lift presence at 3.5 kHz and air above 7 kHz, so the words stay crisp over the music."""
+    f = np.maximum(f, 1.0)
+    return (-12 * np.clip(np.log2(90 / f), 0, None) - 3 * np.exp(-0.5 * (np.log2(f / 280) / 0.6) ** 2)
+            + 4 * np.exp(-0.5 * (np.log2(f / 3500) / 0.7) ** 2) + 3 / (1 + (7000 / f) ** 4))
+
+def clarity(x, rate):
+    """Apply clarity_db with a zero-phase FFT filter (padded, so nothing wraps around)."""
+    pad = int(0.2 * rate); n = len(x) + 2 * pad
+    X = np.fft.rfft(np.pad(x, pad), n) * 10 ** (clarity_db(np.fft.rfftfreq(n, 1 / rate)) / 20)
+    return np.fft.irfft(X, n)[pad:pad + len(x)].astype(np.float32)
+
+assert abs(clarity_db(np.array([3500.0]))[0] - 4) < 0.3 and clarity_db(np.array([40.0]))[0] < -12  # self-check
+
 def speak(text, voice=VOICE, lang="en-us", speed=SPEED):
     samples, rate = kokoro.create(text, voice=voice, speed=speed, lang=lang)
     return trim(np.asarray(samples, dtype=np.float32), rate), rate
@@ -119,6 +134,7 @@ for n, line in enumerate(lines, 1):
         for part, clip in zip(parts, clips):
             starts.append(round(t, 3)); t += len(clip) / rate + PAUSE.get(part.strip()[-1], 0.12)
     samples = place(clips, starts, rate)
+    if line.get("clarity", True) and "sing" not in line: samples = clarity(samples, rate)  # "clarity": false to skip
     samples = samples / (np.abs(samples).max() or 1) * 0.89  # the same level for every line, with headroom
     with wave.open(str(audio_dir / f"vo-{n}.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)

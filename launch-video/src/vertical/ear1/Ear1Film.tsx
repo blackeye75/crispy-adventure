@@ -20,7 +20,7 @@ const sec = (i: number) => Math.ceil(timing[i].seconds * 30);
 const on = (i: number, p: number) => Math.round(timing[i].onsets[p] * 30);
 const ease = Easing.inOut(Easing.cubic);
 
-const HOOK = at(8), ANS = HOOK, TWIST = ANS + at(8), TURN = TWIST + at(12), WHY = TURN + at(8), END = WHY + at(16);
+const HOOK = at(8), ANS = HOOK, TWIST = ANS + at(8), TURN = TWIST + at(12), WHY = TURN + at(8), END = WHY + at(18); // the why line runs 10.4 s, plus a held frame
 export const EAR1_FRAMES = END * 2;
 const FREEZE = at(2), HOOK_VOICE = 6, ASK = HOOK_VOICE + on(0, 1), V = 3, WHY_VOICE = 8;
 const AM = TWIST + at(5), TWIST_VOICE = AM + 8;
@@ -90,7 +90,7 @@ const Slots = ({ items, f, t, wait, fourth, twist }: { items: (string | null)[];
   </div>
 );
 
-/** Reel 54: Your ear knows #1. 9:16, 60 fps, 34.7 s. */
+/** Reel 54: Your ear knows #1. 9:16, 60 fps, 36 s. */
 export const Ear1Film = () => {
   const t = useCurrentFrame() / 2;
   const scene = t >= WHY ? 4 : t >= TURN ? 3 : t >= TWIST ? 2 : t >= ANS ? 1 : 0;
@@ -268,7 +268,7 @@ export const Ear1Film = () => {
       <EdCaption dark={!why} {...cap} />
 
       {/* sound: 90 bpm piano and drums; the drums cut on G (the freeze), C lands with a sub hit; the twist with a glitch */}
-      <Audio src={staticFile("vertical/ear1/seg-song.wav")} volume={(v) => (v / 2 < HOOK_VOICE ? 0.85 : v / 2 >= WHY ? 0.42 : 0.62) * Math.min(1, (END * 2 - v) / 50)} />
+      <Audio src={staticFile("vertical/ear1/seg-song.wav")} volume={(v) => (v / 2 < HOOK_VOICE ? 0.85 : v / 2 >= WHY ? 0.38 : 0.5) * Math.min(1, (END * 2 - v) / 50)} />
       <S x={0} name="impact" volume={0.3} />
       <S x={0} name="sub" volume={0.3} />
       <VO x={HOOK_VOICE} n={1} />

@@ -1,8 +1,57 @@
 [
-  {"id": "hook", "voice": "am_puck", "speed": 1.08, "say": ["Your brain can predict music.", "What comes next? Guess before it plays."], "show": "Your brain can *predict music.* What comes next? *Guess before it plays* 👇"},
-  {"id": "answer", "voice": "am_puck", "speed": 1.08, "say": ["It goes home, to C.", "You knew it before you heard it."], "show": "It goes *home,* to *C.* You knew it before you heard it."},
-  {"id": "twistA", "voice": "am_puck", "speed": 1.08, "say": "Now I'll trick your brain.", "show": "Now I'll *trick your brain.*"},
-  {"id": "twistB", "voice": "am_puck", "speed": 1.08, "say": ["Same chords, but it lands on A minor.", "Plot twist."], "show": "Same chords, but it lands on *A minor.* *Plot twist.*"},
-  {"id": "turn", "voice": "am_puck", "speed": 1.08, "say": "Your turn. Play C, F, G, then pick: home, or the twist.", "show": "Your turn: *C, F, G,* then pick: *home* or the *twist.*"},
-  {"id": "why", "voice": "am_puck", "speed": 1.08, "say": ["Here's why it works.", "G holds a B that leans up into C, so C feels like home.", "A minor shares C and E, so it almost lands, and the near miss sounds like a twist."], "show": "G's *B leans up to C,* so C is *home.* A minor shares *C and E:* a near miss, so it sounds like a *twist.*"}
+ {
+  "id": "hook",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Your brain can predict music.",
+   "What comes next? Guess before it plays."
+  ],
+  "show": "Your brain can *predict music.* What comes next? *Guess before it plays* 👇"
+ },
+ {
+  "id": "answer",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "It goes home, to C.",
+   "You knew it before you heard it."
+  ],
+  "show": "It goes *home,* to *C.* You knew it before you heard it."
+ },
+ {
+  "id": "twistA",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": "Now I'll trick your brain.",
+  "show": "Now I'll *trick your brain.*"
+ },
+ {
+  "id": "twistB",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Same chords, but it lands on A minor.",
+   "Plot twist."
+  ],
+  "show": "Same chords, but it lands on *A minor.* *Plot twist.*"
+ },
+ {
+  "id": "turn",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": "Your turn. Play C, F, G, then pick: home, or the twist.",
+  "show": "Your turn: *C, F, G,* then pick: *home* or the *twist.*"
+ },
+ {
+  "id": "why",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Here's why it works.",
+   "G holds a B that leans up into C, so C feels like home.",
+   "A minor shares C and E, so it almost lands, and the near miss sounds like a twist."
+  ],
+  "show": "G's *B leans up to C,* so C is *home.* A minor shares *C and E:* a near miss, so it sounds like a *twist.*"
+ }
 ]
