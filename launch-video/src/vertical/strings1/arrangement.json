@@ -1,0 +1,313 @@
+{
+ "note": "Reel 57, Memory trick #1: the guitar strings. 4/4 at 75 bpm (a beat is 24 units, 48 frames at 60 fps). Real guitar samples: all six open strings strummed on frame 0 (E2 A2 D3 G3 B3 E4, an Em11 sound), then one open string per spoken word (Eddie Ate Dynamite Good Bye Eddie low to high; Every Bunny Gets Dizzy After Easter high to low), over a soft synth groove on Em and C. Original.",
+ "bpm": 75,
+ "beatsPerBar": 4,
+ "downbeat": 0,
+ "chords": {
+  "Em": [
+   40,
+   59,
+   64,
+   67
+  ],
+  "C": [
+   36,
+   60,
+   64,
+   67
+  ]
+ },
+ "parts": {
+  "hook": {
+   "len": 6,
+   "inst": "guitar",
+   "notes": [
+    [
+     0.0,
+     40,
+     4,
+     1.0
+    ],
+    [
+     0.04,
+     45,
+     4,
+     1.0
+    ],
+    [
+     0.08,
+     50,
+     4,
+     1.0
+    ],
+    [
+     0.12,
+     55,
+     4,
+     1.0
+    ],
+    [
+     0.16,
+     59,
+     4,
+     1.0
+    ],
+    [
+     0.2,
+     64,
+     4,
+     1.0
+    ]
+   ],
+   "chords": [
+    [
+     0,
+     "Em"
+    ],
+    [
+     4,
+     "C"
+    ]
+   ]
+  },
+  "eddie": {
+   "len": 10,
+   "inst": "guitar",
+   "notes": [
+    [
+     3,
+     40,
+     2,
+     0.95
+    ],
+    [
+     4,
+     45,
+     2,
+     0.95
+    ],
+    [
+     5,
+     50,
+     2,
+     0.95
+    ],
+    [
+     6,
+     55,
+     2,
+     0.95
+    ],
+    [
+     7,
+     59,
+     2,
+     0.95
+    ],
+    [
+     8,
+     64,
+     2,
+     0.95
+    ]
+   ],
+   "chords": [
+    [
+     0,
+     "Em"
+    ],
+    [
+     4,
+     "C"
+    ],
+    [
+     8,
+     "Em"
+    ]
+   ]
+  },
+  "face": {
+   "len": 4,
+   "inst": "guitar",
+   "notes": [],
+   "chords": [
+    [
+     0,
+     "Em"
+    ]
+   ]
+  },
+  "twist": {
+   "len": 10,
+   "inst": "guitar",
+   "notes": [
+    [
+     3,
+     64,
+     2,
+     0.95
+    ],
+    [
+     4,
+     59,
+     2,
+     0.95
+    ],
+    [
+     5,
+     55,
+     2,
+     0.95
+    ],
+    [
+     6,
+     50,
+     2,
+     0.95
+    ],
+    [
+     7,
+     45,
+     2,
+     0.95
+    ],
+    [
+     8,
+     40,
+     2,
+     0.95
+    ]
+   ],
+   "chords": [
+    [
+     0,
+     "Em"
+    ],
+    [
+     4,
+     "C"
+    ],
+    [
+     8,
+     "Em"
+    ]
+   ]
+  },
+  "practice": {
+   "len": 5,
+   "inst": "guitar",
+   "notes": [
+    [
+     0,
+     40,
+     1,
+     0.55
+    ],
+    [
+     1,
+     45,
+     1,
+     0.55
+    ],
+    [
+     2,
+     50,
+     1,
+     0.55
+    ],
+    [
+     3,
+     55,
+     1,
+     0.55
+    ],
+    [
+     4,
+     59,
+     1,
+     0.55
+    ]
+   ],
+   "chords": [
+    [
+     0,
+     "Em"
+    ],
+    [
+     4,
+     "C"
+    ]
+   ],
+   "mute": [
+    "snare"
+   ]
+  },
+  "why": {
+   "len": 10,
+   "inst": "guitar",
+   "notes": [
+    [
+     8.0,
+     40,
+     2,
+     0.8
+    ],
+    [
+     8.04,
+     45,
+     2,
+     0.8
+    ],
+    [
+     8.08,
+     50,
+     2,
+     0.8
+    ],
+    [
+     8.12,
+     55,
+     2,
+     0.8
+    ],
+    [
+     8.16,
+     59,
+     2,
+     0.8
+    ],
+    [
+     8.2,
+     64,
+     2,
+     0.8
+    ]
+   ],
+   "chords": [
+    [
+     0,
+     "Em"
+    ],
+    [
+     4,
+     "C"
+    ],
+    [
+     8,
+     "Em"
+    ]
+   ]
+  }
+ },
+ "beds": {},
+ "segments": {
+  "song": [
+   "hook",
+   "eddie",
+   "face",
+   "twist",
+   "practice",
+   "why"
+  ]
+ }
+}

@@ -19,7 +19,7 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 7. [x] **Black keys only:** any order sounds good, because the black keys form a pentatonic scale. Twist: change which note feels like home, and the mood flips between major and minor. *Reel 21, Pattern #1.*
 8. [ ] **Anchor fingers (guitar):** G → Cadd9 → Em7 → Dsus4, keeping the 3rd fret on the top two strings the whole time. It sounds pro and is easy to play. *Guitar-only, so it needs the owner's real clip for the hook.*
 9. [x] **The boogie bass line:** notes 1–3–5–6–♭7–6–5–3 over any chord give instant blues. Twist: use it in the minor version. *Reel 30, Pattern #7 (black and gold); comment question: guess the style (boogie-woogie).*
-10. [ ] **Sus to the real chord:** Dsus4 → D, Asus2 → A. One move makes any strum sound "produced". *Reel 14 covered sus chords; needs a new payoff.*
+10. [x] **Sus to the real chord:** Dsus4 → D, Asus2 → A. One move makes any strum sound "produced". *Reel 59, Pattern #14 "melt one note" (new payoff: the 4th falls a half step to the 3rd on C, F and G, piano first; guitar Dsus4 → D and Asus4 → A; twist: Csus2 melts up, then sus2 → sus4 → major; comment question: before or after, 1 or 2?).*
 11. [x] **The walk-up:** G, then A, then B, then C. Step through the notes between two chords and the change sounds smooth. *Reel 43, Pattern #11; twist: walk down (C B A G F), emotional; comment question: how many notes make it pro? (two).*
 
 ### Melody and lead patterns
@@ -52,11 +52,11 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 
 11. [x] **Only 12 notes in all of Western music:** the musical alphabet. *Reel 4.*
 12. [x] **Find C on any piano in 1 second:** it's the white key just left of each pair of black keys. *Reel 24, Find it fast #1; bonus: F is left of the three.*
-13. [ ] **Remember your guitar strings:** E A D G B E, with a funny mnemonic.
+13. [x] **Remember your guitar strings:** E A D G B E, with a funny mnemonic. *Reel 57, Memory trick #1 (Eddie Ate Dynamite, Good Bye Eddie; the other way, Every Bunny Gets Dizzy After Easter; comment question: what's your trick?).*
 14. [x] **Tune by ear with the 5th-fret rule:** fret 5 on one string matches the next open string, except the G string, where you use fret 4 to match B. *Reel 56, Fretboard decoded #6.*
 15. [x] **3 chords, 5 songs:** C, F and G play Happy Birthday, Twinkle Twinkle, Jingle Bells, Old MacDonald and Mary Had a Little Lamb (all public domain). *Reel 35 (Aurora), as 3 chords, 4 songs: Twinkle, Mary, Old MacDonald, then the hidden song 4, Jingle Bells (chorus, bars 1–4, all on C). Happy Birthday was left out because it is in 3/4. Part 2 can use songs from the comments, if they are public domain.*
 16. [x] **Sa Re Ga = Do Re Mi = C D E:** one scale in three naming systems, for the Indian audience. *Reel 36 (Aurora); twist: start on D, and Sa and Do move while the letters change; comment question: which did you learn first?*
-17. [ ] **The capo trick:** the same easy shapes in any key.
+17. [x] **The capo trick:** the same easy shapes in any key. *Reel 58, Fretboard decoded #7.*
 
 ## Original series
 
@@ -78,4 +78,5 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 4. [x] **Improvise in a scale:** a short lick in that box over a backing loop, with a bend and a slide shown on the neck and as tab (technique OWNER REVIEW). *Reel 52 did call and response; the bend and slide move to a later reel with a real clip.*
 5. [x] **The bass:** how the bass fretboard works and how it differs from guitar: E A D G is the guitar's lowest four strings an octave lower; every bass string is 5 frets above the last, while guitar's G to B is 4; so the root-fifth shape fits every bass string. *Reel 53.* Next on bass: the octave shape and notes on the E and A strings.
 6. [x] **Tune by the 5th fret:** fret 5 matches the next open string, fret 4 on the G string for B; the wobble (beating) stops when two notes match. *Reel 56.*
-7. [ ] **Shapes and patterns:** connect the five pentatonic shapes, and how to play along with any song in that key.
+7. [x] **The capo:** a moving nut; each fret raises every chord a half step (G shape: capo 2 = A, capo 5 = C); twist: two guitars, open G C D G against the C F G C shapes at capo 7. *Reel 58.*
+8. [ ] **Shapes and patterns:** connect the five pentatonic shapes, and how to play along with any song in that key.

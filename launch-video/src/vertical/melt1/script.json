@@ -1,0 +1,85 @@
+[
+ {
+  "id": "show",
+  "voice": "af_bella",
+  "speed": 1.1,
+  "say": [
+   "One note melts. Instant pro sound.",
+   "Before or after: which sounds better? Comment one or two."
+  ],
+  "show": "One note *melts.* Instant pro sound. Before or after: which is better? *Comment 1 or 2* 👇",
+  "hi": [
+   "melts",
+   "comment",
+   "one",
+   "two"
+  ]
+ },
+ {
+  "id": "pattern",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Hold C, F and G.",
+   "Now melt the F down one key, to E. That's C major.",
+   "Same move on F, and on G. Save this."
+  ],
+  "show": "Hold *C, F and G.* Melt the F *down one key* to E: C major. Same move on *F* and *G.*",
+  "hi": [
+   "melt",
+   "E",
+   "major",
+   "save"
+  ]
+ },
+ {
+  "id": "guitar",
+  "voice": "af_bella",
+  "speed": 1.1,
+  "say": [
+   "On guitar, D: the high E string goes from fret three to two.",
+   "A: the B string, three to two."
+  ],
+  "show": "Guitar, *D:* high E string, fret *3 → 2.* *A:* B string, fret *3 → 2.*",
+  "hi": [
+   "D",
+   "three",
+   "two",
+   "A"
+  ]
+ },
+ {
+  "id": "twist",
+  "voice": "af_bella",
+  "speed": 1.1,
+  "say": [
+   "The twist: melt up.",
+   "C sus two lifts the D up to E. Dreamy.",
+   "Now chain them: two, four, home."
+  ],
+  "show": "The twist: *melt up.* Csus2 lifts *D up to E.* Dreamy. Chain them: *2, 4, home.*",
+  "hi": [
+   "up",
+   "E",
+   "dreamy",
+   "home"
+  ]
+ },
+ {
+  "id": "why",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Here's why it works.",
+   "The fourth wants to fall a half step to the third.",
+   "Holding it builds tension, and letting it fall feels like a sigh of relief."
+  ],
+  "show": "The *4th* wants to fall a *half step* to the 3rd. Holding it builds *tension;* letting it fall feels like *a sigh of relief.*",
+  "hi": [
+   "fourth",
+   "fall",
+   "tension",
+   "relief"
+  ]
+ }
+]

@@ -726,3 +726,78 @@ How it works:
 **Pin this comment**
 
 Which fret tunes every string? Comment a number 👇 Bonus: which string pair is the odd one?
+
+## Reel 57 · Memory trick #1
+
+**Caption**
+
+Never forget your guitar strings again 🎸 What's YOUR trick? Comment it 👇
+
+From the thickest string (the one closest to your face) to the thinnest:
+E A D G B E
+Eddie Ate Dynamite, Good Bye Eddie.
+
+The other way, thinnest first:
+Every Bunny Gets Dizzy After Easter.
+
+Say it out loud while you pluck each open string, 3 times, slowly. The silly sentence sticks, and saying it as you pluck ties each word to its sound.
+
+🔖 Save this, and follow @fret.key for Memory trick #2.
+
+**Hashtags**
+
+#guitarstrings #guitarforbeginners #beginnerguitar #learnguitar #guitarlessons #guitartips #guitarhacks #mnemonic #musictheory #fretkey
+
+**Pin this comment**
+
+What's YOUR trick for the strings? Best one gets pinned 👇
+
+## Reel 58 · Fretboard decoded #7
+
+**Caption**
+
+Same shape. Higher song 🎸 Where's your capo right now? Comment the fret 👇
+
+How the capo works:
+• A capo is a moving nut. Each fret lifts every chord a half step.
+• G shape + capo 2 = A. G shape + capo 5 = C.
+• So keep the easy shapes, and move the song to fit your voice.
+
+Pro trick: one guitar plays open G C D G, a second plays the C F G C shapes at capo 7. Same chords, different voicings: it shimmers.
+
+Your turn: strum G C D, then try capo 2, 4 and 5 and sing along.
+
+🔖 Save this, and follow @fret.key for Fretboard decoded #8.
+
+**Hashtags**
+
+#capo #guitarcapo #guitartips #guitarhacks #beginnerguitar #learnguitar #guitarlessons #fretboard #musictheory #fretkey
+
+**Pin this comment**
+
+Comment your capo fret 👇 Bonus: G shape at capo 4 sounds like which chord?
+
+## Reel 59 · Pattern #14
+
+**Caption**
+
+One note melts. Instant pro sound 🎹 Before or after: which sounds better? Comment 1 or 2 👇
+
+The pattern:
+• Csus4 (C F G) → C (C E G): the F melts down one key to E.
+• Same on F (B♭ → A) and G (C → B).
+• Guitar: Dsus4 → D (high E string, fret 3 → 2), Asus4 → A (B string, fret 3 → 2).
+
+The twist: melt UP. Csus2 (C D G) → C: the D rises to E. Chain them: sus2 → sus4 → home.
+
+Why it works: the 4th wants to fall a half step to the 3rd. Holding it builds tension; letting it fall feels like a sigh of relief.
+
+🔖 Save this, and follow @fret.key for Pattern #15.
+
+**Hashtags**
+
+#suschords #pianochords #guitarchords #musictheory #chordprogressions #pianotutorial #learnpiano #songwriting #musicproducer #fretkey
+
+**Pin this comment**
+
+1 or 2: which sounds better? Comment before you read the others 👇

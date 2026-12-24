@@ -1,0 +1,81 @@
+[
+ {
+  "id": "hook",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Never forget your guitar strings again.",
+   "What's your trick? Comment it below."
+  ],
+  "show": "Never forget your *guitar strings* again. What's *your* trick? *Comment it* 👇"
+ },
+ {
+  "id": "lead",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": "From the thickest string, say it with me.",
+  "show": "From the *thickest* string, say it with me."
+ },
+ {
+  "id": "eddie",
+  "voice": "af_bella",
+  "speed": 1.12,
+  "items": [
+   "Eddie",
+   "Ate",
+   "Dynamite,",
+   "Good",
+   "Bye",
+   "Eddie."
+  ],
+  "beat": 0.8,
+  "show": "*E*ddie *A*te *D*ynamite, *G*ood *B*ye *E*ddie."
+ },
+ {
+  "id": "face",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": "The thickest string is the one closest to your face.",
+  "show": "The *thickest* string is the one *closest to your face.*"
+ },
+ {
+  "id": "twist",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": "Now the other way, from the thinnest.",
+  "show": "Now the *other way,* from the *thinnest.*"
+ },
+ {
+  "id": "bunny",
+  "voice": "af_bella",
+  "speed": 1.12,
+  "items": [
+   "Every",
+   "Bunny",
+   "Gets",
+   "Dizzy",
+   "After",
+   "Easter."
+  ],
+  "beat": 0.8,
+  "show": "*E*very *B*unny *G*ets *D*izzy *A*fter *E*aster."
+ },
+ {
+  "id": "practice",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": "Say it while you pluck each open string. Three times, slowly.",
+  "show": "Say it while you *pluck each open string.* Three times, slowly."
+ },
+ {
+  "id": "why",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Here's why it works.",
+   "A silly sentence sticks better than six letters,",
+   "and saying it as you pluck ties each word to its sound."
+  ],
+  "show": "A *silly sentence* sticks better than six letters, and saying it as you pluck *ties each word to its sound.*"
+ }
+]

@@ -5,6 +5,7 @@ import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, us
 // The app's own type and colours (src/app/globals.css), so the video looks like the product.
 export const serif = "Fraunces";
 export const sans = "Inter";
+export const hand = "Caveat"; // handwriting for notebook reels (Google Fonts, SIL Open Font License)
 // Bundled from @fontsource (both SIL Open Font License), so rendering needs no network.
 const font = (family: string, file: string, weight: string, style = "normal") => loadFont({ family, url: staticFile(`fonts/${file}.woff2`), weight, style });
 void Promise.all([
@@ -14,6 +15,7 @@ void Promise.all([
   font(sans, "inter-latin-400-normal", "400"),
   font(sans, "inter-latin-500-normal", "500"),
   font(sans, "inter-latin-600-normal", "600"),
+  font(hand, "Caveat-Bold", "700"),
 ]);
 export const C = { bg: "#12110e", card: "#1c1b17", line: "#2e2c26", gold: "#ecb23f", text: "#f4f0e7", muted: "#a8a399", green: "#4cc38a" };
 export const FPS = 30;

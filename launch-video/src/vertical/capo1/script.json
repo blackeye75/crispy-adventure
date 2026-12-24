@@ -1,0 +1,59 @@
+[
+ {
+  "id": "hook",
+  "voice": "af_bella",
+  "speed": 1.12,
+  "say": [
+   "Same shape. Higher song.",
+   "Where's your capo right now? Comment the fret."
+  ],
+  "show": "Same shape. *Higher song.* Where's your capo right now? *Comment the fret* 👇"
+ },
+ {
+  "id": "rule",
+  "voice": "af_bella",
+  "speed": 1.12,
+  "say": [
+   "A capo is a moving nut.",
+   "Each fret lifts every chord a half step.",
+   "G shape, capo two, is A."
+  ],
+  "show": "A capo is a *moving nut.* Each fret lifts every chord *a half step.* G shape, *capo 2 = A.*"
+ },
+ {
+  "id": "song",
+  "voice": "af_bella",
+  "speed": 1.12,
+  "say": "Keep the easy shapes. Move the song to fit your voice.",
+  "show": "Keep the *easy shapes,* move the song to *fit your voice.*"
+ },
+ {
+  "id": "twist",
+  "voice": "af_bella",
+  "speed": 1.12,
+  "say": [
+   "Now the pro trick.",
+   "Open G, plus the C shape at capo seven.",
+   "Same chords. It shimmers."
+  ],
+  "show": "The pro trick: open *G* + the *C shape at capo 7.* Same chords: it *shimmers.*"
+ },
+ {
+  "id": "practice",
+  "voice": "af_bella",
+  "speed": 1.12,
+  "say": "Strum G, C, D. Then capo two, four, five, and sing along.",
+  "show": "Strum *G, C, D,* then try *capo 2, 4 and 5,* and sing along."
+ },
+ {
+  "id": "why",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Here's why it works.",
+   "A capo shortens every string by the same amount,",
+   "so every chord rises together, and the shapes stay the same."
+  ],
+  "show": "A capo *shortens every string* by the same amount, so every chord *rises together* and the shapes stay the same."
+ }
+]
