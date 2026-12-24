@@ -876,3 +876,99 @@ Why it works: numbers are easier to remember than note names, and with five fing
 **Pin this comment**
 
 Which Christmas song should I turn into numbers next? Comment it 👇 (Public-domain carols only, so Silent Night, Deck the Halls, We Wish You a Merry Christmas…)
+
+## Reel 63 · Christmas in notes #1
+
+**Caption**
+
+Christmas Eve, 1818 🕯️ Silent Night was sung for the first time, with a guitar. How many chords does the whole carol need? Comment a number 👇
+
+The answer: 3.
+• C, G7 and F.
+• Count 1, 2, 3: bass, chord, chord.
+• The whole carol in 12 candles: C C G7 C · F C F C · G7 C C(G7) C
+
+Why it works: C, F and G hold all seven notes of the scale between them, so three chords fit almost any carol.
+
+🔖 Save this, and follow @fret.key for Christmas in notes #2. Merry Christmas ❄️
+
+**Hashtags**
+
+#silentnight #christmaseve #christmasguitar #easyguitar #guitarchords #pianochords #christmascarols #musictheory #learnguitar #fretkey
+
+**Pin this comment**
+
+How many chords did you guess before the answer? Comment your number 👇
+
+## Reel 64 · Christmas in notes #2
+
+**Caption**
+
+Santa lands on 8 roofs 🎅 Name the carol before the answer. Comment it 👇
+
+The answer: Joy to the World. Its first line is the major scale walking down: C B A G F E D C.
+• The two close roofs are the half steps (C–B and F–E).
+• Guitar, one string: a half step is 1 fret, a whole step is 2.
+
+The twist: start on G. The same gaps need one black key, F♯, and it's the same carol in a new key.
+
+Why it works: the major scale is whole, whole, half, whole, whole, whole, half. Keep the gaps and any roof can be home.
+
+🔖 Save this, and follow @fret.key for Christmas in notes #3. Merry Christmas ❄️
+
+**Hashtags**
+
+#joytotheworld #christmaspiano #majorscale #musictheory #pianoforbeginners #guitartips #christmascarols #santa #learnpiano #fretkey
+
+**Pin this comment**
+
+Which carol did you guess? Comment before you read the others 👇
+
+## Reel 65 · Christmas in notes #3
+
+**Caption**
+
+This carol climbs the stairs 🎄 How many times do you hear the same tune? Comment a number 👇
+
+The answer: 3. We Wish You a Merry Christmas is a sequence:
+• C C D C B A
+• D D E D C B (one step higher)
+• E E F E D C (one more)
+
+The twist: write your own. Four notes, then climb it twice: C D E C → D E F D → E F G E.
+
+Why it works: repeat a tune one step higher and the excitement climbs with it. Your ear hears the pattern and wants the next step.
+
+🔖 Save this, and follow @fret.key: our Christmas film is next. Merry Christmas ❄️
+
+**Hashtags**
+
+#wewishyouamerrychristmas #christmasmorning #christmaspiano #easypiano #songwriting #musictheory #pianoforbeginners #christmascarols #learnpiano #fretkey
+
+**Pin this comment**
+
+How many times did you hear it? Comment a number 👇 Bonus: post your own 4-note carol.
+
+## Film 66 · The Guitar in the Corner
+
+**Caption**
+
+The Guitar in the Corner 🎸🎄 A Fretkey Christmas film.
+
+It stood in the corner for three years. Four chords, a few songs, and no idea why they work. Then, on Christmas Eve, four small lessons:
+1. Music has only 12 notes. Fret 12 is the open string, one octave up.
+2. A chord is notes that skip one: C E G.
+3. C, F and G hold every note of the scale.
+4. F to F minor: one note drops, and it sounds like a Christmas movie.
+
+On Christmas morning: Silent Night, three chords and one that sounds like snow.
+
+Fretkey: music theory, on your instrument. Guitar, piano and bass. Follow @fret.key to be first to play at launch. Merry Christmas ❄️
+
+**Hashtags**
+
+#christmasfilm #guitar #learnguitar #musictheory #silentnight #christmasguitar #pianolessons #guitarlessons #christmasstory #fretkey
+
+**Pin this comment**
+
+Got a guitar in the corner too? Comment 🎸 and tell us how long it's been.

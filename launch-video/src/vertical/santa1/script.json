@@ -1,0 +1,7 @@
+[
+ {"id": "hook", "voice": "af_bella", "speed": 1.08, "say": ["Santa lands on eight roofs.", "Name the carol. Comment it."], "show": "Santa lands on *8 roofs.* Name the carol. *Comment it* 👇"},
+ {"id": "answer", "voice": "af_bella", "speed": 1.08, "say": ["It's Joy to the World.", "Each roof is one note, walking down the scale. The two close roofs are half steps."], "show": "It's *Joy to the World.* Each roof is *one note,* walking down the scale. The two *close roofs* are half steps."},
+ {"id": "slow", "voice": "af_bella", "speed": 1.08, "say": ["On piano, high C down to low C. Save this.", "On guitar, one string: half steps are one fret, the rest are two."], "show": "Piano: *high C down to low C.* 🔖 Save this. Guitar, one string: *half step = 1 fret,* the rest are 2."},
+ {"id": "twist", "voice": "af_bella", "speed": 1.1, "say": ["Now start on G. Same gaps, same carol.", "One roof is a black key: F sharp."], "show": "Start on *G.* Same gaps, *same carol.* One roof is a black key: *F♯.*"},
+ {"id": "why", "voice": "af_bella", "speed": 1.1, "say": ["Here's why it works.", "The major scale is whole, whole, half, whole, whole, whole, half.", "Keep the gaps, and any roof can be home."], "show": "The major scale is *whole, whole, half, whole, whole, whole, half.* Keep the gaps, and *any roof can be home.*"}
+]

@@ -73,6 +73,14 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 - **Black and gold:** full lesson videos, and short reels when the owner asks (reels 26–33, shared frame in `launch-video/src/vertical/gold.tsx`).
 - **Aurora** (night blue with moving cyan, violet and pink light, glass cards, heavy Inter type, notes falling onto a glowing piano with sparks): short reels from reel 34, made after reels 29–33 lost viewers in the first 3 seconds. Shared kit in `launch-video/src/vertical/aurora.tsx`. Every hook starts mid-action: sound and a moving note on frame 0, the question on screen from frame 0, and something new every second.
 
+## Christmas in notes (minimal story reels, Christmas 2026)
+
+1. [x] **Silent Night, 1818:** first sung on Christmas Eve 1818 with a guitar; the whole carol is three chords (C, G7, F) in 3/4, and the 12-candle chord code. *Reel 63; comment question: how many chords?*
+2. [x] **Santa's route:** Joy to the World's first line is the major scale walking down; half steps are the close roofs and one fret on guitar; twist in G with F♯. *Reel 64; comment question: name the carol.*
+3. [x] **It climbs the stairs:** We Wish You a Merry Christmas is a sequence, the same six notes one step higher, three times; twist: write your own. *Reel 65; comment question: how many times?*
+4. [x] **Film, The Guitar in the Corner:** a 2:18 story promo with four real lessons and Silent Night on Christmas morning. *Film 66; comment question: got a guitar in the corner too?*
+5. [ ] Next year: Deck the Halls (its opening walks down the scale; check before making), O Christmas Tree, Good King Wenceslas.
+
 ## Fretboard decoded (real 3D neck, real guitar samples; the owner's idea, December 2026)
 
 1. [x] **The whole neck:** only 12 notes, E–F and B–C with no gap, fret 12 = fret 0, the octave shape, every G. *Reel 49.*

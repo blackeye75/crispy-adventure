@@ -1,0 +1,7 @@
+[
+ {"id": "hook", "voice": "af_bella", "speed": 1.08, "say": ["This carol climbs the stairs.", "How many times do you hear the same tune? Comment a number."], "show": "This carol *climbs the stairs.* How many times do you hear *the same tune?* Comment a number 👇"},
+ {"id": "see", "voice": "af_bella", "speed": 1.08, "say": ["Three times. The same six notes, each time one step higher.", "That's called a sequence."], "show": "*Three times.* The same six notes, each time *one step higher.* That's a *sequence.*"},
+ {"id": "slow", "voice": "af_bella", "speed": 1.08, "say": ["Play the first six notes. Then the same shape, one key higher.", "Then one more. Save this."], "show": "Play the *first six notes.* Then the same shape, *one key higher.* Then one more. 🔖 *Save this.*"},
+ {"id": "twist", "voice": "af_bella", "speed": 1.1, "say": ["Now write your own. Four notes, then climb it twice.", "You just wrote a carol."], "show": "Write your own: *four notes,* then *climb it twice.* You just wrote a carol."},
+ {"id": "why", "voice": "af_bella", "speed": 1.1, "say": ["Here's why it works.", "Repeat a tune one step higher, and the excitement climbs with it.", "Your ear hears the pattern, and wants the next step."], "show": "Repeat a tune *one step higher,* and the excitement *climbs with it.* Your ear hears the pattern and *wants the next step.*"}
+]

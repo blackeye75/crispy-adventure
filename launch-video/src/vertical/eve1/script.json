@@ -1,0 +1,7 @@
+[
+ {"id": "hook", "voice": "af_bella", "speed": 1.08, "say": ["Christmas Eve, eighteen eighteen.", "How many chords does this whole carol need? Comment a number."], "show": "Christmas Eve, 1818. How many chords does this whole carol need? *Comment a number* 👇"},
+ {"id": "story", "voice": "af_bella", "speed": 1.08, "say": ["That night in Austria, Silent Night was sung for the first time, with a guitar.", "And the whole song needs only three chords."], "show": "That night in Austria, *Silent Night* was sung for the first time, *with a guitar.* The whole song needs *only three chords.*"},
+ {"id": "play", "voice": "af_bella", "speed": 1.08, "say": ["C, G seven, and F.", "Count one, two, three: bass, chord, chord. Save this."], "show": "*C, G7 and F.* Count *1, 2, 3:* bass, chord, chord. 🔖 *Save this.*"},
+ {"id": "code", "voice": "af_bella", "speed": 1.1, "say": ["Now the whole carol, in twelve candles.", "Three rows, and that's the song."], "show": "The whole carol in *12 candles.* Three rows, and *that's the song.*"},
+ {"id": "why", "voice": "af_bella", "speed": 1.1, "say": ["Here's why it works.", "C, F and G hold all seven notes of the scale between them,", "so three chords fit almost any carol."], "show": "*C, F and G* hold all *seven notes* of the scale between them, so three chords fit *almost any carol.*"}
+]
