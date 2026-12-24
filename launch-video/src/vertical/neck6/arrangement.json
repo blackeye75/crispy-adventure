@@ -1,0 +1,79 @@
+{
+ "note": "Reel 56, Fretboard decoded #6: tuning by the 5th fret. 4/4 at 90 bpm (a beat is 20 units). The tuning scenes keep only a soft hi-hat, so the wobble of the two guitar notes (public/vertical/neck6/pair-*.wav, made by scripts/make-tuning-pairs.py) stays clear; practice and the why get the full groove on E, A, D, G (the open strings). Original.",
+ "bpm": 90,
+ "beatsPerBar": 4,
+ "downbeat": 0,
+ "chords": {
+  "E": [
+   40,
+   52,
+   56,
+   59
+  ],
+  "A": [
+   45,
+   57,
+   61,
+   64
+  ],
+  "D": [
+   38,
+   57,
+   62,
+   66
+  ],
+  "G": [
+   43,
+   55,
+   59,
+   62
+  ]
+ },
+ "parts": {
+  "tune": {
+   "len": 47,
+   "mute": [
+    "kick",
+    "snare",
+    "bass",
+    "pad"
+   ],
+   "notes": [],
+   "chords": [
+    [
+     0,
+     "E"
+    ]
+   ]
+  },
+  "groove": {
+   "len": 13,
+   "notes": [],
+   "chords": [
+    [
+     0,
+     "E"
+    ],
+    [
+     1,
+     "A"
+    ],
+    [
+     5,
+     "D"
+    ],
+    [
+     9,
+     "G"
+    ]
+   ]
+  }
+ },
+ "beds": {},
+ "segments": {
+  "song": [
+   "tune",
+   "groove"
+  ]
+ }
+}

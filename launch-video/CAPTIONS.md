@@ -680,3 +680,27 @@ Try it: play C, F, G, then pick home (C) or the twist (Am). Piano or guitar, any
 **Pin this comment**
 
 Did you guess the chord before it played? 👇 Reply "home" or "twist": which ending do you like more?
+
+## Reel 55 · Pattern #13
+
+**Caption**
+
+You've heard these 8 chords at weddings 💍 Where else have you heard them? Comment before the answer 👇
+
+The pattern (Pachelbel's Canon, about 1680, public domain):
+• D, A/C♯, Bm, F♯m/A, G, D/F♯, G, A
+• Your left hand walks down one key at a time: D, C♯, B, A, G, F♯, then G, A.
+• Guitar: D A Bm F♯m G D G A (Bm and F♯m are barre chords).
+• Twist: make every chord minor and the wedding becomes a breakup.
+
+Practice: 70 bpm, two beats per chord, 4 times through. Then try the minor version.
+
+🔖 Save this, and follow @fret.key for Pattern #14.
+
+**Hashtags**
+
+#pianotutorial #canonind #pachelbel #weddingmusic #chordprogression #pianolessons #guitarchords #learnpiano #musictheory #fretkey
+
+**Pin this comment**
+
+Where else have you heard these chords? 👇 Wedding, film, a song, a ringtone? (Answer: Pachelbel's Canon, 1680.)

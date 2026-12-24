@@ -28,6 +28,7 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 13. [x] **Add a second voice:** play a melody, then add the scale note a third above each note. It sounds like two singers. *(Reel 39, Pattern #9)*
 14. [x] **The jazz slide-in:** hit the note one fret below the target first, then slide up into it. *Reel 44, Pattern #12, piano first (the key a half step below) on Mary Had a Little Lamb; twist: inside a chord, bluesy; comment question: name the tune.*
 15. [x] **The pretty arpeggio:** play notes 1–5–8–10 of any chord, i.e. root, fifth, octave and the 3rd an octave up. It's beautiful on any chord. Twist: lower the 10th by a half step for the minor version. *Reel 38, Pattern #8 (bright pop with the reference-clip motion); comment question: which note makes it pretty? (the 10th).*
+16. [x] **The wedding chords:** Pachelbel's Canon (public domain). The bass walks down one step per chord. *Reel 55, Pattern #13; twist: every chord minor; comment question: where else have you heard it?*
 
 ## Beginner reels (40–60 s ideas; now made at 30–40 s)
 

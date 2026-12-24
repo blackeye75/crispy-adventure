@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "voice": "am_michael",
+  "speed": 1.14,
+  "say": [
+   "No tuner? Your guitar tunes itself.",
+   "Which fret tunes every string? Comment a number."
+  ],
+  "show": "No tuner? Your guitar *tunes itself.* Which fret tunes every string? *Comment a number* 👇"
+ },
+ {
+  "id": "answer",
+  "voice": "am_michael",
+  "speed": 1.14,
+  "say": [
+   "Fret five.",
+   "Low E, fret five, against the open A.",
+   "Tune the A until the wobble stops."
+  ],
+  "show": "*Fret 5.* Low E, fret 5, against the *open A.* Tune the A until the *wobble stops.*"
+ },
+ {
+  "id": "ladder",
+  "voice": "am_michael",
+  "speed": 1.14,
+  "say": "Same trick. Fret five on A tunes D, on D tunes G.",
+  "show": "Same trick: *fret 5 on A* tunes D, *on D* tunes G."
+ },
+ {
+  "id": "twist",
+  "voice": "am_michael",
+  "speed": 1.14,
+  "say": [
+   "But on G, fret five won't match B.",
+   "Use fret four.",
+   "Then fret five again for the high E."
+  ],
+  "show": "But on G, *fret 5 won't match B.* Use *fret 4.* Then fret 5 again for the high E."
+ },
+ {
+  "id": "practice",
+  "voice": "am_michael",
+  "speed": 1.14,
+  "say": [
+   "Tune the low E once.",
+   "Then five, five, five, four, five."
+  ],
+  "show": "Tune the *low E once,* with a piano or an app. Then *5, 5, 5, 4, 5.*"
+ },
+ {
+  "id": "why",
+  "voice": "am_michael",
+  "speed": 1.14,
+  "say": [
+   "Here's why it works.",
+   "Each string is a fourth higher, so fret five matches the next.",
+   "G to B is a third, so it's fret four."
+  ],
+  "show": "Each string is a *fourth* above the last, so *fret 5* matches the next. G to B is a *third,* so it's *fret 4.*"
+ }
+]
