@@ -516,6 +516,56 @@ Then build exactly what the brief says.
 - ripple rings on landings;
 - a warm flash on the payoff.
 
+## 7e. Experimental visuals (owner's approval, reels 57–59)
+
+The owner liked the experimental reels (57, 58, 59) and wants this to be the base for every experimental reel, improved each time. An experimental reel still keeps every rule above: grid, hook, comment by 5 s, voice, loudness. It just changes **how** things move. Each one picks:
+
+- one **world** idea: where the camera lives;
+- one **material** idea: what things are made of;
+- one **transition** idea: how scenes change.
+
+Then it uses those three ideas the whole way through, so the reel feels designed, not busy.
+
+**World: how the camera lives**
+
+- **One-take world (57).** Every scene sits further along one big world (a notebook page, a tree, a street), in world coordinates. One camera glides between them with `Easing.back` (a pull back before each pan, a settle after). There are no cuts. `Camera` from `pro.tsx` adds motion blur from the move.
+- **Page turn (57).** The next world is already rendered underneath. The old page rotates on `rotateY` around its left edge, with `backfaceVisibility: hidden`, a shadow that peaks halfway and a light sheen. The world under the page must be the next one from the first frame of the turn.
+- **Colour worlds (58).** Each step of the idea (each capo fret) has its own hue, turned a fixed notch per step. Put the hue glow **after** `Ground` (Ground paints an opaque fill) with `mixBlendMode: "screen"`.
+- **Ghost dial (58).** A huge, faint ring of the 12 note names behind everything turns with the idea, so the viewer sees the change without reading.
+
+**Material: what things are made of**
+
+- **Line boil (57).** Hand-drawn lines get a new small random offset every 4 units (7.5 times a second, `random()` seeded by the step), while the camera and everything else run at 60 fps. Only the drawings boil, never the text.
+- **Words become things (57).** A word writes itself on (a `clipPath` wipe), then stretches sideways (`scale` x up, y down) into the line it stands for and fades.
+- **Squash and drop (58).** An object falls in with `Easing.in`, lands with a damped-cosine squash, and the landing gets a **dolly-zoom kick**: the foreground pushes in while the background pulls out.
+- **Liquid (59).** Use an SVG goo filter: `feGaussianBlur` (about 11), then `feColorMatrix` with alpha `22 −10`, then `feComposite atop`. Drops hang on tapered stems, a moving drop sags along an arc and leaves shrinking trail drops, and it ends in a splash ring. Add a white highlight outside the filter so the drops look wet.
+- **Jelly (59).** Each struck object squashes and wobbles with `exp(-age/6) * cos(age*1.1)` on scale x and y, from its top edge.
+
+**Transition: how scenes change**
+
+- **Whip-pan with colour split (58).** Out one side with `Easing.in`, in from the other with `Easing.out`, about 16 units. During it, stack coloured `drop-shadow` copies (red one way, cyan the other) and blur. Change the state while it's fastest, so the change is hidden.
+- **Paint wipe (59).** A sheet of paint pours down with drips on its edge (the same goo filter). Start it 16 units before the cut, so the screen is **fully covered** when the content swaps (u ≈ 0.73 of a 22-unit wipe). If it starts later, the cut shows through the bottom half.
+
+**Sound for the materials**
+
+- Every new physical action gets its own small sound effect, made from scratch in `scripts/make-extra-sfx.py` (no samples, no dependency). So far: `drip`, `slap` (paper) and `clamp` (metal).
+- Put the hit half a unit before the visual impact, so it feels exactly on the frame.
+
+**Gotchas found the hard way**
+
+- Frame 0 must be a full poster. Anything that grows in (drops, labels) has to be fully grown when its event starts at 0.
+- A flex title container splits inline spans into columns. Wrap the title in one `<div>`.
+- A hand font needs its own size check: Caveat reads about 15% smaller than Inter at the same px.
+- Check a transition's middle frames in a contact sheet. A wipe or page turn that looks right at the start and end can still leak the old scene halfway.
+
+**How to push it further next time**
+
+- particles that react to the beat;
+- real-world textures (paper grain, frost, glass) under the drawn layers;
+- one real-instrument clip from the owner in each hook;
+- an object that carries across scenes (a ball, a drop, a snowflake) instead of a wipe;
+- chromatic aberration and lens breathing only on the biggest hit.
+
 ## 8. Sound
 
 - Sound on frame 0: the show-off take plus impact and sub.
