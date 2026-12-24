@@ -801,3 +801,78 @@ Why it works: the 4th wants to fall a half step to the 3rd. Holding it builds te
 **Pin this comment**
 
 1 or 2: which sounds better? Comment before you read the others 👇
+
+## Reel 60 · Pattern #15
+
+**Caption**
+
+The chord that sounds like a Christmas movie 🎄🎹 Which one did it? Comment 1, 2, 3 or 4 👇
+
+The pattern:
+• C → F → Fm → C.
+• On F, drop one note: the A slides down to A♭. That's F minor.
+• Guitar: C, F, then F minor. Only the G string moves, one fret.
+
+The twist: the last line of Silent Night (public domain) over F → Fm → C. Instant movie ending.
+
+Why it works: F minor borrows one note, A♭, from C minor. A little sadness inside a happy key feels like nostalgia.
+
+🔖 Save this, and follow @fret.key for Pattern #16. Merry Christmas ❄️
+
+**Hashtags**
+
+#christmasmusic #christmaspiano #silentnight #pianochords #guitarchords #musictheory #chordprogressions #learnpiano #songwriting #fretkey
+
+**Pin this comment**
+
+Which chord gave you the Christmas feeling: 1, 2, 3 or 4? Comment before you read the others 👇
+
+## Reel 61 · Your ear knows #2
+
+**Caption**
+
+One note is secretly a chord 🔔 How many notes did you hear in the first bell? Comment a number 👇
+
+What's inside one low C:
+• The string vibrates as a whole AND in halves, thirds, quarters, fifths and sixths, all at once.
+• Those are quieter notes: C, C, G, C, E, G. Stack them and they melt back into one note.
+• Guitar players: the halves, thirds and quarters sit over frets 12, 7 and 5. That's where harmonics live.
+
+The bell: a church bell's hidden notes include a minor third. That's why bells sound happy and sad at the same time.
+
+Why it works: the octave, the fifth and the third come from the string itself. Nature built the major chord.
+
+🔖 Save this, and follow @fret.key for Your ear knows #3. Merry Christmas ❄️
+
+**Hashtags**
+
+#harmonics #overtones #musictheory #christmasbells #soundscience #eartraining #pianotips #guitartips #musicnerd #fretkey
+
+**Pin this comment**
+
+How many notes did you hear in the first bell? Comment a number, then rewatch 👇
+
+## Reel 62 · Memory trick #2
+
+**Caption**
+
+Jingle Bells is a phone number 🎄 Which Christmas song should I code next? Comment it 👇
+
+The code (thumb on C, one finger per key: C D E F G = 1 2 3 4 5):
+• Line 1: 333 333 35123
+• Line 2: 44444 33333 2232 5
+• The ending: 55421
+
+The twist: put your thumb on G. Same numbers, same song, new key.
+
+Why it works: numbers are easier to remember than note names, and with five fingers on five keys your hand never moves.
+
+🔖 Save this, and follow @fret.key for Memory trick #3. Merry Christmas ❄️
+
+**Hashtags**
+
+#jinglebells #christmaspiano #easypiano #pianoforbeginners #learnpiano #pianotutorial #pianohack #christmassongs #musictheory #fretkey
+
+**Pin this comment**
+
+Which Christmas song should I turn into numbers next? Comment it 👇 (Public-domain carols only, so Silent Night, Deck the Halls, We Wish You a Merry Christmas…)

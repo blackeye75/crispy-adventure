@@ -1,0 +1,7 @@
+[
+  {"id": "hook", "voice": "af_bella", "speed": 1.1, "say": ["Jingle Bells is a phone number.", "Which Christmas song should I code next? Comment it."], "show": "Jingle Bells is a *phone number.* Which Christmas song should I code next? *Comment it* 👇"},
+  {"id": "hand", "voice": "af_bella", "speed": 1.1, "say": ["Thumb on C, one finger per key.", "Each number is a finger."], "show": "*Thumb on C,* one finger per key. Each number is *a finger.*"},
+  {"id": "line2", "voice": "af_bella", "speed": 1.1, "say": "Line two. Same five fingers, and your hand never moves.", "show": "Line two. *Same five fingers,* and your hand *never moves.*"},
+  {"id": "twist", "voice": "af_bella", "speed": 1.1, "say": ["Now put your thumb on G.", "Same numbers. Same song. New key."], "show": "Now put your *thumb on G.* Same numbers, same song, *new key.*"},
+  {"id": "why", "voice": "af_bella", "speed": 1.1, "say": ["Here's why it works.", "Numbers are easier to remember than note names,", "and with five fingers on five keys, your hand never moves."], "show": "*Numbers* are easier to remember than note names, and with *five fingers on five keys,* your hand never moves."}
+]

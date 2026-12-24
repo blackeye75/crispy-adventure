@@ -29,6 +29,7 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 14. [x] **The jazz slide-in:** hit the note one fret below the target first, then slide up into it. *Reel 44, Pattern #12, piano first (the key a half step below) on Mary Had a Little Lamb; twist: inside a chord, bluesy; comment question: name the tune.*
 15. [x] **The pretty arpeggio:** play notes 1–5–8–10 of any chord, i.e. root, fifth, octave and the 3rd an octave up. It's beautiful on any chord. Twist: lower the 10th by a half step for the minor version. *Reel 38, Pattern #8 (bright pop with the reference-clip motion); comment question: which note makes it pretty? (the 10th).*
 16. [x] **The wedding chords:** Pachelbel's Canon (public domain). The bass walks down one step per chord. *Reel 55, Pattern #13; twist: every chord minor; comment question: where else have you heard it?*
+17. [x] **The Christmas-movie chord:** C → F → Fm → C; the A in F falls to A♭ (the iv borrowed from C minor). *Reel 60, Pattern #15 (Christmas); new payoff over reel 10: the Christmas feel, plus Silent Night's last line over F, Fm, C as the twist; comment question: which chord, 1 to 4?*
 
 ## Beginner reels (40–60 s ideas; now made at 30–40 s)
 
@@ -57,6 +58,8 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 15. [x] **3 chords, 5 songs:** C, F and G play Happy Birthday, Twinkle Twinkle, Jingle Bells, Old MacDonald and Mary Had a Little Lamb (all public domain). *Reel 35 (Aurora), as 3 chords, 4 songs: Twinkle, Mary, Old MacDonald, then the hidden song 4, Jingle Bells (chorus, bars 1–4, all on C). Happy Birthday was left out because it is in 3/4. Part 2 can use songs from the comments, if they are public domain.*
 16. [x] **Sa Re Ga = Do Re Mi = C D E:** one scale in three naming systems, for the Indian audience. *Reel 36 (Aurora); twist: start on D, and Sa and Do move while the letters change; comment question: which did you learn first?*
 17. [x] **The capo trick:** the same easy shapes in any key. *Reel 58, Fretboard decoded #7.*
+18. [x] **One note is a chord:** a string vibrates in halves, thirds and quarters at once, so every note hides C C G C E G; a bell hides a minor third. *Reel 61, Your ear knows #2 (Christmas bells); comment question: how many notes do you hear?*
+19. [x] **Songs as finger numbers:** Jingle Bells in the five-finger position (thumb on C) is 333 333 35123; thumb on G plays it in a new key. *Reel 62, Memory trick #2 (Christmas); comment question: which song should I code next? Part 2 must use a public-domain song from the comments.*
 
 ## Original series
 

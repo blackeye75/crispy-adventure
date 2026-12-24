@@ -1,0 +1,86 @@
+[
+ {
+  "id": "hook",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "One note. Hiding five more.",
+   "How many notes do you hear? Comment a number."
+  ],
+  "show": "One note. *Hiding five more.* How many notes do you hear? *Comment a number* 👇",
+  "hi": [
+   "hiding",
+   "five",
+   "comment",
+   "number"
+  ]
+ },
+ {
+  "id": "split",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Listen to one low C.",
+   "Inside it, quieter notes are hiding."
+  ],
+  "show": "Listen to *one low C.* Inside it, *quieter notes* are hiding.",
+  "hi": [
+   "one",
+   "low",
+   "quieter",
+   "hiding"
+  ]
+ },
+ {
+  "id": "stack",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Stack them back up,",
+   "and they turn into one note again."
+  ],
+  "show": "*Stack them* back up, and they turn into *one note* again.",
+  "hi": [
+   "stack",
+   "one",
+   "note"
+  ]
+ },
+ {
+  "id": "bell",
+  "voice": "af_bella",
+  "speed": 1.12,
+  "say": [
+   "Now a bell.",
+   "Its hidden notes include a minor third.",
+   "That's why bells sound happy and sad at once."
+  ],
+  "show": "Now a *bell.* Its hidden notes include a *minor third:* that's why bells sound *happy and sad* at once.",
+  "hi": [
+   "bell",
+   "minor",
+   "third",
+   "happy",
+   "sad"
+  ]
+ },
+ {
+  "id": "why",
+  "voice": "af_bella",
+  "speed": 1.14,
+  "say": [
+   "Here's why it works.",
+   "A string vibrates whole, and in halves, thirds and quarters.",
+   "Those make the octave, the fifth and the third: nature's own major chord."
+  ],
+  "show": "A string vibrates whole, and in *halves, thirds and quarters.* Those make the octave, fifth and third: *nature built the major chord.*",
+  "hi": [
+   "halves",
+   "thirds",
+   "quarters",
+   "nature",
+   "major",
+   "chord"
+  ]
+ }
+]

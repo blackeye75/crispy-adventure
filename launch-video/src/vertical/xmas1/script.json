@@ -1,0 +1,84 @@
+[
+ {
+  "id": "show",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "This chord sounds like Christmas.",
+   "Which one? Comment one, two, three or four."
+  ],
+  "show": "This chord sounds like *Christmas.* Which one? *Comment 1, 2, 3 or 4* 👇",
+  "hi": [
+   "christmas",
+   "comment",
+   "one",
+   "two",
+   "three",
+   "four"
+  ]
+ },
+ {
+  "id": "pattern",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Play C, then F.",
+   "Now drop one note. The A slides down to A flat.",
+   "That's F minor. Save this."
+  ],
+  "show": "Play *C,* then *F.* Drop one note: the *A slides down to A♭.* That's *F minor.*",
+  "hi": [
+   "c",
+   "f",
+   "drop",
+   "flat",
+   "minor",
+   "save"
+  ]
+ },
+ {
+  "id": "guitar",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": "On guitar: C, F, then F minor. Just one string moves.",
+  "show": "On guitar: *C, F,* then *F minor.* Just *one string* moves.",
+  "hi": [
+   "c",
+   "f",
+   "minor",
+   "one"
+  ]
+ },
+ {
+  "id": "twist",
+  "voice": "af_bella",
+  "speed": 1.12,
+  "say": [
+   "Now the movie ending.",
+   "Silent Night, over F, F minor, C."
+  ],
+  "show": "The *movie ending:* *Silent Night* over F, *F minor,* C.",
+  "hi": [
+   "movie",
+   "silent",
+   "night",
+   "minor"
+  ]
+ },
+ {
+  "id": "why",
+  "voice": "af_bella",
+  "speed": 1.12,
+  "say": [
+   "Here's why it works.",
+   "F minor borrows one note from C minor.",
+   "That A flat is a little sadness in a happy key. That's nostalgia."
+  ],
+  "show": "F minor *borrows one note* from C minor. That A♭ is *a little sadness* in a happy key: *nostalgia.*",
+  "hi": [
+   "borrows",
+   "sadness",
+   "nostalgia"
+  ]
+ }
+]
