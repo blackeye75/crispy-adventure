@@ -1,0 +1,51 @@
+[
+ {
+  "id": "show",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "You've heard these chords at every wedding.",
+   "Where else have you heard them? Comment below."
+  ],
+  "show": "You've heard these chords at *every wedding.* Where else have you heard them? *Comment* 👇"
+ },
+ {
+  "id": "pattern",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "It's Pachelbel's Canon, from around sixteen eighty.",
+   "Eight chords. Your left hand just walks down, one step at a time.",
+   "Save this one."
+  ],
+  "show": "It's *Pachelbel's Canon,* from around *1680.* Eight chords. Your left hand *walks down,* one step at a time."
+ },
+ {
+  "id": "guitar",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": "On guitar, it's open chords, plus two barre chords.",
+  "show": "On *guitar:* open chords, plus *two barre chords.*"
+ },
+ {
+  "id": "twist",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Now make every chord minor.",
+   "Same steps down, just darker.",
+   "The wedding becomes a breakup."
+  ],
+  "show": "Now make every chord *minor.* Same steps down, just darker. The wedding becomes a *breakup.*"
+ },
+ {
+  "id": "why",
+  "voice": "af_bella",
+  "speed": 1.08,
+  "say": [
+   "Here's why it works.",
+   "The bass walks down one step at a time, so every chord melts into the next."
+  ],
+  "show": "The bass *walks down one step at a time,* so every chord *melts into the next.*"
+ }
+]

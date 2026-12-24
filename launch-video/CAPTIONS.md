@@ -657,3 +657,26 @@ Practice: root and fifth (1 string up, 2 frets up) on E, A and D. 70 bpm, 4 time
 **Pin this comment**
 
 A bass is a guitar with 2 strings missing: true or false? 👇 Then tell me: do you play guitar, bass or both?
+
+## Reel 54 · Your ear knows #1
+
+**Caption**
+
+Your brain can predict music 🧠 I play 3 chords and stop. Guess the next one before it plays 👇
+
+What's going on:
+• C, F, G… and your ear already wants C. That's "home".
+• The G chord holds a B, and B leans up a half step into C.
+• Land on A minor instead, and it's a plot twist: A minor shares C and E with C, so it almost lands.
+
+Try it: play C, F, G, then pick home (C) or the twist (Am). Piano or guitar, any tempo.
+
+🔖 Save this, and follow @fret.key for Your ear knows #2.
+
+**Hashtags**
+
+#eartraining #musictheory #pianolessons #guitarlessons #chordprogression #learnpiano #musicianlife #songwriting #musictips #fretkey
+
+**Pin this comment**
+
+Did you guess the chord before it played? 👇 Reply "home" or "twist": which ending do you like more?

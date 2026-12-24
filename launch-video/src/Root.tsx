@@ -64,6 +64,7 @@ import { NECK2_FRAMES, Neck2Cover, Neck2Reel } from "./vertical/neck2/Neck2Reel"
 import { NECK3_FRAMES, Neck3Cover, Neck3Reel } from "./vertical/neck3/Neck3Reel";
 import { NECK4_FRAMES, Neck4Cover, Neck4Reel } from "./vertical/neck4/Neck4Reel";
 import { NECK5_FRAMES, Neck5Cover, Neck5Reel } from "./vertical/neck5/Neck5Reel";
+import { EAR1_FRAMES, Ear1Cover, Ear1Film } from "./vertical/ear1/Ear1Film";
 import { Feelings2Film } from "./vertical/feelings2/Feelings2Film";
 import { SadBirthdayFilm } from "./vertical/sad-birthday/SadBirthdayFilm";
 import { FEELINGS2_FRAMES, Feelings2Cover, Feelings2Reel } from "./vertical/feelings2/Feelings2Reel";
@@ -136,6 +137,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ReelNeck3" component={Neck3Reel} durationInFrames={NECK3_FRAMES} width={1080} height={1920} fps={FPS} />
     <Composition id="ReelNeck4" component={Neck4Reel} durationInFrames={NECK4_FRAMES} width={1080} height={1920} fps={60} />
     <Composition id="ReelNeck5" component={Neck5Reel} durationInFrames={NECK5_FRAMES} width={1080} height={1920} fps={60} />
+    <Composition id="ReelEar1" component={Ear1Film} durationInFrames={EAR1_FRAMES} width={1080} height={1920} fps={60} />
     <Composition id="ReelFeelings2Film" component={Feelings2Film} durationInFrames={FEELINGS2_FRAMES * 2} width={1080} height={1920} fps={60} />
     <Composition id="ReelSadBirthdayFilm" component={SadBirthdayFilm} durationInFrames={SAD_BIRTHDAY_FRAMES * 2} width={1080} height={1920} fps={60} />
     <Composition id="ReelFeelings2" component={Feelings2Reel} durationInFrames={FEELINGS2_FRAMES} width={1080} height={1920} fps={FPS} />
@@ -193,6 +195,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CoverNeck3" component={Neck3Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverNeck4" component={Neck4Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverNeck5" component={Neck5Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverEar1" component={Ear1Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverFeelings2" component={Feelings2Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverSync1" component={Sync1Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverSync2" component={Sync2Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
