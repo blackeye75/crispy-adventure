@@ -1,0 +1,7 @@
+[
+ {"id": "hook", "voice": "af_bella", "speed": 1.08, "say": ["The whole neck is just five pieces.", "Which piece do you already know? Comment one to five."], "show": "The whole neck is just *five pieces.* Which piece do you already know? Comment *1 to 5* 👇"},
+ {"id": "split", "voice": "af_bella", "speed": 1.1, "say": ["This is every note of the A minor pentatonic. Split it into five pieces.", "Each piece starts where the last one ends."], "show": "Every note of the *A minor pentatonic,* split into *five pieces.* Each piece starts *where the last one ends.*"},
+ {"id": "walk", "voice": "af_bella", "speed": 1.1, "say": ["Piece one sits at fret five. Then two, three, four and five, up the neck.", "The gold notes are A, your home note. Save this."], "show": "Piece *1* at fret 5, then *2, 3, 4, 5* up the neck. Gold is *A, your home note.* 🔖 *Save this.*"},
+ {"id": "twist", "voice": "af_bella", "speed": 1.1, "say": ["After piece five, piece one comes back at fret seventeen, one octave up.", "Learn one piece a week, and the neck is yours."], "show": "After piece 5, *piece 1 comes back* at fret 17, one octave up. Learn *one piece a week.*"},
+ {"id": "why", "voice": "af_bella", "speed": 1.08, "say": ["Here's why it works.", "The scale has five notes, so there are five places to start a shape.", "Each piece starts on the next note."], "show": "The scale has *five notes,* so there are *five places to start.* Each piece starts on *the next note.*"}
+]

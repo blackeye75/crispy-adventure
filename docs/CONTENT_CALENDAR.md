@@ -30,6 +30,7 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 15. [x] **The pretty arpeggio:** play notes 1–5–8–10 of any chord, i.e. root, fifth, octave and the 3rd an octave up. It's beautiful on any chord. Twist: lower the 10th by a half step for the minor version. *Reel 38, Pattern #8 (bright pop with the reference-clip motion); comment question: which note makes it pretty? (the 10th).*
 16. [x] **The wedding chords:** Pachelbel's Canon (public domain). The bass walks down one step per chord. *Reel 55, Pattern #13; twist: every chord minor; comment question: where else have you heard it?*
 17. [x] **The Christmas-movie chord:** C → F → Fm → C; the A in F falls to A♭ (the iv borrowed from C minor). *Reel 60, Pattern #15 (Christmas); new payoff over reel 10: the Christmas feel, plus Silent Night's last line over F, Fm, C as the twist; comment question: which chord, 1 to 4?*
+18. [x] **One key never moves (pedal point):** hold low C under C Dm Em F G C; the held note rests in chords that contain it and rubs in the others. Guitar: open low E under two triad shapes on strings 4 3 2. Twist: hold G instead and land home on C. *Reel 69, Pattern #16; comment question: which chord gave you chills (1 to 6)?*
 
 ## Beginner reels (40–60 s ideas; now made at 30–40 s)
 
@@ -79,6 +80,7 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 2. [x] **Santa's route:** Joy to the World's first line is the major scale walking down; half steps are the close roofs and one fret on guitar; twist in G with F♯. *Reel 64; comment question: name the carol.*
 3. [x] **It climbs the stairs:** We Wish You a Merry Christmas is a sequence, the same six notes one step higher, three times; twist: write your own. *Reel 65; comment question: how many times?*
 4. [x] **Film, The Guitar in the Corner:** a 2:18 story promo with four real lessons and Silent Night on Christmas morning. *Film 66; comment question: got a guitar in the corner too?*
+6. [x] **New Year special, the midnight song:** Auld Lang Syne in G♭ is five notes, all black keys (G♭ major pentatonic); countdown 5 4 3 2 1 on them. *Reel 67, a sequel to Pattern #7 (black keys only) with a new payoff: the song everyone sings at midnight. Comment question: how many notes?*
 5. [ ] Next year: Deck the Halls (its opening walks down the scale; check before making), O Christmas Tree, Good King Wenceslas.
 
 ## Fretboard decoded (real 3D neck, real guitar samples; the owner's idea, December 2026)
@@ -90,4 +92,4 @@ Tick a topic when its reel is made, with the reel number, so no topic is repeate
 5. [x] **The bass:** how the bass fretboard works and how it differs from guitar: E A D G is the guitar's lowest four strings an octave lower; every bass string is 5 frets above the last, while guitar's G to B is 4; so the root-fifth shape fits every bass string. *Reel 53.* Next on bass: the octave shape and notes on the E and A strings.
 6. [x] **Tune by the 5th fret:** fret 5 matches the next open string, fret 4 on the G string for B; the wobble (beating) stops when two notes match. *Reel 56.*
 7. [x] **The capo:** a moving nut; each fret raises every chord a half step (G shape: capo 2 = A, capo 5 = C); twist: two guitars, open G C D G against the C F G C shapes at capo 7. *Reel 58.*
-8. [ ] **Shapes and patterns:** connect the five pentatonic shapes, and how to play along with any song in that key.
+8. [x] **Shapes and patterns:** connect the five pentatonic shapes, and how to play along with any song in that key. *Reel 68: the five A minor pentatonic shapes as glass pieces that share their edge notes; piece 1 returns at fret 17, piece 5 fits below fret 5; each piece starts on the next scale note. Still to do: playing along with a song in that key.*

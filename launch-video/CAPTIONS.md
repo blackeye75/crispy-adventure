@@ -972,3 +972,77 @@ Fretkey: music theory, on your instrument. Guitar, piano and bass. Follow @fret.
 **Pin this comment**
 
 Got a guitar in the corner too? Comment 🎸 and tell us how long it's been.
+
+## Reel 67 · New Year special
+
+**Caption**
+
+The midnight song, on only the black keys 🎆 How many notes does Auld Lang Syne use? Comment a number 👇
+
+The answer: 5. Move it to G♭ and every note is a black key: G♭ A♭ B♭ D♭ E♭.
+• On a clock of the 12 notes, those five draw a star.
+• Count down to midnight on them: 5 4 3 2 1 (E♭ D♭ B♭ A♭ G♭).
+• Then play them in any order. It still sounds good.
+
+Why it works: no two black keys sit a half step apart, so no two notes can clash. That's the pentatonic scale.
+
+🔖 Save this and play it at midnight. Follow @fret.key for new lessons all year. Happy New Year ✨
+
+**Hashtags**
+
+#auldlangsyne #newyear #newyearseve #happynewyear #pianoforbeginners #blackkeys #easypiano #pentatonic #musictheory #fretkey
+
+**Pin this comment**
+
+How many notes did you guess? Comment a number, then tell us: are you playing it at midnight? 🎆
+
+## Reel 68 · Fretboard decoded #8
+
+**Caption**
+
+The whole neck is just 5 pieces 🎸 Which piece do you already know? Comment 1 to 5 👇
+
+The A minor pentatonic, from fret 2 to fret 20:
+• Piece 1 at fret 5, then pieces 2, 3, 4 and 5 up the neck.
+• Each piece starts where the last one ends: they share their edge notes.
+• Gold is A, your home note.
+• After piece 5, piece 1 comes back at fret 17, one octave up. Piece 5 also fits below fret 5.
+
+Practice: learn one piece a week. Play it up and down slowly, then join it to the piece before.
+
+Why it works: the scale has five notes, so there are five places to start a shape. On the low E string, the pieces start on A, C, D, E and G: each one on the next note.
+
+🔖 Save this, and follow @fret.key for Fretboard decoded #9.
+
+**Hashtags**
+
+#pentatonic #pentatonicscale #guitarscales #fretboard #guitarsolo #learnguitar #guitarlessons #guitartips #improvisation #fretkey
+
+**Pin this comment**
+
+Which piece do you already know: 1, 2, 3, 4 or 5? Comment before you read the others 👇
+
+## Reel 69 · Pattern #16
+
+**Caption**
+
+One key never moves 🎹 Which chord gave you chills? Comment 1 to 6 👇
+
+The pattern:
+• Left hand: hold one low C.
+• Right hand: climb C, Dm, Em, F, G, and back to C.
+• Guitar: let the open low E ring, and slide two small shapes up strings 4, 3 and 2: E, F♯m, G♯m, A, B, E.
+
+The twist: hold G instead. The same chords lean forward until they land home on C.
+
+Why it works: when the held note is in the chord, it rests. When it isn't, it rubs, and the music leans forward. This is called a pedal point.
+
+🔖 Save this, and follow @fret.key for Pattern #17.
+
+**Hashtags**
+
+#pedalpoint #pianochords #pianotutorial #guitarchords #chordprogressions #musictheory #learnpiano #songwriting #cinematicmusic #fretkey
+
+**Pin this comment**
+
+Which chord gave you chills: 1, 2, 3, 4, 5 or 6? Comment before you read the others 👇

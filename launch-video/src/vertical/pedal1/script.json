@@ -1,0 +1,7 @@
+[
+ {"id": "hook", "voice": "af_bella", "speed": 1.08, "say": ["One key never moves.", "Which chord gave you chills? Comment one to six."], "show": "*One key never moves.* Which chord gave you chills? Comment *1 to 6* 👇"},
+ {"id": "piano", "voice": "af_bella", "speed": 1.1, "say": ["Your left hand holds one low C. The right hand climbs: C, D minor, E minor, F, G, and home.", "Save this."], "show": "Left hand *holds one low C.* Right hand climbs: *C, Dm, Em, F, G,* home. 🔖 *Save this.*"},
+ {"id": "guitar", "voice": "af_bella", "speed": 1.1, "say": ["On guitar, let the open low E ring.", "Slide two small shapes up the next three strings."], "show": "On guitar, let the *open low E ring.* Slide *two small shapes* up the next three strings."},
+ {"id": "twist", "voice": "af_bella", "speed": 1.1, "say": ["Now hold G instead.", "The same chords lean forward, until they land home on C."], "show": "Now *hold G instead.* The same chords *lean forward,* until they *land home on C.*"},
+ {"id": "why", "voice": "af_bella", "speed": 1.08, "say": ["Here's why it works.", "When the held note is in the chord, it rests.", "When it isn't, it rubs, and the music leans forward."], "show": "Held note *in the chord:* it rests. *Not in it:* it rubs, and the music *leans forward.*"}
+]

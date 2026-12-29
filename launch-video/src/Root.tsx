@@ -77,6 +77,9 @@ import { EVE1_FRAMES, Eve1Cover, Eve1Film } from "./vertical/eve1/Eve1Film";
 import { SANTA1_FRAMES, Santa1Cover, Santa1Film } from "./vertical/santa1/Santa1Film";
 import { STAIRS1_FRAMES, Stairs1Cover, Stairs1Film } from "./vertical/stairs1/Stairs1Film";
 import { FILM1_FRAMES, Film1Cover, Film1Film } from "./vertical/film1/Film1Film";
+import { NEWYEAR1_FRAMES, NewYear1Cover, NewYear1Film } from "./vertical/newyear1/NewYear1Film";
+import { PIECES1_FRAMES, Pieces1Cover, Pieces1Film } from "./vertical/pieces1/Pieces1Film";
+import { PEDAL1_FRAMES, Pedal1Cover, Pedal1Film } from "./vertical/pedal1/Pedal1Film";
 import { Feelings2Film } from "./vertical/feelings2/Feelings2Film";
 import { SadBirthdayFilm } from "./vertical/sad-birthday/SadBirthdayFilm";
 import { FEELINGS2_FRAMES, Feelings2Cover, Feelings2Reel } from "./vertical/feelings2/Feelings2Reel";
@@ -162,6 +165,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ReelSanta1" component={Santa1Film} durationInFrames={SANTA1_FRAMES} width={1080} height={1920} fps={60} />
     <Composition id="ReelStairs1" component={Stairs1Film} durationInFrames={STAIRS1_FRAMES} width={1080} height={1920} fps={60} />
     <Composition id="ReelFilm1" component={Film1Film} durationInFrames={FILM1_FRAMES} width={1080} height={1920} fps={60} />
+    <Composition id="ReelNewYear1" component={NewYear1Film} durationInFrames={NEWYEAR1_FRAMES} width={1080} height={1920} fps={60} />
+    <Composition id="ReelPieces1" component={Pieces1Film} durationInFrames={PIECES1_FRAMES} width={1080} height={1920} fps={60} />
+    <Composition id="ReelPedal1" component={Pedal1Film} durationInFrames={PEDAL1_FRAMES} width={1080} height={1920} fps={60} />
     <Composition id="ReelFeelings2Film" component={Feelings2Film} durationInFrames={FEELINGS2_FRAMES * 2} width={1080} height={1920} fps={60} />
     <Composition id="ReelSadBirthdayFilm" component={SadBirthdayFilm} durationInFrames={SAD_BIRTHDAY_FRAMES * 2} width={1080} height={1920} fps={60} />
     <Composition id="ReelFeelings2" component={Feelings2Reel} durationInFrames={FEELINGS2_FRAMES} width={1080} height={1920} fps={FPS} />
@@ -232,6 +238,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CoverSanta1" component={Santa1Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverStairs1" component={Stairs1Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverFilm1" component={Film1Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverNewYear1" component={NewYear1Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverPieces1" component={Pieces1Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
+    <Composition id="CoverPedal1" component={Pedal1Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverFeelings2" component={Feelings2Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverSync1" component={Sync1Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />
     <Composition id="CoverSync2" component={Sync2Cover} durationInFrames={1} width={1080} height={1920} fps={FPS} />

@@ -1,0 +1,7 @@
+[
+ {"id": "hook", "voice": "af_bella", "speed": 1.08, "say": ["The midnight song, on only the black keys.", "How many notes does it use? Comment a number."], "show": "The *midnight song,* on only the *black keys.* How many notes does it use? Comment a number 👇"},
+ {"id": "answer", "voice": "af_bella", "speed": 1.1, "say": ["Five. Only five different notes, and all five are black keys.", "On the clock, they draw a star."], "show": "*Five.* Only five different notes, and *all five are black keys.* On the clock, they draw *a star.*"},
+ {"id": "slow", "voice": "af_bella", "speed": 1.08, "say": ["Here's the first line, slowly. Follow the gold keys.", "Save this, and play it at midnight."], "show": "The first line, *slowly.* Follow the *gold keys.* 🔖 *Save this* and play it at midnight."},
+ {"id": "twist", "voice": "af_bella", "speed": 1.1, "say": ["Count down to midnight on the black keys.", "Then play them in any order. It still sounds good."], "show": "Count down to midnight: *5 4 3 2 1.* Then play them *in any order.* It still sounds good."},
+ {"id": "why", "voice": "af_bella", "speed": 1.08, "say": ["Here's why it works.", "No two black keys sit a half step apart.", "So no two notes can clash."], "show": "No two black keys sit *a half step apart,* so *no two notes can clash.* Happy New Year ✨"}
+]
